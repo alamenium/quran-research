@@ -4,8 +4,7 @@ you recite a verse, it tells you which one (surah:ayah, like 2:255). runs on cpu
 
 live demo: https://c2c-direct-950188810770.me-central1.run.app (tap mic, recite, done)
 
-c2c-direct is our thing. same name everywhere - the experiment, the benchmark, the google cloud project, the service. it beats the nvidia-fastconformer baseline and stays under 250mb / 1s on cpu.
-
+c2c-direct is built on top of Yazin's work.
 heads up: the `yazin/` folder is NOT ours. its the upstream offline-tarteel repo (https://github.com/yazinsai/offline-tarteel), we just keep it around to reproduce its baseline and compare. our code never imports it. its git-ignored.
 
 ## numbers
