@@ -1,0 +1,3 @@
+app/model/*.nemo
+__pycache__/
+*.pyc

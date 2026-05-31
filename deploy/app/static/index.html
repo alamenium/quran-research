@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quran Verse Identifier — c2c-direct</title>
+    <meta name="theme-color" content="#2c2416">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="ready-state">
+        <p class="ready-prompt">Tap to begin recitation</p>
+        <button id="btn-start" class="rec-btn rec-btn--start">Start</button>
+      </div>
+
+      <div id="recording-state" hidden>
+        <button id="btn-stop" class="rec-btn rec-btn--stop">Stop</button>
+      </div>
+
+      <div id="identifying-status" hidden>
+        <p class="loading-status-main">Identifying…</p>
+      </div>
+
+      <div id="post-recording" hidden>
+        <div class="post-actions">
+          <button id="btn-restart" class="action-btn action-btn--restart">Start Again</button>
+        </div>
+      </div>
+
+      <div id="verses"></div>
+      <div id="candidate-status" hidden></div>
+      <div id="raw-transcript"></div>
+
+      <div id="listening-indicator">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="pulse-dot"></div>
+      </div>
+
+      <div id="permission-prompt" hidden>
+        <p>Microphone access is needed to listen to your recitation.</p>
+      </div>
+
+      <div id="offline-badge">
+        <span id="model-status">Ready</span>
+        <span class="badge-sep">&middot;</span>
+        c2c-direct · me-central1
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

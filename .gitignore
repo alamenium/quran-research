@@ -1,0 +1,58 @@
+# =====================================================================
+# Project .gitignore
+#
+# Repo layout:
+#   <root>   -> our project (the deliverable; tracked) — shared/, benchmark/,
+#               experiments/, data/quran.json, reports/, compare/, deploy/
+#   yazin/   -> upstream offline-tarteel reference (NOT ours; ignored)
+#   data/reciters/ -> shared, large, regenerable audio dataset (ignored)
+# =====================================================================
+
+# ---------- Upstream reference project (Yazin's offline-tarteel) ----------
+# Kept locally for comparison/benchmarking but not part of our repo.
+yazin/
+
+# ---------- Large / regenerable data ----------
+# 20-reciter EveryAyah audio dataset (~25 GB) — re-downloadable via
+# tools/download_reciters.py
+data/reciters/
+# Any other bulk audio corpora
+**/audio_corpus/
+
+# ---------- Model / index build artifacts (regenerable) ----------
+# FAISS indices and embedding caches are rebuilt by build_index.py.
+experiments/**/index/*.npz
+experiments/**/index/emb_*.npz
+*.faiss
+# Local model weights / checkpoints
+*.nemo
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# ---------- Benchmark / comparison run outputs ----------
+benchmark/results/
+compare/results_*.json
+# cached comparison corpora (regenerable; personal audio not redistributable)
+compare/corpus_*/
+
+# ---------- Python env / caches ----------
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---------- OS / editor noise ----------
+.DS_Store
+*.swp
+*~
+
+# ---------- Local env / secrets (NEVER commit) ----------
+.env
+.env.*
+
+# ---------- Git worktrees (transient) ----------
+.worktrees/
