@@ -191,7 +191,7 @@ def train():
         src = by_src[s.get("source", "?")]; src[0] += sc["recall"]; src[1] += 1; src[2] += t1; src[3] += tk
         c = by_cat[s["category"]]; c[0] += sc["recall"]; c[1] += 1
     n = len(samples)
-    print("\n==== TRAINED HEAD — validation ====")
+    print("\n==== trained head, validation ====")
     print(f"recall={tot_r/n:.1%}  precision={tot_p/n:.1%}  seqAcc={tot_s/n:.1%} "
           f"top1={top1/n:.1%}  top5={topk/n:.1%}")
     print("by source:", {k: f"r{v[0]/v[1]:.0%}/t1{v[2]/v[1]:.0%}/t5{v[3]/v[1]:.0%}(n{v[1]})"

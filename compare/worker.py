@@ -1,19 +1,15 @@
-"""Inference worker for ONE implementation, run as an isolated subprocess.
-
-Why a subprocess: `ours/` and `yazin/` each define their own top-level `shared`
-package; importing both into a single Python process collides. Each worker puts
-exactly one project root on sys.path, loads its run.py once (NeMo model load is the
-expensive step), then streams predictions as JSON lines to the orchestrator.
-
-CHANNEL ISOLATION: the experiment run.py modules (and NeMo) print to stdout. To
-keep the result stream clean we duplicate the real stdout to a private handle,
-then point fd 1 at fd 2 so ALL library noise (prints, NeMo logs) goes to stderr.
-Our JSON results go out the private handle; progress heartbeats go to stderr.
-
-Input  (stdin) : JSON {"project_root","run_py","samples":[{"id","path","surah","ayah"},...]}
-Output (results channel = original stdout): one JSON line per sample
-Output (stderr): "PROG <done> <total> <elapsed>" heartbeats + any library noise
-"""
+# runs ONE implementation in its own subprocess.
+# why a subprocess: ours/ and yazin/ both have a top-level `shared` package, you
+# cant import both in one process. so each worker puts one project root on the
+# path, loads its run.py once (the nemo load is the slow bit), then streams
+# predictions out as json lines.
+#
+# the annoying part: run.py and nemo print to stdout, which would garbage up our
+# json. so we dup the real stdout to a private handle and point fd 1 at stderr.
+# json results go out the private handle, all the library noise goes to stderr.
+#
+# stdin: json {project_root, run_py, samples:[{id,path,surah,ayah},...]}
+# stdout: one json line per sample. stderr: "PROG done total elapsed" + noise
 import importlib.util
 import json
 import os

@@ -1,20 +1,11 @@
-"""embedding-retrieval — FastConformer CTC-logprob embeddings + FAISS retrieval.
-
-Same acoustic model as `nvidia-fastconformer` (fair comparison): the audio is run
-through the FastConformer's preprocessor + encoder + CTC head, but instead of
-greedy-decoding to text and fuzzy-matching, we mean-pool the CTC token
-distribution into one speaker-invariant vector and retrieve the nearest verse
-from a FAISS index of all 6,236 verses.
-
-Returns a RANKED candidate list and handles the subset problem via a precomputed
-subset map (short recitations that are verbatim-contained in several verses
-surface all valid candidates; a longer unique recitation ranks one verse first
-with a score gap).
-
-Exports predict() + model_size() ONLY (deliberately NOT transcribe): the runner
-calls predict() directly only when transcribe() is absent; an empty transcribe()
-would route through the streaming text pipeline and emit nothing.
-"""
+# embedding-retrieval - the other idea (didnt beat the baseline).
+# same fastconformer model, but instead of decoding to text we mean-pool the ctc
+# token distribution into one vector and faiss-search the nearest of 6236 verses.
+# the point was a speaker-invariant fingerprint.
+#
+# returns a ranked list + handles the subset thing via the subset map.
+# predict() + model_size() only, NO transcribe() - an empty transcribe would
+# send it through the text pipeline and emit nothing.
 
 import json
 import os

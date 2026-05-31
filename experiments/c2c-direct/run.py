@@ -1,16 +1,12 @@
-"""FastConformer CTC-direct ayah reranking.
-
-This keeps the same acoustic model as `nvidia-fastconformer`, but uses the CTC
-log-probabilities for the low-confidence cases instead of trusting only the
-greedy transcript + fuzzy text match.
-
-Pipeline:
-  audio -> FastConformer CTC log-probs -> greedy transcript -> Quran candidates
-        -> CTC forced score over candidate ayah/span texts -> best emission
-
-Exports predict() + model_size() only. Deliberately no transcribe(): the
-benchmark runner will then score the verse/span emitted by predict() directly.
-"""
+# c2c-direct. same fastconformer model as the baseline, but when the greedy
+# transcript isnt a confident match we fall back to forced ctc scoring instead
+# of just trusting fuzzy text match.
+#
+# audio -> ctc log-probs -> greedy transcript -> candidate verses
+#       -> forced ctc score on each candidate -> best one wins
+#
+# only exports predict() + model_size(). no transcribe() on purpose - that way
+# the runner scores the verse/span we emit directly.
 
 from __future__ import annotations
 
@@ -148,7 +144,7 @@ def _ensure_loaded():
 
 
 def _ctc_logprobs(audio_path: str) -> np.ndarray:
-    """Return [T, 1025] FastConformer CTC log-probabilities."""
+    # gives back [T, 1025] ctc log-probs
     _ensure_loaded()
     audio = load_audio(audio_path)
     with torch.no_grad():
@@ -214,7 +210,7 @@ def _make_span(surah: int, start: int, end: int) -> dict | None:
 
 
 def _build_candidates(transcript: str) -> tuple[list[dict], dict | None]:
-    """Broad text retrieval plus local consecutive spans around likely ayahs."""
+    # grab a bunch of candidate verses by text + try consecutive spans near them
     out: list[dict] = []
     seen = set()
     single_refs: list[tuple[int, int]] = []
@@ -240,7 +236,7 @@ def _build_candidates(transcript: str) -> tuple[list[dict], dict | None]:
         _add_candidate(out, seen, verse)
         single_refs.append((verse["surah"], verse["ayah"]))
 
-    # Spaceless full scan helps when CTC BPE inserts poor word boundaries.
+    # scan with spaces removed too, ctc bpe puts word boundaries in weird spots
     norm = normalize_arabic(transcript)
     spaceless = norm.replace(" ", "")
     scored = []
@@ -256,8 +252,8 @@ def _build_candidates(transcript: str) -> tuple[list[dict], dict | None]:
         _add_candidate(out, seen, c)
         single_refs.append((c["surah"], c["ayah"]))
 
-    # Multi-ayah repair: if an isolated verse looks plausible, score local
-    # windows around it so the benchmark can receive ayah_start..ayah_end.
+    # multi-ayah fix: if a single verse looks right, also try the windows
+    # around it so we can return a span (ayah_start..ayah_end)
     for surah, ayah in single_refs[:TOP_SPAN_REFS]:
         verses = _db.get_surah(surah)
         max_ayah = len(verses)
@@ -271,7 +267,7 @@ def _build_candidates(transcript: str) -> tuple[list[dict], dict | None]:
 
 
 def _ctc_rerank(log_probs_np: np.ndarray, candidates: list[dict]) -> list[dict]:
-    """Add CTC losses and return candidates sorted best-first."""
+    # add ctc losses to each candidate, sort best first
     if not candidates:
         return []
 
@@ -357,8 +353,8 @@ def predict(audio_path: str) -> dict:
     if not candidates and not base:
         return _empty(transcript)
 
-    # High-confidence text match is already the best known path; CTC-direct is
-    # intentionally a low-confidence repair to avoid regressing clean samples.
+    # if text match is already confident just use it. the ctc rerank is only
+    # for the shaky cases, dont want to wreck the clean ones
     use_ctc = base is None or float(base.get("score", 0.0)) < FALLBACK_THRESHOLD
     ranked = _ctc_rerank(log_probs, candidates) if use_ctc else []
 

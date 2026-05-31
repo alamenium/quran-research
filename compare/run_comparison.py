@@ -1,25 +1,16 @@
-"""Side-by-side comparison: OURS (fastconformer-ctc-direct) vs YAZIN (nvidia-fastconformer).
-
-Three tests by default:
-  1. v1   : the upstream 53-sample v1 corpus (mixed personal + professional,
-            includes multi-verse spans — where Recall/Precision/SeqAcc diverge)
-  2. 500  : 500 random verses sampled across the 20 professional reciters
-  3. 5000 : 5000 random verses sampled across the 20 professional reciters
-
-Metrics (all four), computed with the real span-aware scorer:
-  - Recall    : fraction of expected verses found (ordered)
-  - Precision : fraction of emitted verses that were expected
-  - Accuracy  : fraction of samples fully correct (expected set == emitted set)
-  - SeqAcc    : fraction of samples whose ordered emitted sequence == expected
-
-Each implementation runs in its own subprocess (their `shared` packages collide
-if imported together). Live tqdm progress bars; rich summary per test.
-
-Usage (run from repo root):
-    ./.venv/bin/python compare/run_comparison.py                 # v1, 500, 5000
-    ./.venv/bin/python compare/run_comparison.py --tests v1 500
-    ./.venv/bin/python compare/run_comparison.py --tests 5000 --seed 1
-"""
+# us (c2c-direct) vs the baseline (nvidia-fastconformer), side by side.
+# default tests = v1 + mixed100. you can pass others, see --tests.
+#
+# reports all four metrics with the span-aware scorer:
+#   recall    = how many expected verses we found (in order)
+#   precision = how many of our emitted verses were right
+#   accuracy  = samples where the set matches exactly
+#   seqacc    = samples where the ordered sequence matches exactly
+#
+# each side runs in its own subprocess, their `shared` packages clash otherwise.
+# live progress bars, summary per test.
+#
+#   ./.venv/bin/python compare/run_comparison.py --tests v1 mixed100
 import argparse
 import json
 import random
@@ -73,7 +64,7 @@ def predict_to_emissions(pred: dict) -> list[tuple]:
 
 
 def score_one(expected: list[tuple], emitted: list[tuple]) -> dict:
-    """Recall / precision / set-accuracy / ordered-seq-accuracy for one sample."""
+    # the four metrics for one sample
     if not expected:
         return {"recall": 1.0, "precision": 1.0, "acc": 1.0, "seq": 1.0}
     if not emitted:
@@ -94,7 +85,7 @@ def score_one(expected: list[tuple], emitted: list[tuple]) -> dict:
 # Sample sources
 # --------------------------------------------------------------------------
 def samples_from_v1():
-    """Load the upstream v1 corpus: carries expected_verses + also_accept + spans."""
+    # the upstream v1 set. has expected_verses + also_accept + multi-verse spans
     man = json.load(open(V1_CORPUS / "manifest.json"))["samples"]
     out = []
     for s in man:
@@ -114,7 +105,7 @@ def samples_from_v1():
 
 
 def samples_from_corpus(cdir, build_hint):
-    """Load any cached v1-style corpus dir (personal/professional/mixed)."""
+    # load any cached corpus dir (personal/pro/mixed)
     man = cdir / "manifest.json"
     if not man.exists():
         sys.exit(f"corpus not built: {cdir}\n  run: {build_hint}")
@@ -144,7 +135,7 @@ def samples_from_corpus(cdir, build_hint):
 
 
 def samples_from_reciters(n, seed):
-    """n random single-verse clips uniformly across the 20 professional reciters."""
+    # n random single verses spread across the 20 pro reciters
     reciters = sorted(d for d in RECITERS_DIR.iterdir() if d.is_dir())
     rng = random.Random(seed)
     pool = []
@@ -236,7 +227,7 @@ def run_impl(label, cfg, samples):
 
 
 def evaluate(samples, preds):
-    """Aggregate all four metrics, with also_accept handled per sample."""
+    # add up the four metrics over all samples, handling also_accept per sample
     agg = defaultdict(float)
     by_source = defaultdict(lambda: defaultdict(float))
     by_source_n = defaultdict(int)
@@ -330,7 +321,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     if not HAVE_TQDM:
-        print("note: tqdm not found — progress shown as periodic prints")
+        print("note: tqdm not found, progress will just be periodic prints")
 
     # cached-corpus test types -> (dir name, build hint)
     CACHED = {

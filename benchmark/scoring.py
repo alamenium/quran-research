@@ -1,19 +1,12 @@
-"""Self-contained sequence scorer for the `ours/` project.
-
-Mirrors the scoring contract of the upstream offline-tarteel benchmark runner
-(score_sequence + predict-result -> verse emissions) so our experiments can be
-evaluated without importing Yazin's framework. Kept deliberately tiny and
-dependency-free.
-"""
+# our own scorer. same scoring as the upstream runner (score_sequence + turning
+# a predict result into verse emissions) but doesnt import yazins stuff. tiny on
+# purpose, no deps.
 from __future__ import annotations
 
 
 def predict_to_emissions(predict_result: dict) -> list[dict]:
-    """Expand a predict() dict into individual verse emissions.
-
-    predict() returns {surah, ayah, ayah_end, score, ...}. A span (ayah_end set)
-    expands to one emission per verse. surah==0 means no match -> no emissions.
-    """
+    # predict() gives {surah, ayah, ayah_end, score, ...}. a span turns into one
+    # emission per verse. surah==0 means nothing matched.
     if not predict_result or predict_result.get("surah", 0) == 0:
         return []
     surah = predict_result["surah"]
@@ -24,11 +17,9 @@ def predict_to_emissions(predict_result: dict) -> list[dict]:
 
 
 def score_sequence(expected: list[dict], predicted: list[dict]) -> dict:
-    """Ordered subsequence match -> {recall, precision, sequence_accuracy}.
-
-    A predicted verse is a recall hit if it matches an expected verse in the
-    correct relative order (same greedy algorithm as the upstream runner).
-    """
+    # ordered match -> recall/precision/seqacc. a predicted verse counts if it
+    # matches an expected one in the right order. same greedy thing the upstream
+    # runner does.
     if not expected:
         return {"recall": 1.0, "precision": 1.0, "sequence_accuracy": 1.0}
     if not predicted:
@@ -55,6 +46,5 @@ def score_sequence(expected: list[dict], predicted: list[dict]) -> dict:
     }
 
 
-# Aliases matching the upstream private names, so code ported from the runner
-# keeps working unchanged.
+# old name, kept so ported code still imports fine
 _predict_to_emissions = predict_to_emissions

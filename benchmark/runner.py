@@ -1,14 +1,8 @@
-"""Minimal, self-contained benchmark runner for the `ours/` project.
-
-Scores our experiments' predict() output against a corpus manifest, with the
-same metrics as upstream offline-tarteel (recall / precision / sequence accuracy)
-but without depending on Yazin's framework. predict()-only experiments are
-called directly; the emitted surah/ayah/ayah_end span is what gets scored.
-
-Usage:
-    ./.venv/bin/python -m benchmark.runner --experiment fastconformer-ctc-direct
-    ./.venv/bin/python -m benchmark.runner --experiment fastconformer-ctc-direct --corpus test_corpus_neana
-"""
+# our benchmark runner. scores an experiment's predict() against a corpus
+# manifest, same metrics as upstream (recall/precision/seqacc) but no yazin deps.
+# experiments only need predict(); we score the surah/ayah/ayah_end it emits.
+#
+#   ./.venv/bin/python -m benchmark.runner --experiment c2c-direct --corpus test_corpus_neana
 import argparse
 import importlib.util
 import json
@@ -26,8 +20,7 @@ EXPERIMENTS_DIR = PROJECT_ROOT / "experiments"
 RESULTS_DIR = Path(__file__).parent / "results"
 
 EXPERIMENT_REGISTRY = {
-    # c2c-direct = the FastConformer CTC-direct method (the winner; deployed to
-    # Cloud Run as service "c2c-direct"). Alias kept for the old name.
+    # c2c-direct is the winner (deployed). old name still works as an alias.
     "c2c-direct": EXPERIMENTS_DIR / "c2c-direct" / "run.py",
     "fastconformer-ctc-direct": EXPERIMENTS_DIR / "c2c-direct" / "run.py",
     "embedding-retrieval": EXPERIMENTS_DIR / "embedding-retrieval" / "run.py",
@@ -46,7 +39,7 @@ def run(experiment: str, corpus: str):
     manifest = json.load(open(corpus_dir / "manifest.json"))["samples"]
     mod = _load_module(experiment.replace("-", "_"), EXPERIMENT_REGISTRY[experiment])
 
-    # Warmup (model load) excluded from latency.
+    # warmup so the model load doesnt count in the latency numbers
     try:
         mod.predict(str(corpus_dir / manifest[0]["file"]))
     except Exception as e:  # noqa: BLE001

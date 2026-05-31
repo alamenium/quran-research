@@ -1,58 +1,210 @@
 <!doctype html>
 <html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quran Verse Identifier — c2c-direct</title>
-    <meta name="theme-color" content="#2c2416">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/style.css">
-  </head>
-  <body>
-    <div id="app">
-      <div id="ready-state">
-        <p class="ready-prompt">Tap to begin recitation</p>
-        <button id="btn-start" class="rec-btn rec-btn--start">Start</button>
-      </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quran Verse Identifier</title>
+  <meta name="theme-color" content="#2c2416">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    /* ── Recorder UI ── */
+    #recorder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 1.5rem 3rem;
+      gap: 2rem;
+    }
 
-      <div id="recording-state" hidden>
-        <button id="btn-stop" class="rec-btn rec-btn--stop">Stop</button>
-      </div>
+    #recorder-label {
+      font-size: 1rem;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      transition: opacity 0.3s;
+      min-height: 1.4em;
+    }
 
-      <div id="identifying-status" hidden>
-        <p class="loading-status-main">Identifying…</p>
-      </div>
+    /* ── Circle button + visualizer ── */
+    #circle-wrap {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      flex-shrink: 0;
+    }
 
-      <div id="post-recording" hidden>
-        <div class="post-actions">
-          <button id="btn-restart" class="action-btn action-btn--restart">Start Again</button>
-        </div>
-      </div>
+    #viz-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      pointer-events: none;
+    }
 
-      <div id="verses"></div>
-      <div id="candidate-status" hidden></div>
-      <div id="raw-transcript"></div>
+    #btn-record {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-warm);
+      box-shadow: 0 0 0 2px var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s, box-shadow 0.25s, transform 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #btn-record:active { transform: scale(0.96); }
+    #btn-record.recording {
+      background: #f5ede0;
+      box-shadow: 0 0 0 2px #b8986a;
+    }
+    #btn-record.processing {
+      background: var(--bg-warm);
+      box-shadow: 0 0 0 2px var(--text-muted);
+      cursor: default;
+      animation: pulse-ring 1.2s ease infinite;
+    }
 
-      <div id="listening-indicator">
-        <div class="pulse-ring"></div>
-        <div class="pulse-ring"></div>
-        <div class="pulse-ring"></div>
-        <div class="pulse-dot"></div>
-      </div>
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 2px var(--text-muted); }
+      50%  { box-shadow: 0 0 0 6px rgba(180,140,60,0.25); }
+      100% { box-shadow: 0 0 0 2px var(--text-muted); }
+    }
 
-      <div id="permission-prompt" hidden>
-        <p>Microphone access is needed to listen to your recitation.</p>
-      </div>
+    .btn-icon { display: flex; align-items: center; justify-content: center; }
 
-      <div id="offline-badge">
-        <span id="model-status">Ready</span>
-        <span class="badge-sep">&middot;</span>
-        c2c-direct · me-central1
-      </div>
+    /* mic / stop / spinner icons */
+    .icon-mic path { fill: var(--text-light); }
+    .icon-stop { width: 22px; height: 22px; background: #b8986a; border-radius: 3px; }
+    .icon-spinner {
+      width: 26px; height: 26px;
+      border: 2.5px solid var(--text-muted);
+      border-top-color: var(--text-light);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Result area ── */
+    #result {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 0 6rem;
+      animation: fade-in 0.4s ease;
+    }
+
+    #result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0.25rem 1rem;
+    }
+    #result-ref {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      letter-spacing: 0.02em;
+    }
+    #btn-again {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: none;
+      border: 1px solid var(--text-faint);
+      border-radius: 20px;
+      padding: 0.3rem 0.9rem;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    #btn-again:hover { color: var(--text-light); border-color: var(--text-muted); }
+
+    #error-msg {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ── Surah header tweak: show English + Arabic ref ── */
+    .surah-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .surah-header .ref-num {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: var(--font-system);
+    }
+
+    /* ── Ranked alternatives ── */
+    .alt-head {
+      margin: 2.5rem 0 0.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--text-faint);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .verse-group--alt {
+      opacity: 0.62;
+      transition: opacity 0.2s;
+    }
+    .verse-group--alt:hover { opacity: 1; }
+    .verse-group--alt .verse-body { font-size: 1.5rem; }
+
+    .transcript-line {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--text-faint);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: right;
+      font-family: var(--font-arabic);
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- recorder -->
+  <div id="recorder">
+    <div id="circle-wrap">
+      <canvas id="viz-canvas"></canvas>
+      <button id="btn-record" aria-label="Start recording">
+        <span class="btn-icon" id="btn-icon">
+          <!-- mic icon -->
+          <svg class="icon-mic" width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1a3.5 3.5 0 0 0-3.5 3.5v7a3.5 3.5 0 0 0 7 0v-7A3.5 3.5 0 0 0 12 1z"/>
+            <path d="M19 10v1.5a7 7 0 0 1-14 0V10M12 18.5V22M8 22h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
     </div>
+    <span id="recorder-label">Tap to recite</span>
+  </div>
 
-    <script src="/static/app.js"></script>
-  </body>
+  <!-- result (hidden until identification) -->
+  <div id="result" hidden>
+    <div id="result-header">
+      <span id="result-ref"></span>
+      <button id="btn-again">Recite again</button>
+    </div>
+    <div id="verses"></div>
+    <div id="error-msg" hidden></div>
+  </div>
+
+</div>
+<script src="/static/app.js"></script>
+</body>
 </html>

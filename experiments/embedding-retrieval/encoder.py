@@ -1,4 +1,4 @@
-"""FastConformer CTC log-prob encoder for the embedding-retrieval experiment.
+"""turns audio into a ctc log-prob vector for the embedding-retrieval experiment.
 
 Uses the SAME acoustic model as the `nvidia-fastconformer` baseline
 (`nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0`). This keeps the comparison

@@ -27,8 +27,8 @@ PROJECT_ROOT = HERE.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(HERE))
 
-# NOTE: faiss is imported lazily inside _load() — AFTER the encoder (torch/NeMo)
-# is loaded and used — to avoid the faiss+torch libomp segfault on macOS.
+# faiss is imported lazily inside _load(), AFTER torch/nemo is loaded and used,
+# otherwise the faiss+torch openmp clash segfaults on mac
 import encoder  # noqa: E402
 from benchmark.scoring import score_sequence, _predict_to_emissions  # noqa: E402
 
@@ -120,7 +120,7 @@ def evaluate():
         json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Report (ASCII).
-    print("\n==== VALIDATION (zero training) — gate: recall > 80% ====")
+    print("\n==== validation (zero training), want recall > 80% ====")
     print(f"{'pooling':20s} {'recall':>7s} {'prec':>6s} {'seqAcc':>7s} "
           f"{'top1':>6s} {'top5':>6s}")
     for p in POOLINGS:

@@ -1,12 +1,10 @@
-"""FastAPI service for c2c-direct: speak a Quran verse -> get surah:ayah back.
-
-POST /identify  (multipart audio file)  -> {surah, ayah, ayah_end, surah_name,
-                                            surah_name_en, text, score, transcript}
-GET  /          -> mic-record web UI
-GET  /health    -> readiness probe
-"""
+# fastapi server for c2c-direct. recite a verse, get surah:ayah back.
+#   POST /identify  -> audio in, verse json out (with the per-ayah verses list)
+#   GET  /          -> the web ui
+#   GET  /health    -> is the model loaded yet
 import os
 import tempfile
+import threading
 from pathlib import Path
 
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
@@ -26,6 +24,9 @@ app = FastAPI(title="c2c-direct", description="Quran verse identifier (FastConfo
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 _db = None
+# one model, on cpu. the live ui fires overlapping requests so lock around
+# inference or they thrash. each call is quick anyway (~0.3-1s).
+_infer_lock = threading.Lock()
 
 
 def db():
@@ -37,7 +38,7 @@ def db():
 
 @app.on_event("startup")
 def _warm():
-    # Trigger the heavy NeMo model load at startup, not on first request.
+    # load the model now at startup, not on the first request
     try:
         ctc_direct._ensure_loaded()
         print("[startup] model loaded, ready")
@@ -61,7 +62,8 @@ async def identify(audio: UploadFile = File(...)):
         tmp.write(data)
         tmp_path = tmp.name
     try:
-        result = ctc_direct.predict(tmp_path)
+        with _infer_lock:
+            result = ctc_direct.predict(tmp_path)
     except Exception as e:  # noqa: BLE001
         raise HTTPException(500, f"inference error: {e}")
     finally:
@@ -75,38 +77,44 @@ async def identify(audio: UploadFile = File(...)):
     if surah == 0:
         return JSONResponse({"found": False, "transcript": result.get("transcript", "")})
 
-    def enrich(s, a, a_end):
-        """Build a display record (surah names + concatenated text) for a span."""
+    def build_match(s, a, a_end, sc):
+        # turn a (surah, ayah[, end]) span into something the ui can show:
+        # each ayah's text + the surah names. None if the verses arent real.
         a_end = a_end or a
-        vs = [db().get_verse(s, x) for x in range(a, a_end + 1)]
-        vs = [v for v in vs if v]
-        f = vs[0] if vs else {}
+        rows = [db().get_verse(s, x) for x in range(a, a_end + 1)]
+        rows = [v for v in rows if v]
+        if not rows:
+            return None
+        f = rows[0]
         return {
             "surah": s, "ayah": a,
             "ayah_end": a_end if a_end != a else None,
             "surah_name": f.get("surah_name", ""),
             "surah_name_en": f.get("surah_name_en", ""),
-            "text": " ".join(v.get("text_uthmani", "") for v in vs),
+            "score": round(float(sc), 3),
+            "verses": [{"ayah": v["ayah"], "text_uthmani": v.get("text_uthmani", "")}
+                       for v in rows],
         }
 
-    top = enrich(surah, ayah, result.get("ayah_end"))
+    top = build_match(surah, ayah, result.get("ayah_end"), result.get("score", 0.0))
+    if top is None:
+        return JSONResponse({"found": False, "transcript": result.get("transcript", "")})
 
-    # Pass through the ranked alternatives (de-duped, skip the top one).
+    # the alternatives for ambiguous cases. predict() already puts the winner
+    # first in candidates so skip it here, dont want it shown twice.
+    top_key = (surah, ayah, top["ayah_end"] or ayah)
     candidates = []
-    seen = {(surah, ayah, top["ayah_end"] or ayah)}
     for c in result.get("candidates", []):
         key = (c["surah"], c["ayah"], c.get("ayah_end") or c["ayah"])
-        if key in seen:
+        if key == top_key:
             continue
-        seen.add(key)
-        rec = enrich(c["surah"], c["ayah"], c.get("ayah_end"))
-        rec["score"] = round(float(c.get("score", 0.0)), 3)
-        candidates.append(rec)
+        m = build_match(c["surah"], c["ayah"], c.get("ayah_end"), c.get("score", 0.0))
+        if m:
+            candidates.append(m)
 
     return {
         "found": True,
         **top,
-        "score": round(float(result.get("score", 0.0)), 3),
         "transcript": result.get("transcript", ""),
         "candidates": candidates,
     }

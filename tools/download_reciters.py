@@ -124,7 +124,7 @@ def main():
                     fg = free_gb()
                     print(f"  [{key}] {i}/{len(VERSES)} ok={ok} skip={skip} fail={fail} free={fg:.1f}GB", flush=True)
                     if fg < MIN_FREE_GB:
-                        print(f"!! DISK LOW ({fg:.1f}GB) — stopping to protect the system", flush=True)
+                        print(f"!! DISK LOW ({fg:.1f}GB), stopping so we dont fill the disk", flush=True)
                         sys.exit(2)
         print(f"[{key}] DONE ok={ok} skip={skip} fail={fail} in {(time.time()-t0)/60:.1f}min free={free_gb():.1f}GB", flush=True)
     # Summary

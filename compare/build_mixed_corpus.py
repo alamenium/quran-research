@@ -1,16 +1,14 @@
-"""Build a cached MIXED test corpus: personal (RetaSy crowdsourced) + professional
-(our 20 EveryAyah reciters), labeled with surah:ayah, in v1-manifest format.
-
-Personal half: stream RetaSy/quranic_audio_dataset, keep final_label=="correct",
-match the Aya text to a (surah, ayah) via normalized text, decode bytes -> wav.
-Professional half: random single verses across data/reciters/<20 reciters>.
-
-Output: compare/corpus_mixed_<N>/ with audio + manifest.json. Cached + resumable:
-re-running with the same N reuses what's already saved.
-
-Usage:
-    ./.venv/bin/python compare/build_mixed_corpus.py --n 100 --seed 0
-"""
+# builds a cached test corpus: personal (RetaSy crowdsourced) + pro (our 20
+# reciters), labeled surah:ayah, in the same manifest format as v1.
+#
+# personal: stream RetaSy, keep the ones labeled "correct", match the Aya text to
+# a (surah, ayah), decode the bytes to wav.
+# pro: random single verses from data/reciters/.
+#
+# saves to compare/corpus_*/ with audio + manifest.json. resumable, rerunning
+# with the same N just reuses whats there.
+#
+#   ./.venv/bin/python compare/build_mixed_corpus.py --n 100
 import argparse
 import io
 import json
@@ -48,18 +46,15 @@ def match_aya(aya_text, verses, by_text):
         sc = ratio(norm, v["text_clean"])
         if sc > best:
             best, ref = sc, (v["surah"], v["ayah"])
-    # Strong match required: avoids mislabeling a personal clip onto the wrong
-    # verse (the truth label must be trustworthy for a fair benchmark).
+    # need a strong match or we might label a clip with the wrong verse, and then
+    # the benchmark truth is garbage
     return ref if best >= 0.8 else None
 
 
 def get_personal(n, seed, out_dir, verses, by_text, max_scan=200000, per_reciter_cap=None):
-    """Stream RetaSy and save n correct, matched, decodable personal clips.
-
-    Resumable: counts personal_*.wav already on disk and only fetches the rest.
-    Reciter variety is encouraged via a per-reciter cap (default ~max(3, n//40))
-    rather than a hard de-dup, so large N doesn't starve.
-    """
+    # stream RetaSy, save n clips that are correct + matched + actually decode.
+    # resumable - counts the personal_*.wav already saved and only gets the rest.
+    # cap per reciter (instead of hard dedup) for variety, so big N doesnt starve.
     from datasets import Audio, load_dataset
 
     existing = sorted(out_dir.glob("personal_*.wav"))
@@ -81,7 +76,7 @@ def get_personal(n, seed, out_dir, verses, by_text, max_scan=200000, per_reciter
             break
         if ex.get("final_label") != "correct":
             continue
-        # Hafs only (or unlabeled) — other qiraat have different text and would
+        # hafs only (or unlabeled). other qiraat have different text and would
         # mislabel against the Hafs quran.json.
         if str(ex.get("reciter_qiraah", "")).lower() not in ("hafs", "none", ""):
             continue
@@ -122,12 +117,12 @@ def get_personal(n, seed, out_dir, verses, by_text, max_scan=200000, per_reciter
             break
     print(f"  [personal] done: {kept} clips from {scanned} scanned "
           f"({len(reciter_count)} distinct reciters)", flush=True)
-    # Return ALL personal samples on disk (existing + new) so resume works.
+    # return everything on disk (old + new) so resume works
     return _manifest_from_disk(out_dir)
 
 
 def _manifest_from_disk(out_dir):
-    """Rebuild the personal sample list from personal_*.wav filenames on disk."""
+    # rebuild the personal sample list from the personal_*.wav filenames
     out = []
     for f in sorted(out_dir.glob("personal_*.wav")):
         # personal_<idx>_<SSS><AAA>.wav
@@ -144,7 +139,7 @@ def _manifest_from_disk(out_dir):
 
 
 def get_professional(n, seed, out_dir):
-    """Random single verses across the 20 professional reciters."""
+    # random single verses from the 20 pro reciters
     reciters = sorted(d for d in RECITERS_DIR.iterdir() if d.is_dir())
     rng = random.Random(seed + 777)
     pool = []

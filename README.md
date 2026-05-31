@@ -1,192 +1,149 @@
-# c2c-direct — Quran Verse Identifier
+# c2c-direct - Quran verse identifier
 
-Our project. Speak a verse of the Quran → get the **surah and ayah** back
-(e.g. `2:255`). Recognition runs on a CPU in under a second.
+you recite a verse, it tells you which one (surah:ayah, like 2:255). runs on cpu, under a second.
 
-🌐 **Live web app:** https://c2c-direct-950188810770.me-central1.run.app
-— tap the mic, recite a verse, see the match.
+live demo: https://c2c-direct-950188810770.me-central1.run.app (tap mic, recite, done)
 
-**c2c-direct** is our method and the name we use everywhere (the experiment, the
-benchmark entry, the GCP project, and the Cloud Run service). It beats the upstream
-`nvidia-fastconformer` baseline while staying under 250 MB and under 1 s on CPU.
+c2c-direct is our thing. same name everywhere - the experiment, the benchmark, the google cloud project, the service. it beats the nvidia-fastconformer baseline and stays under 250mb / 1s on cpu.
 
-> The `yazin/` folder is **not ours** — it's the upstream
-> [offline-tarteel](https://github.com/yazinsai/offline-tarteel) project, kept
-> locally (git-ignored) only so we can reproduce its baseline and compare against
-> it. Our code never imports it.
+heads up: the `yazin/` folder is NOT ours. its the upstream offline-tarteel repo (https://github.com/yazinsai/offline-tarteel), we just keep it around to reproduce its baseline and compare. our code never imports it. its git-ignored.
 
----
+## numbers
 
-## Results
-
-| Test set | Samples | Recall | Precision | Accuracy | SeqAcc |
+| test set | samples | recall | precision | accuracy | seqacc |
 |---|---|---|---|---|---|
-| v1 | 53 | **99.2 %** | 100 % | 98.1 % | 98.1 % |
-| v2 (blind) | 43 | 95.3 % | 95.3 % | — | 95.3 % |
-| v3 | 256 | **97.2 %** | 97.3 % | — | 96.5 % |
-| Ahmad Neana (unseen reciter) | 231 | 93.9 % | 93.9 % | 93.9 % | 93.9 % |
-| Mixed (50 personal + 50 pro) | 100 | 98.0 % | 97.5 % | 97.0 % | 97.0 % |
-| Personal only (RetaSy) | 193 | 96.4 % | 96.1 % | 95.9 % | 95.9 % |
+| v1 | 53 | **99.2%** | 100% | 98.1% | 98.1% |
+| v2 (blind) | 43 | 95.3% | 95.3% | - | 95.3% |
+| v3 | 256 | **97.2%** | 97.3% | - | 96.5% |
+| Ahmad Neana (unseen reciter) | 231 | 93.9% | 93.9% | 93.9% | 93.9% |
+| mixed (50 personal + 50 pro) | 100 | 98.0% | 97.5% | 97.0% | 97.0% |
+| personal only (RetaSy) | 193 | 96.4% | 96.1% | 95.9% | 95.9% |
 
-Baseline to beat (`nvidia-fastconformer`): ~95 % recall, 0.7 s, 115 MB. ✅ beaten on
-every axis (~99 % v1, ~121 MB, ~0.3 s). Full write-up in
-[`reports/Quran_Verse_Identifier_Report.pdf`](reports/Quran_Verse_Identifier_Report.pdf).
+baseline we had to beat (nvidia-fastconformer): ~95% recall, 0.7s, 115mb. we beat it on everything - ~99% on v1, ~121mb, ~0.3s. full writeup is in `reports/Quran_Verse_Identifier_Report.pdf`.
 
----
-
-## Repo layout
+## whats where
 
 ```
 .
 ├── experiments/
-│   ├── c2c-direct/          ← THE METHOD (deployed). run.py
-│   └── embedding-retrieval/    a research alternative that did NOT win (66.7%)
-├── shared/                  framework: audio.py, normalizer.py, quran_db.py
-├── benchmark/               scorer + runner + test_corpus_neana (231 verses)
-├── compare/                 head-to-head: c2c-direct vs the baseline
-├── tools/                   download_reciters.py (the 20-reciter dataset)
-├── deploy/                  the Cloud Run web app  (see deploy/README.md)
-├── data/                    quran.json, vocab.json, reciters/ (git-ignored, 25 GB)
-├── reports/                 PDF write-up
-└── yazin/                   upstream reference (git-ignored, never imported)
+│   ├── c2c-direct/          the actual method (this is what's deployed)
+│   └── embedding-retrieval/    the other idea we tried, didnt win (66.7%)
+├── shared/                  audio.py, normalizer.py, quran_db.py
+├── benchmark/               scorer + runner + the Neana test set (231 verses)
+├── compare/                 us vs the baseline, head to head
+├── tools/                   download_reciters.py (the 20 reciter dataset)
+├── deploy/                  the web app on cloud run (see deploy/README.md)
+├── data/                    quran.json, vocab.json, reciters/ (git-ignored, 25gb)
+├── reports/                 the pdf
+└── yazin/                   upstream repo (git-ignored, not ours)
 ```
 
-There are exactly **two** READMEs: this one (the whole project) and
-[`deploy/README.md`](deploy/README.md) (just the web service / how to redeploy).
+two readmes only: this one, and `deploy/README.md` for the web service.
 
----
+## setup
 
-## Setup
-
-Python **3.11** virtualenv at the repo root, `.venv` (NeMo does not support 3.13).
-Always run with `./.venv/bin/python`.
+python 3.11 venv at the root (`.venv`). nemo doesnt work on 3.13 so dont bother trying. always use `./.venv/bin/python`.
 
 ```bash
-# the venv already exists; to recreate from scratch:
+# venv already exists. if you need to rebuild it:
 /opt/homebrew/bin/python3.11 -m venv .venv
 ./.venv/bin/python -m pip install "numpy<2" faiss-cpu onnxruntime librosa \
     soundfile Levenshtein rapidfuzz datasets "nemo_toolkit[asr]"
 ```
 
-The FastConformer model (~0.5 GB) downloads from Hugging Face on first run and is
-cached by NeMo.
+the fastconformer model (~0.5gb) downloads from huggingface the first time, then its cached.
 
-> **macOS gotchas the code already handles:** faiss must be imported *after*
-> torch (or it segfaults), `KMP_DUPLICATE_LIB_OK=TRUE` is set, and inference runs
-> on **CPU** (MPS is ~3.7× slower here for single clips).
+mac stuff the code already deals with: import faiss AFTER torch or it segfaults, we set KMP_DUPLICATE_LIB_OK=TRUE, and everything runs on cpu because mps is somehow 3.7x slower for single clips.
 
----
-
-## 1. Run the benchmark
-
-Score an experiment on a corpus. Metrics: recall / precision / sequence accuracy.
+## 1. run the benchmark
 
 ```bash
-# the winning method on the shipped unseen-reciter corpus (231 verses)
+# the winning method on the Neana set
 ./.venv/bin/python -m benchmark.runner --experiment c2c-direct --corpus test_corpus_neana
 
-# the research alternative
+# the other one
 ./.venv/bin/python -m benchmark.runner --experiment embedding-retrieval --corpus test_corpus_neana
 ```
 
-Results are written to `benchmark/results/<timestamp>_<experiment>_<corpus>.json`.
-Only `test_corpus_neana` ships here; the **v1 / v2 / v3** corpora belong to the
-upstream project and live under `yazin/benchmark/` (git-ignored).
+output goes to `benchmark/results/<timestamp>_<experiment>_<corpus>.json`. only `test_corpus_neana` is in our repo. the v1/v2/v3 sets are upstream's, they live in `yazin/benchmark/` (git-ignored).
 
-## 2. Compare against the baseline
+## 2. compare vs the baseline
 
-`compare/` runs **c2c-direct** vs the upstream **nvidia-fastconformer** on identical
-samples and reports **Recall / Precision / Accuracy / SeqAcc** plus a head-to-head.
-Each side runs in its own subprocess (their `shared` packages would otherwise clash).
+`compare/` runs us vs nvidia-fastconformer on the exact same samples, prints recall/precision/accuracy/seqacc + a head to head. each side runs in its own subprocess otherwise the two `shared` packages clash.
 
 ```bash
-# v1 corpus + a 100-sample mix of personal (crowdsourced) and professional reciters
+# v1 + a 100 sample mix of personal and pro reciters
 ./.venv/bin/python compare/run_comparison.py --tests v1 mixed100
 ```
 
-`--tests` accepts:
+`--tests` takes:
 
-| Token | Meaning |
+| token | what |
 |---|---|
-| `v1` | the upstream 53-sample v1 corpus (mixed, includes multi-verse spans) |
-| `mixed<N>` | cached corpus of N samples, 50 % personal + 50 % professional |
-| `personal<N>` | cached corpus of N personal (RetaSy crowdsourced) recitations |
-| `pro<N>` | cached corpus of N professional reciter clips |
-| `<int>` | N random professional clips (no caching) |
+| `v1` | the upstream 53 sample set (mixed, has multi-verse spans) |
+| `mixed<N>` | N samples, half personal half pro |
+| `personal<N>` | N personal (RetaSy crowdsourced) clips |
+| `pro<N>` | N pro reciter clips |
+| `<int>` | N random pro clips, not cached |
 
-Cached corpora must be **built once** first (they live under `compare/corpus_*`):
+the cached ones need building first (they go in `compare/corpus_*`):
 
 ```bash
-# build then test (example: 200 mixed = 100 personal + 100 professional)
+# build then run. example: 200 mixed = 100 personal + 100 pro
 ./.venv/bin/python compare/build_mixed_corpus.py --n 200
 ./.venv/bin/python compare/run_comparison.py --tests mixed200
 
-# personal-only (RetaSy caps at ~193 usable Hafs clips)
+# personal only. RetaSy only has ~193 usable Hafs clips so dont ask for more
 ./.venv/bin/python compare/build_mixed_corpus.py --personal 193
 ./.venv/bin/python compare/run_comparison.py --tests personal193
 ```
 
-`build_mixed_corpus.py` flags: `--n` (total, split 50/50), `--personal`,
-`--professional`, `--seed`. Results save to `compare/results_<test>_seed<seed>.json`.
+`build_mixed_corpus.py` flags: `--n` (total, split 50/50), `--personal`, `--professional`, `--seed`. results land in `compare/results_<test>_seed<seed>.json`.
 
-> Single-verse corpora make Recall = Precision = Accuracy = SeqAcc by construction;
-> the four metrics only diverge on multi-verse corpora like `v1`.
+note: on single-verse sets recall = precision = accuracy = seqacc, they're the same number. the four only split apart on multi-verse sets like v1.
 
-## 3. The 20-reciter dataset (optional, ~25 GB)
+## 3. the 20 reciter dataset (~25gb, optional)
 
-Only needed for `pro`/`mixed` comparisons and for embedding-retrieval indexing.
+only needed for `pro`/`mixed` compares and for embedding-retrieval indexing.
 
 ```bash
 ./.venv/bin/python tools/download_reciters.py
 ```
 
-Pulls full-Quran recitations for 20 distinct Hafs reciters from EveryAyah into the
-git-ignored `data/reciters/<reciter>/`. Resumable, disk-guarded, can't hang.
+grabs the full quran for 20 different Hafs reciters off EveryAyah into `data/reciters/<reciter>/` (git-ignored). it resumes if it dies, watches disk space, and wont hang.
 
-## 4. The web app (local + deploy)
+## 4. the web app
 
-The live app records audio in the browser and sends it to a FastAPI server that runs
-c2c-direct. To run it locally:
+it records you in the browser and identifies live - every ~1.6s it reruns c2c-direct on everything you've said so far, so the match shows up and then grows as you keep going (36:1 then 36:1-2 then 36:1-5). every update has the full audio so accuracy doesnt drop. naive chunk-by-chunk streaming would tank it, we dont do that. one final pass when you stop.
+
+run it locally:
 
 ```bash
 cd deploy/app
-# the server needs the model baked in; copy it from the HF cache once:
+# server needs the model baked in, copy it from the hf cache once:
 cp ~/.cache/huggingface/hub/models--nvidia--stt_ar_fastconformer_*/snapshots/*/*.nemo model/model.nemo
 PORT=8099 ../../.venv/bin/python server.py
-# open http://localhost:8099
+# go to http://localhost:8099
 ```
 
-Endpoints: `GET /` (web UI), `POST /identify` (multipart audio → verse JSON),
-`GET /health`. To rebuild and redeploy to Cloud Run, see
-**[`deploy/README.md`](deploy/README.md)**.
+endpoints: `GET /` (the ui), `POST /identify` (audio in, verse json out), `GET /health`. for rebuilding + redeploying to cloud run see `deploy/README.md`.
 
----
-
-## How c2c-direct works
+## how c2c-direct actually works
 
 ```
-audio → FastConformer CTC log-probs → greedy transcript
-      → build Quran candidate verses/spans (text retrieval)
-      → re-rank candidates by forced CTC score of the audio against each text
-      → emit best surah:ayah (or ayah range)
+audio -> fastconformer ctc log-probs -> greedy transcript
+      -> pull candidate verses/spans by text
+      -> rescore each candidate with forced ctc on the audio
+      -> spit out the best surah:ayah (or a range)
 ```
 
-When the greedy transcript is a confident text match it's trusted directly; when it
-isn't, a shortlist of candidate verses is re-scored by how well the audio's CTC
-log-probabilities support each candidate's exact text
-(`torch.nn.functional.ctc_loss`). This repairs the hard cases — multi-verse spans
-and noisy decodes — without regressing the easy ones. No leakage: candidates come
-only from the decoded audio, never the manifest, filename, or ground truth.
+if the greedy transcript is a confident text match we just trust it. if its not, we take a shortlist of candidate verses and rescore them by how well the audio's ctc log-probs back each one's exact text (`torch.nn.functional.ctc_loss`). thats what fixes the hard cases - multi-verse spans, messy decodes - without breaking the easy ones. no cheating: candidates come from the decoded audio only, never the manifest/filename/answer.
 
-`embedding-retrieval` (the alternative) skips text decoding and does FAISS nearest-
-verse search on a mean-pooled CTC vector. Zero-training it hits 66.7 % recall — far
-above the upstream's prior embedding attempts (0 %) — but a single pooled vector
-can't split multi-verse clips, so it doesn't beat the baseline. Kept for the
-write-up and future streaming/contrastive work.
+`embedding-retrieval` (the loser) skips text entirely, does faiss nearest-verse on a mean-pooled ctc vector. zero training it got 66.7% which is way better than the upstream embedding tries (0%), so the signal is real, but one pooled vector cant split multi-verse clips so it never beat the baseline. kept it for the writeup and maybe future streaming work.
 
-## Experiment interface
+## experiment interface
 
-Every experiment under `experiments/` exports:
+every experiment in `experiments/` exports:
 
 ```python
 def predict(audio_path: str) -> dict:
@@ -194,5 +151,5 @@ def predict(audio_path: str) -> dict:
     #  "score": float, "transcript": str, "candidates": [...]}
     # no match -> surah=0, ayah=0, score=0.0
 
-def model_size() -> int:   # deployable size in bytes
+def model_size() -> int:   # size in bytes
 ```
