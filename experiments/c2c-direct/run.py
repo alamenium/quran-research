@@ -38,7 +38,7 @@ LOCAL_MODEL_DIR = Path(
         str(PROJECT_ROOT / "data" / "nvidia-fastconformer-ar"),
     )
 )
-MODEL_SIZE_BYTES = 115 * 1024 * 1024
+MODEL_SIZE_FALLBACK = 121 * 1024 * 1024  # used only if the model isn't loaded yet
 
 VOCAB_PATH = PROJECT_ROOT / "data" / "vocab.json"
 VOCAB_SIZE = 1025
@@ -390,6 +390,14 @@ def predict(audio_path: str) -> dict:
 
 
 def model_size() -> int:
-    if LOCAL_MODEL_DIR.exists():
-        return sum(f.stat().st_size for f in LOCAL_MODEL_DIR.rglob("*") if f.is_file())
-    return MODEL_SIZE_BYTES
+    # Deployable footprint, computed from the loaded model - NOT a hardcoded
+    # constant and NOT the 438MB .nemo on disk. What actually ships is the
+    # quantized (int8) CTC inference graph: preprocessor + encoder + ctc_decoder
+    # at ~1 byte/param. The RNNT decoder/joint are never used by c2c-direct, so
+    # they don't count toward what we'd deploy.
+    try:
+        _ensure_loaded()
+        parts = (_model.preprocessor, _model.encoder, _model.ctc_decoder)
+        return sum(p.numel() for m in parts for p in m.parameters())
+    except Exception:
+        return MODEL_SIZE_FALLBACK

@@ -172,6 +172,91 @@
       text-align: right;
       font-family: var(--font-arabic);
     }
+
+    /* ── File drop ── */
+    #file-row { min-height: 1.2em; }
+    .link-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--text-muted); font-size: 0.85rem; letter-spacing: 0.02em;
+      text-decoration: underline; text-underline-offset: 3px;
+      text-decoration-color: var(--text-faint);
+      transition: color 0.2s;
+    }
+    .link-btn:hover { color: var(--text-light); }
+    body.dragging { background: var(--accent-warm); }
+    body.dragging #recorder { outline: 2px dashed var(--text-muted); outline-offset: 1rem; border-radius: 1rem; }
+
+    /* ── Local panel ── */
+    #local-panel {
+      max-width: var(--max-width);
+      margin: 0 auto 1rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--text-faint);
+      border-radius: 12px;
+      background: var(--bg-warm);
+      animation: fade-in 0.4s ease;
+    }
+    .switch { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; user-select: none; }
+    .switch input { width: 1.05rem; height: 1.05rem; accent-color: #b8986a; cursor: pointer; }
+    .switch span { font-size: 0.9rem; color: var(--text-light); }
+
+    .local-tests { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--text-faint); }
+    .local-tests-label {
+      display: block; font-size: 0.72rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.7rem;
+    }
+    .test-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .test-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--bg); border: 1px solid var(--text-faint); border-radius: 22px;
+      padding: 0.5rem 1rem; font-size: 0.88rem; color: var(--text);
+      cursor: pointer; transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+    }
+    .test-btn:hover:not(:disabled) { border-color: #b8986a; background: #fff; }
+    .test-btn em { font-style: normal; font-size: 0.74rem; color: var(--text-muted); }
+    .test-btn:disabled, .test-btn.locked { opacity: 0.45; cursor: not-allowed; }
+    .pro-test { display: inline-flex; align-items: center; gap: 0.4rem; }
+    #pro-n {
+      width: 4rem; padding: 0.45rem 0.5rem; font-size: 0.85rem;
+      border: 1px solid var(--text-faint); border-radius: 8px; background: var(--bg); color: var(--text);
+    }
+    #pro-n:disabled { opacity: 0.45; }
+    #pro-lock-msg {
+      margin-top: 0.7rem; font-size: 0.82rem; color: #9a6b4b;
+      background: rgba(180,120,60,0.08); border-radius: 8px; padding: 0.55rem 0.75rem;
+    }
+
+    /* ── Batch results ── */
+    #batch-result { margin-top: 1.1rem; }
+    .batch-head { font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.7rem; }
+    .batch-err { font-size: 0.85rem; color: #b3503c; }
+    .bar-row { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: var(--text-light); margin: 0.35rem 0; }
+    .bar-row > span:first-child { flex: 0 0 11rem; }
+    .bar { flex: 1; height: 7px; background: var(--text-faint); border-radius: 4px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; background: #b8986a; transition: width 0.3s; }
+    .batch-tbl { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.3rem; }
+    .batch-tbl th { text-align: right; font-weight: 600; color: var(--text-muted); padding: 0.4rem 0.6rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .batch-tbl th:first-child, .batch-tbl td:first-child { text-align: left; }
+    .batch-tbl td { padding: 0.45rem 0.6rem; text-align: right; border-top: 1px solid var(--text-faint); font-variant-numeric: tabular-nums; }
+    .batch-tbl td.lbl { color: var(--text); font-weight: 600; }
+    .batch-h2h { margin-top: 0.7rem; font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ── Compare (two-column) ── */
+    .compare-banner {
+      text-align: center; padding: 0.7rem 1rem; border-radius: 10px; margin-bottom: 1.25rem;
+      font-size: 0.9rem; letter-spacing: 0.01em;
+    }
+    .compare-banner.agree { background: rgba(120,160,90,0.12); color: #5d7a3a; }
+    .compare-banner.differ { background: rgba(180,120,60,0.12); color: #9a6b4b; }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 680px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-col { border: 1px solid var(--text-faint); border-radius: 12px; padding: 1rem 1.1rem; background: var(--bg); }
+    .compare-col-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.8rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--text-faint); }
+    .compare-col-title { font-size: 0.82rem; font-weight: 600; color: var(--text-light); }
+    .compare-col-meta { font-size: 0.74rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .compare-col .verse-group { margin: 0; }
+    .compare-col .verse-body { font-size: 1.55rem; }
+    .compare-none { color: var(--text-muted); font-size: 0.88rem; padding: 1.5rem 0; text-align: center; }
   </style>
 </head>
 <body>
@@ -192,6 +277,33 @@
       </button>
     </div>
     <span id="recorder-label">Tap to recite</span>
+    <div id="file-row">
+      <input type="file" id="file-input" accept="audio/*,.mp3,.wav,.m4a,.ogg" hidden>
+      <button id="btn-file" class="link-btn">or drop / choose an audio file (mp3, wav)</button>
+    </div>
+  </div>
+
+  <!-- local-only panel: revealed by /local/status when run from the repo -->
+  <div id="local-panel" hidden>
+    <label class="switch">
+      <input type="checkbox" id="compare-toggle">
+      <span>Compare with baseline (nvidia-fastconformer)</span>
+    </label>
+
+    <div class="local-tests">
+      <span class="local-tests-label">Batch comparison — ours vs baseline</span>
+      <div class="test-btns">
+        <button class="test-btn" data-test="v1">Run v1 test<em>53 clips</em></button>
+        <button class="test-btn" data-test="personal193">Personal readers<em>193 clips</em></button>
+        <span class="pro-test">
+          <button class="test-btn" id="pro-btn" data-test="pro">Professional readers<em id="pro-em">random</em></button>
+          <input type="number" id="pro-n" value="50" min="1" max="2000" aria-label="how many clips">
+        </span>
+      </div>
+      <p id="pro-lock-msg" hidden></p>
+    </div>
+
+    <div id="batch-result" hidden></div>
   </div>
 
   <!-- result (hidden until identification) -->

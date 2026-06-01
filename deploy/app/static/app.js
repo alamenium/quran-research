@@ -14,12 +14,19 @@ const versesEl    = $("verses");
 const errorMsg    = $("error-msg");
 const canvas      = $("viz-canvas");
 const ctx         = canvas.getContext("2d");
+// local-only controls (present in markup, revealed by initLocal when available)
+const btnFile     = $("btn-file");
+const fileInput   = $("file-input");
+const localPanel  = $("local-panel");
+const compareTog  = $("compare-toggle");
+const batchBox    = $("batch-result");
 
 // ── State ────────────────────────────────────────────────────────────────────
 const STATE = { IDLE: 0, RECORDING: 1, PROCESSING: 2 };
 let state = STATE.IDLE;
 let mediaRec = null, stream = null, chunks = [];
 let audioCtx = null, analyser = null, vizFrame = null;
+let compareMode = false;   // when on, audio is sent to /compare (ours vs baseline)
 
 // ── Arabic numerals ───────────────────────────────────────────────────────────
 const toArab = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[+d]);
@@ -144,7 +151,12 @@ async function startRecording() {
   errorMsg.hidden = true;
   resultRef.textContent = "Listening…";
 
-  liveTimer = setInterval(sendSnapshot, LIVE_INTERVAL_MS);
+  // compare mode runs two models, so it's a single pass on stop (not live).
+  if (compareMode) {
+    resultRef.textContent = "Recording… tap to compare";
+  } else {
+    liveTimer = setInterval(sendSnapshot, LIVE_INTERVAL_MS);
+  }
 }
 
 function stopRecording() {
@@ -178,7 +190,12 @@ async function sendSnapshot(isFinal = false) {
 async function onRecordingStop() {
   // one final, authoritative pass over the complete recording
   inFlight = false;
-  await sendSnapshot(true);
+  if (compareMode) {
+    await runCompare(new Blob(chunks, { type: mimeType || "audio/webm" }), "rec.webm")
+      .catch(() => showError("compare failed"));
+  } else {
+    await sendSnapshot(true);
+  }
   setIdle();
 }
 
@@ -329,3 +346,262 @@ function sizeCanvas() {
 }
 window.addEventListener("resize", sizeCanvas);
 sizeCanvas();
+
+// ══════════════════════════════════════════════════════════════════════════════
+// File drop-in, compare, and local batch tests.
+// These work against /compare and /local/* which only exist when the server runs
+// from the repo checkout. The file-drop itself works everywhere (it's just an
+// alternate input source for /identify or /compare).
+// ══════════════════════════════════════════════════════════════════════════════
+
+// ── small helpers ──────────────────────────────────────────────────────────────
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g,
+  c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = x => (Number(x) * 100).toFixed(1) + "%";
+const fmtMB = b => b ? Math.round(b / 1048576) + " MB" : "—";
+
+// ── file drop / picker ──────────────────────────────────────────────────────────
+function handleFile(file) {
+  if (!file) return;
+  if (state === STATE.RECORDING) stopRecording();
+  resultEl.hidden = false;
+  versesEl.innerHTML = "";
+  errorMsg.hidden = true;
+  setProcessing();
+  recLabel.textContent = compareMode ? "Comparing…" : "Identifying…";
+  resultRef.textContent = `${file.name}…`;
+  (compareMode ? runCompare(file, file.name) : runIdentify(file, file.name))
+    .catch(() => showError("could not process that file"))
+    .finally(setIdle);
+}
+
+async function runIdentify(blob, filename) {
+  const fd = new FormData();
+  fd.append("audio", blob, filename);
+  const resp = await fetch("/identify", { method: "POST", body: fd });
+  if (!resp.ok) { showError("server error"); return; }
+  renderResult(await resp.json(), false);
+}
+
+function wireFiles() {
+  btnFile.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", e => {
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+    fileInput.value = "";
+  });
+  // drag + drop anywhere on the page
+  let depth = 0;
+  window.addEventListener("dragenter", e => {
+    e.preventDefault(); depth++; document.body.classList.add("dragging");
+  });
+  window.addEventListener("dragover", e => e.preventDefault());
+  window.addEventListener("dragleave", e => {
+    e.preventDefault(); if (--depth <= 0) document.body.classList.remove("dragging");
+  });
+  window.addEventListener("drop", e => {
+    e.preventDefault(); depth = 0; document.body.classList.remove("dragging");
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+}
+
+// ── compare (ours vs baseline) ───────────────────────────────────────────────────
+async function runCompare(blob, filename) {
+  resultEl.hidden = false;
+  errorMsg.hidden = true;
+  versesEl.innerHTML = "";
+  resultRef.textContent = "Comparing…";
+  const fd = new FormData();
+  fd.append("audio", blob, filename);
+  const resp = await fetch("/compare", { method: "POST", body: fd });
+  if (!resp.ok) { showError("compare failed"); return; }
+  renderCompare(await resp.json());
+}
+
+function renderCompare(d) {
+  versesEl.innerHTML = "";
+  errorMsg.hidden = true;
+  resultEl.hidden = false;
+  const { ours, yazin, agreement, model_size } = d;
+  resultRef.textContent = agreement.match ? "Both models agree" : "Models differ";
+
+  const banner = el("div", "compare-banner " + (agreement.match ? "agree" : "differ"));
+  banner.textContent = agreement.match
+    ? `Both agree — ${refStr(ours.surah, ours.ayah, ours.ayah_end)}`
+    : `Models differ — ${agreement.overlap} ayah${agreement.overlap === 1 ? "" : "s"} in common`;
+  versesEl.appendChild(banner);
+
+  const grid = el("div", "compare-grid");
+  grid.appendChild(compareCol("Ours · c2c-direct", ours, model_size && model_size.ours));
+  grid.appendChild(compareCol("Baseline · nvidia-fastconformer", yazin, model_size && model_size.yazin));
+  versesEl.appendChild(grid);
+}
+
+function compareCol(title, side, sizeBytes) {
+  const col = el("div", "compare-col");
+  const head = el("div", "compare-col-head");
+  head.appendChild(el("span", "compare-col-title", title));
+  head.appendChild(el("span", "compare-col-meta", fmtMB(sizeBytes)));
+  col.appendChild(head);
+
+  if (side && side.found && side.verses && side.verses.length) {
+    col.appendChild(renderGroup(side));
+    if (side.transcript) {
+      const t = el("p", "transcript-line", side.transcript);
+      t.dir = "rtl";
+      col.appendChild(t);
+    }
+  } else {
+    const msg = side && side.error ? `error: ${side.error}`
+      : side && side.transcript ? `heard “${side.transcript}” — no match`
+      : "no verse matched";
+    col.appendChild(el("div", "compare-none", msg));
+  }
+  return col;
+}
+
+// ── local panel + batch tests ────────────────────────────────────────────────────
+async function initLocal() {
+  let info;
+  try { info = await (await fetch("/local/status")).json(); }
+  catch { return; }
+  if (!info || !info.local) return;
+
+  localPanel.hidden = false;
+  compareTog.addEventListener("change", e => { compareMode = e.target.checked; });
+
+  // lock the professional test unless the (~25GB) reciter set is downloaded
+  const rec = info.reciters || {};
+  const proBtn = $("pro-btn"), proN = $("pro-n"), lock = $("pro-lock-msg"), proEm = $("pro-em");
+  if (!rec.available) {
+    proBtn.disabled = true; proN.disabled = true; proBtn.classList.add("locked");
+    lock.hidden = false;
+    lock.textContent = "Professional reciters aren’t downloaded yet — run "
+      + "tools/download_reciters.py to fetch them, then this test unlocks.";
+  } else {
+    proEm.textContent = `${rec.count} reciters`;
+  }
+
+  // lock corpus-based tests if their corpus isn't present
+  const corp = info.corpora || {};
+  if (!corp.v1) lockBtn("v1", "v1 corpus not found");
+  if (!corp.personal193) lockBtn("personal193", "personal-193 corpus not built");
+
+  document.querySelectorAll(".test-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      if (b.disabled) return;
+      const test = b.dataset.test;
+      const spec = test === "pro"
+        ? { test: "pro", n: parseInt(proN.value || "50", 10) }
+        : { test };
+      startBatch(spec);
+    });
+  });
+}
+
+function lockBtn(test, msg) {
+  const b = document.querySelector(`.test-btn[data-test="${test}"]`);
+  if (b) { b.disabled = true; b.classList.add("locked"); b.title = msg; }
+}
+
+function setBatchBusy(busy) {
+  document.querySelectorAll(".test-btn").forEach(b => {
+    if (!b.classList.contains("locked")) b.disabled = busy;
+  });
+  const proN = $("pro-n");
+  if (proN && !proN.classList.contains("locked") && !$("pro-btn").classList.contains("locked")) {
+    proN.disabled = busy;
+  }
+}
+
+async function startBatch(spec) {
+  setBatchBusy(true);
+  batchBox.hidden = false;
+  batchBox.innerHTML = `<div class="batch-head">starting ${esc(spec.test)}…</div>`;
+  try {
+    const resp = await fetch("/local/batch", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(spec),
+    });
+    if (!resp.ok) {
+      const e = await resp.json().catch(() => ({}));
+      batchBox.innerHTML = `<div class="batch-err">${esc(e.detail || ("error " + resp.status))}</div>`;
+      setBatchBusy(false);
+      return;
+    }
+    const { job_id } = await resp.json();
+    pollBatch(job_id);
+  } catch (e) {
+    batchBox.innerHTML = `<div class="batch-err">${esc(String(e))}</div>`;
+    setBatchBusy(false);
+  }
+}
+
+async function pollBatch(id) {
+  try {
+    const s = await (await fetch(`/local/batch/${id}`)).json();
+    renderBatch(s);
+    if (s.state === "running" || s.state === "starting") {
+      setTimeout(() => pollBatch(id), 700);
+    } else {
+      setBatchBusy(false);
+    }
+  } catch {
+    setTimeout(() => pollBatch(id), 1500);
+  }
+}
+
+function renderBatch(s) {
+  batchBox.hidden = false;
+  if (s.state === "error") {
+    batchBox.innerHTML = `<div class="batch-err">batch failed: ${esc(s.error || "unknown")}</div>`;
+    return;
+  }
+  let html = `<div class="batch-head">${esc(s.desc || s.test)} · ${esc(s.state)}`
+    + (s.elapsed ? ` · ${s.elapsed}s` : "") + `</div>`;
+
+  const impls = Object.keys(s.progress || {});
+  if (s.state !== "done" && impls.length) {
+    html += impls.map(l => {
+      const p = s.progress[l] || {};
+      const t = p.total || 0, dn = p.done || 0;
+      const w = t ? Math.round(100 * dn / t) : 0;
+      return `<div class="bar-row"><span>${esc(l)}</span>`
+        + `<div class="bar"><i style="width:${w}%"></i></div>`
+        + `<span>${dn}/${t || "?"}</span></div>`;
+    }).join("");
+  }
+  if (s.result && s.result.results) html += batchTable(s.result);
+  batchBox.innerHTML = html;
+}
+
+function batchTable(r) {
+  const labels = Object.keys(r.results);
+  let t = `<table class="batch-tbl"><thead><tr><th></th><th>Recall</th>`
+    + `<th>Prec</th><th>Acc</th><th>SeqAcc</th><th>ms/clip</th></tr></thead><tbody>`;
+  labels.forEach(l => {
+    const m = r.results[l];
+    const ms = (m.wall_time_s && m.n) ? Math.round(m.wall_time_s / m.n * 1000) : 0;
+    t += `<tr><td class="lbl">${esc(l)}</td><td>${pct(m.recall)}</td>`
+      + `<td>${pct(m.precision)}</td><td>${pct(m.acc)}</td>`
+      + `<td>${pct(m.seq)}</td><td>${ms}</td></tr>`;
+  });
+  t += `</tbody></table>`;
+  const h = r.head_to_head;
+  if (h) {
+    t += `<div class="batch-h2h">exact-sequence head-to-head — `
+      + Object.keys(h).map(k => `${esc(k.replace(/_/g, " "))}: ${h[k]}`).join(" · ")
+      + `</div>`;
+  }
+  return t;
+}
+
+// ── boot ──────────────────────────────────────────────────────────────────────
+wireFiles();
+initLocal();

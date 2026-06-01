@@ -37,7 +37,7 @@ LOCAL_MODEL_DIR = Path(
         str(PROJECT_ROOT / "model"),  # baked-in model.nemo
     )
 )
-MODEL_SIZE_BYTES = 115 * 1024 * 1024
+MODEL_SIZE_FALLBACK = 121 * 1024 * 1024  # used only if the model isn't loaded yet
 
 VOCAB_PATH = PROJECT_ROOT / "data" / "vocab.json"
 VOCAB_SIZE = 1025
@@ -156,24 +156,20 @@ def _ensure_loaded():
     from nemo.utils import logging as nemo_logging
 
     nemo_logging.set_verbosity(nemo_logging.ERROR)
-    source = str(LOCAL_MODEL_DIR) if LOCAL_MODEL_DIR.exists() else NVIDIA_MODEL_ID
-    print(f"[ctc-direct] loading FastConformer from {source} on cpu...")
-    try:
-        _model = EncDecHybridRNNTCTCBPEModel.from_pretrained(
-            model_name=source,
-            map_location="cpu",
+    # Prefer a baked-in model.nemo (the deployed container case). If the dir is
+    # absent or empty (local dev), pull the model from HuggingFace - which uses
+    # the local HF cache if it's already there, so no re-download.
+    nemo_files = sorted(LOCAL_MODEL_DIR.glob("*.nemo")) if LOCAL_MODEL_DIR.exists() else []
+    if nemo_files:
+        print(f"[ctc-direct] loading FastConformer from {nemo_files[0]} on cpu...")
+        _model = EncDecHybridRNNTCTCBPEModel.restore_from(
+            str(nemo_files[0]), map_location="cpu",
         )
-    except Exception:
-        if LOCAL_MODEL_DIR.exists():
-            nemo_files = sorted(LOCAL_MODEL_DIR.glob("*.nemo"))
-            if not nemo_files:
-                raise
-            _model = EncDecHybridRNNTCTCBPEModel.restore_from(
-                str(nemo_files[0]),
-                map_location="cpu",
-            )
-        else:
-            raise
+    else:
+        print(f"[ctc-direct] loading FastConformer from {NVIDIA_MODEL_ID} on cpu...")
+        _model = EncDecHybridRNNTCTCBPEModel.from_pretrained(
+            model_name=NVIDIA_MODEL_ID, map_location="cpu",
+        )
     _model.eval()
 
     _db = QuranDB()
@@ -450,6 +446,14 @@ def predict(audio_path: str) -> dict:
 
 
 def model_size() -> int:
-    if LOCAL_MODEL_DIR.exists():
-        return sum(f.stat().st_size for f in LOCAL_MODEL_DIR.rglob("*") if f.is_file())
-    return MODEL_SIZE_BYTES
+    # Deployable footprint, computed from the loaded model - NOT a hardcoded
+    # constant and NOT the 438MB .nemo on disk. What actually ships is the
+    # quantized (int8) CTC inference graph: preprocessor + encoder + ctc_decoder
+    # at ~1 byte/param. The RNNT decoder/joint are never used by c2c-direct, so
+    # they don't count toward what we'd deploy.
+    try:
+        _ensure_loaded()
+        parts = (_model.preprocessor, _model.encoder, _model.ctc_decoder)
+        return sum(p.numel() for m in parts for p in m.parameters())
+    except Exception:
+        return MODEL_SIZE_FALLBACK

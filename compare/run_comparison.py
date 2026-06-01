@@ -13,12 +13,18 @@
 #   ./.venv/bin/python compare/run_comparison.py --tests v1 mixed100
 import argparse
 import json
+import os
 import random
 import subprocess
 import sys
 import time
 from collections import defaultdict
 from pathlib import Path
+
+# Set by main() in --json mode: emit(**obj) writes one JSON event line to the
+# real stdout while all human prints/tqdm are redirected to stderr. In normal
+# mode emit() is a no-op and prints go to stdout as usual.
+EMIT = lambda **_: None
 
 REPO = Path(__file__).resolve().parent.parent
 RECITERS_DIR = REPO / "data" / "reciters"
@@ -161,7 +167,7 @@ def samples_from_reciters(n, seed):
 # --------------------------------------------------------------------------
 # Run one implementation in a subprocess with a live progress bar
 # --------------------------------------------------------------------------
-def run_impl(label, cfg, samples):
+def run_impl(label, cfg, samples, progress_cb=None):
     worker_samples = [{"id": s["id"], "path": s["path"]} for s in samples]
     payload = json.dumps({"project_root": cfg["project_root"],
                           "run_py": cfg["run_py"], "samples": worker_samples})
@@ -193,6 +199,8 @@ def run_impl(label, cfg, samples):
                 elif done % max(1, total // 20) == 0:
                     print(f"    {label}: {done}/{tot}", flush=True)
                 last = done
+                if progress_cb:
+                    progress_cb(done, total)
             elif line.startswith("LOAD"):
                 if bar:
                     bar.set_postfix_str("loading model...")
@@ -262,13 +270,19 @@ def run_test(name, samples, desc, seed):
     print(f"\n{C.B}{'='*82}{C.R}")
     print(f"{C.B}  TEST: {name}   ({desc}){C.R}")
     print(f"{C.B}{'='*82}{C.R}\n")
+    EMIT(event="test_start", test=name, desc=desc, n=len(samples),
+         impls=list(IMPLS))
 
     results = {}; timings = {}
     for label, cfg in IMPLS.items():
+        EMIT(event="impl_start", test=name, impl=label)
         t0 = time.time()
-        preds = run_impl(label, cfg, samples)
+        preds = run_impl(label, cfg, samples,
+                         progress_cb=lambda d, t, _l=label: EMIT(
+                             event="progress", test=name, impl=_l, done=d, total=t))
         timings[label] = time.time() - t0
         results[label] = evaluate(samples, preds)
+        EMIT(event="impl_done", test=name, impl=label, time_s=timings[label])
 
     print(f"\n  {C.B}{'Implementation':<22}{'Recall':>9}{'Prec':>9}{'Acc':>9}"
           f"{'SeqAcc':>9}{'Time':>9}{'ms/clip':>9}{C.R}")
@@ -301,7 +315,7 @@ def run_test(name, samples, desc, seed):
             print(f"    {src:<12} n={nn:<4} {la}={ra:.0%}  {lb}={rb:.0%}")
 
     out = REPO / "compare" / f"results_{name}_seed{seed}.json"
-    json.dump({
+    summary = {
         "test": name, "desc": desc, "seed": seed, "n": len(samples),
         "results": {label: {k: results[label][k]
                             for k in ("n", "recall", "precision", "acc", "seq",
@@ -309,8 +323,10 @@ def run_test(name, samples, desc, seed):
                     | {"wall_time_s": timings[label]} for label in IMPLS},
         "head_to_head": {"both_correct": both, "both_wrong": neither,
                          f"{la}_only": a_only, f"{lb}_only": b_only},
-    }, open(out, "w"), ensure_ascii=False, indent=2)
+    }
+    json.dump(summary, open(out, "w"), ensure_ascii=False, indent=2)
     print(f"\n  {C.DIM}saved -> {out}{C.R}")
+    EMIT(event="test_done", **summary)
 
 
 def main():
@@ -319,7 +335,22 @@ def main():
                     help="any of: v1 | mixed<N> | personal<N> | pro<N> "
                          "(cached corpora) | <int> (random professional-only)")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--json", action="store_true",
+                    help="stream machine-readable JSON events on stdout (for the "
+                         "local web UI); human output + progress bars go to stderr")
     a = ap.parse_args()
+
+    if a.json:
+        # Hand the real stdout to EMIT only; send every human print()/tqdm bar to
+        # stderr so the JSON event stream stays clean and parseable line-by-line.
+        global EMIT
+        _fh = os.fdopen(os.dup(1), "w")
+        sys.stdout = sys.stderr
+
+        def EMIT(**obj):  # noqa: F811
+            _fh.write(json.dumps(obj, ensure_ascii=False) + "\n")
+            _fh.flush()
+
     if not HAVE_TQDM:
         print("note: tqdm not found, progress will just be periodic prints")
 
@@ -353,6 +384,8 @@ def main():
         n = int(t)
         samples, desc = samples_from_reciters(n, a.seed)
         run_test(str(n), samples, desc, a.seed)
+
+    EMIT(event="all_done")
 
 
 if __name__ == "__main__":
