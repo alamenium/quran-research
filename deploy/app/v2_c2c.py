@@ -1,12 +1,10 @@
-# c2c-direct. same fastconformer model as the baseline, but when the greedy
-# transcript isnt a confident match we fall back to forced ctc scoring instead
-# of just trusting fuzzy text match.
-#
-# audio -> ctc log-probs -> greedy transcript -> candidate verses
-#       -> forced ctc score on each candidate -> best one wins
-#
-# only exports predict() + model_size(). no transcribe() on purpose - that way
-# the runner scores the verse/span we emit directly.
+# TrueVerse v2-c2c, the version that runs on the server.
+# same fastconformer model as TrueVerse v1-textmatch. when greedy transcript isnt a
+# confident match we rescore candidates with forced ctc instead of just fuzzy
+# text matching.
+#   audio -> ctc log-probs -> greedy transcript -> candidate verses
+#         -> forced ctc score each one -> best wins
+# only predict() + model_size(). no transcribe() on purpose.
 
 from __future__ import annotations
 
@@ -24,7 +22,8 @@ import torch
 import torch.nn.functional as F
 from Levenshtein import ratio
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+# Container layout is flat: /app/v2_c2c.py, /app/shared, /app/data, /app/model.
+PROJECT_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from shared.audio import load_audio  # noqa: E402
@@ -35,7 +34,7 @@ NVIDIA_MODEL_ID = "nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0"
 LOCAL_MODEL_DIR = Path(
     os.getenv(
         "NVIDIA_FASTCONFORMER_LOCAL_MODEL_DIR",
-        str(PROJECT_ROOT / "data" / "nvidia-fastconformer-ar"),
+        str(PROJECT_ROOT / "model"),  # baked-in model.nemo
     )
 )
 MODEL_SIZE_FALLBACK = 121 * 1024 * 1024  # used only if the model isn't loaded yet
@@ -55,6 +54,44 @@ SPAN_PENALTY = float(os.getenv("FASTCONFORMER_CTC_DIRECT_SPAN_PENALTY", "0.05"))
 _model = None
 _db = None
 _vocab = None
+_subset = None  # {"keys":[...], "duplicates":{idx:[...]}, "supersets":{idx:[...]}}
+_key_to_idx = None
+
+
+def _load_subset_map():
+    # loads the subset map (precomputed from quran.json). we use it to show the
+    # alternatives that are actually valid - verses with identical text
+    # (duplicates) or that contain it (supersets). way better than fuzzy junk.
+    global _subset, _key_to_idx
+    if _subset is not None:
+        return
+    p = PROJECT_ROOT / "subset_map.json"
+    if not p.exists():
+        _subset, _key_to_idx = {}, {}
+        return
+    _subset = json.load(open(p))
+    _key_to_idx = {k: i for i, k in enumerate(_subset["keys"])}
+
+
+def _subset_alternatives(surah: int, ayah: int) -> list[tuple[int, int]]:
+    # verses that are exact duplicates or supersets of this one. empty for spans.
+    _load_subset_map()
+    if not _subset:
+        return []
+    i = _key_to_idx.get(f"{surah}:{ayah}")
+    if i is None:
+        return []
+    keys = _subset["keys"]
+    out, seen = [], set()
+    for group in ("duplicates", "supersets"):
+        for j in _subset.get(group, {}).get(str(i), []):
+            k = keys[j]
+            if k in seen:
+                continue
+            seen.add(k)
+            s, a = k.split(":")
+            out.append((int(s), int(a)))
+    return out
 
 
 def _install_kaldialign_fallback() -> None:
@@ -119,24 +156,20 @@ def _ensure_loaded():
     from nemo.utils import logging as nemo_logging
 
     nemo_logging.set_verbosity(nemo_logging.ERROR)
-    source = str(LOCAL_MODEL_DIR) if LOCAL_MODEL_DIR.exists() else NVIDIA_MODEL_ID
-    print(f"[ctc-direct] loading FastConformer from {source} on cpu...")
-    try:
-        _model = EncDecHybridRNNTCTCBPEModel.from_pretrained(
-            model_name=source,
-            map_location="cpu",
+    # Prefer a baked-in model.nemo (the deployed container case). If the dir is
+    # absent or empty (local dev), pull the model from HuggingFace - which uses
+    # the local HF cache if it's already there, so no re-download.
+    nemo_files = sorted(LOCAL_MODEL_DIR.glob("*.nemo")) if LOCAL_MODEL_DIR.exists() else []
+    if nemo_files:
+        print(f"[v2-c2c] loading FastConformer from {nemo_files[0]} on cpu...")
+        _model = EncDecHybridRNNTCTCBPEModel.restore_from(
+            str(nemo_files[0]), map_location="cpu",
         )
-    except Exception:
-        if LOCAL_MODEL_DIR.exists():
-            nemo_files = sorted(LOCAL_MODEL_DIR.glob("*.nemo"))
-            if not nemo_files:
-                raise
-            _model = EncDecHybridRNNTCTCBPEModel.restore_from(
-                str(nemo_files[0]),
-                map_location="cpu",
-            )
-        else:
-            raise
+    else:
+        print(f"[v2-c2c] loading FastConformer from {NVIDIA_MODEL_ID} on cpu...")
+        _model = EncDecHybridRNNTCTCBPEModel.from_pretrained(
+            model_name=NVIDIA_MODEL_ID, map_location="cpu",
+        )
     _model.eval()
 
     _db = QuranDB()
@@ -210,7 +243,7 @@ def _make_span(surah: int, start: int, end: int) -> dict | None:
 
 
 def _build_candidates(transcript: str) -> tuple[list[dict], dict | None]:
-    # grab a bunch of candidate verses by text + try consecutive spans near them
+    # grab candidate verses by text + try consecutive spans near them
     out: list[dict] = []
     seen = set()
     single_refs: list[tuple[int, int]] = []
@@ -236,7 +269,7 @@ def _build_candidates(transcript: str) -> tuple[list[dict], dict | None]:
         _add_candidate(out, seen, verse)
         single_refs.append((verse["surah"], verse["ayah"]))
 
-    # scan with spaces removed too, ctc bpe puts word boundaries in weird spots
+    # also scan with spaces stripped, ctc bpe puts word boundaries in odd places
     norm = normalize_arabic(transcript)
     spaceless = norm.replace(" ", "")
     scored = []
@@ -252,8 +285,8 @@ def _build_candidates(transcript: str) -> tuple[list[dict], dict | None]:
         _add_candidate(out, seen, c)
         single_refs.append((c["surah"], c["ayah"]))
 
-    # multi-ayah fix: if a single verse looks right, also try the windows
-    # around it so we can return a span (ayah_start..ayah_end)
+    # multi-ayah fix: if a single verse looks right, try windows around it so
+    # we can return a span instead of just one ayah
     for surah, ayah in single_refs[:TOP_SPAN_REFS]:
         verses = _db.get_surah(surah)
         max_ayah = len(verses)
@@ -267,7 +300,7 @@ def _build_candidates(transcript: str) -> tuple[list[dict], dict | None]:
 
 
 def _ctc_rerank(log_probs_np: np.ndarray, candidates: list[dict]) -> list[dict]:
-    # add ctc losses to each candidate, sort best first
+    # add ctc losses to each candidate and sort best first
     if not candidates:
         return []
 
@@ -353,8 +386,8 @@ def predict(audio_path: str) -> dict:
     if not candidates and not base:
         return _empty(transcript)
 
-    # if text match is already confident just use it. the ctc rerank is only
-    # for the shaky cases, dont want to wreck the clean ones
+    # confident text match? just use it. ctc rerank is only for the shaky ones,
+    # dont want to break the clean cases
     use_ctc = base is None or float(base.get("score", 0.0)) < FALLBACK_THRESHOLD
     ranked = _ctc_rerank(log_probs, candidates) if use_ctc else []
 
@@ -369,14 +402,37 @@ def predict(audio_path: str) -> dict:
     else:
         return _empty(transcript)
 
+    # build the candidate list. top is always `best` (the span, this is what
+    # drives recall). alternatives = the genuinely valid ones, not fuzzy noise:
+    #  1) exact duplicates/supersets from the subset map. e.g. for "الم" thats
+    #     the real siblings 2:1, 3:1, 29:1, 30:1, 31:1, 32:1
+    #  2) if subset map gave nothing and we ran the ctc rerank, use its runners-up
+    best_end = best.get("ayah_end") or best["ayah"]
     out_candidates = []
-    for cand in (ranked[:5] if ranked else [best]):
+    seen = {(best["surah"], best["ayah"], best_end)}
+
+    def _push(surah, ayah, ayah_end, sc):
+        key = (surah, ayah, ayah_end)
+        if key in seen:
+            return
+        seen.add(key)
         out_candidates.append({
-            "surah": cand["surah"],
-            "ayah": cand["ayah"],
-            "ayah_end": cand.get("ayah_end") or cand["ayah"],
-            "score": round(float(cand.get("final_score", cand.get("score", 0.0))), 4),
+            "surah": surah, "ayah": ayah, "ayah_end": ayah_end,
+            "score": round(float(sc), 4),
         })
+
+    _push(best["surah"], best["ayah"], best_end, score)
+
+    # 1) duplicate/superset siblings (only for single verses, spans are unique)
+    if best_end == best["ayah"]:
+        for s, a in _subset_alternatives(best["surah"], best["ayah"]):
+            _push(s, a, a, score)  # same audio fits them all
+
+    # 2) acoustic runners-up, only if subset map gave nothing and we ran the rerank
+    if len(out_candidates) == 1 and ranked:
+        for cand in ranked[1:6]:
+            _push(cand["surah"], cand["ayah"], cand.get("ayah_end") or cand["ayah"],
+                  math.exp(-cand["ctc_norm_loss"]) if math.isfinite(cand.get("ctc_norm_loss", float("inf"))) else 0.0)
 
     return {
         "surah": best["surah"],
@@ -393,7 +449,7 @@ def model_size() -> int:
     # Deployable footprint, computed from the loaded model - NOT a hardcoded
     # constant and NOT the 438MB .nemo on disk. What actually ships is the
     # quantized (int8) CTC inference graph: preprocessor + encoder + ctc_decoder
-    # at ~1 byte/param. The RNNT decoder/joint are never used by c2c-direct, so
+    # at ~1 byte/param. The RNNT decoder/joint are never used by v2-c2c, so
     # they don't count toward what we'd deploy.
     try:
         _ensure_loaded()

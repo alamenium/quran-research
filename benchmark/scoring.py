@@ -1,5 +1,5 @@
 # our own scorer. same scoring as the upstream runner (score_sequence + turning
-# a predict result into verse emissions) but doesnt import yazins stuff. tiny on
+# a predict result into verse emissions) but doesnt import v1-textmatch. tiny on
 # purpose, no deps.
 from __future__ import annotations
 

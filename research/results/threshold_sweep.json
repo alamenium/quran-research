@@ -1,0 +1,58 @@
+{
+ "0.70": {
+  "n": 241,
+  "accuracy": 0.979253112033195,
+  "stress_dev_accuracy": 0.9787234042553191,
+  "set_a_accuracy": 0.9811320754716981,
+  "rescored_share": 0.4024896265560166,
+  "mean_decode_ms": 267.6955020456243
+ },
+ "0.75": {
+  "n": 241,
+  "accuracy": 0.979253112033195,
+  "stress_dev_accuracy": 0.9787234042553191,
+  "set_a_accuracy": 0.9811320754716981,
+  "rescored_share": 0.43983402489626555,
+  "mean_decode_ms": 240.46099878004918
+ },
+ "0.80": {
+  "n": 241,
+  "accuracy": 0.979253112033195,
+  "stress_dev_accuracy": 0.9787234042553191,
+  "set_a_accuracy": 0.9811320754716981,
+  "rescored_share": 0.47717842323651455,
+  "mean_decode_ms": 245.22424619492568
+ },
+ "0.85": {
+  "n": 241,
+  "accuracy": 0.979253112033195,
+  "stress_dev_accuracy": 0.9787234042553191,
+  "set_a_accuracy": 0.9811320754716981,
+  "rescored_share": 0.4854771784232365,
+  "mean_decode_ms": 250.2278433484324
+ },
+ "0.90": {
+  "n": 241,
+  "accuracy": 0.979253112033195,
+  "stress_dev_accuracy": 0.9787234042553191,
+  "set_a_accuracy": 0.9811320754716981,
+  "rescored_share": 0.49377593360995853,
+  "mean_decode_ms": 246.86500980912206
+ },
+ "0.95": {
+  "n": 241,
+  "accuracy": 0.979253112033195,
+  "stress_dev_accuracy": 0.9787234042553191,
+  "set_a_accuracy": 0.9811320754716981,
+  "rescored_share": 0.5477178423236515,
+  "mean_decode_ms": 270.9324929294014
+ },
+ "1.01": {
+  "n": 241,
+  "accuracy": 0.979253112033195,
+  "stress_dev_accuracy": 0.9787234042553191,
+  "set_a_accuracy": 0.9811320754716981,
+  "rescored_share": 1.0,
+  "mean_decode_ms": 311.87050970539565
+ }
+}

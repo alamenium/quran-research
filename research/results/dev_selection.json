@@ -1,6 +1,6 @@
 {
  "configs": [
-  "original",
+  "v2_c2c",
   "S1_gate",
   "S2_feas",
   "S3_textfix",
@@ -12,17 +12,17 @@
   "S7_cap_raw",
   "S7_agree_raw",
   "S8_cap",
-  "S8_agree",
+  "v3_passage",
   "S8_cap_raw",
   "S8_agree_raw"
  ],
  "corpora": [
   "stress_dev",
-  "v1"
+  "set_a"
  ],
  "tag": "nemo",
  "summary": {
-  "original": {
+  "v2_c2c": {
    "by_corpus": {
     "stress_dev": {
      "n": 188,
@@ -32,7 +32,7 @@
      "seq": 0.6542553191489362,
      "seq_count": 123
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9924528301886792,
      "precision": 1.0,
@@ -82,7 +82,7 @@
      "seq": 0.0,
      "seq_count": 0
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 1.0,
      "precision": 1.0,
@@ -90,7 +90,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.9555555555555555,
      "precision": 1.0,
@@ -98,7 +98,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -106,7 +106,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -126,7 +126,7 @@
      "seq": 0.6542553191489362,
      "seq_count": 123
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9924528301886792,
      "precision": 1.0,
@@ -176,7 +176,7 @@
      "seq": 0.0,
      "seq_count": 0
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 1.0,
      "precision": 1.0,
@@ -184,7 +184,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.9555555555555555,
      "precision": 1.0,
@@ -192,7 +192,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -200,7 +200,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -220,7 +220,7 @@
      "seq": 0.6542553191489362,
      "seq_count": 123
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9924528301886792,
      "precision": 1.0,
@@ -270,7 +270,7 @@
      "seq": 0.0,
      "seq_count": 0
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 1.0,
      "precision": 1.0,
@@ -278,7 +278,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.9555555555555555,
      "precision": 1.0,
@@ -286,7 +286,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -294,7 +294,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -314,7 +314,7 @@
      "seq": 0.6648936170212766,
      "seq_count": 125
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9924528301886792,
      "precision": 1.0,
@@ -364,7 +364,7 @@
      "seq": 0.0,
      "seq_count": 0
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 1.0,
      "precision": 1.0,
@@ -372,7 +372,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.9555555555555555,
      "precision": 1.0,
@@ -380,7 +380,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -388,7 +388,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -408,7 +408,7 @@
      "seq": 0.5851063829787234,
      "seq_count": 110
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9924528301886792,
      "precision": 1.0,
@@ -458,7 +458,7 @@
      "seq": 0.0,
      "seq_count": 0
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 1.0,
      "precision": 1.0,
@@ -466,7 +466,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.9555555555555555,
      "precision": 1.0,
@@ -474,7 +474,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -482,7 +482,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -502,7 +502,7 @@
      "seq": 0.44148936170212766,
      "seq_count": 83
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9660377358490566,
      "precision": 0.9811320754716981,
@@ -552,7 +552,7 @@
      "seq": 0.0,
      "seq_count": 0
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 0.9444444444444444,
      "precision": 0.9444444444444444,
@@ -560,7 +560,7 @@
      "seq": 0.9444444444444444,
      "seq_count": 17
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.911111111111111,
      "precision": 1.0,
@@ -568,7 +568,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -576,7 +576,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -596,7 +596,7 @@
      "seq": 0.8138297872340425,
      "seq_count": 153
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9924528301886792,
      "precision": 1.0,
@@ -646,7 +646,7 @@
      "seq": 0.3333333333333333,
      "seq_count": 6
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 1.0,
      "precision": 1.0,
@@ -654,7 +654,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.9555555555555555,
      "precision": 1.0,
@@ -662,7 +662,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -670,7 +670,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -690,7 +690,7 @@
      "seq": 0.973404255319149,
      "seq_count": 183
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9924528301886792,
      "precision": 1.0,
@@ -740,7 +740,7 @@
      "seq": 0.9444444444444444,
      "seq_count": 17
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.9555555555555555,
      "precision": 1.0,
@@ -748,7 +748,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 1.0,
      "precision": 1.0,
@@ -756,7 +756,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -764,7 +764,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -784,7 +784,7 @@
      "seq": 0.9787234042553191,
      "seq_count": 184
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9924528301886792,
      "precision": 1.0,
@@ -834,7 +834,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 1.0,
      "precision": 1.0,
@@ -842,7 +842,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.9555555555555555,
      "precision": 1.0,
@@ -850,7 +850,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -858,7 +858,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -878,7 +878,7 @@
      "seq": 0.973404255319149,
      "seq_count": 183
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9660377358490566,
      "precision": 0.9811320754716981,
@@ -928,7 +928,7 @@
      "seq": 0.9444444444444444,
      "seq_count": 17
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.911111111111111,
      "precision": 1.0,
@@ -936,7 +936,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 0.9444444444444444,
      "precision": 0.9444444444444444,
@@ -944,7 +944,7 @@
      "seq": 0.9444444444444444,
      "seq_count": 17
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -952,7 +952,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -972,7 +972,7 @@
      "seq": 0.973404255319149,
      "seq_count": 183
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9660377358490566,
      "precision": 0.9811320754716981,
@@ -1022,7 +1022,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 0.9444444444444444,
      "precision": 0.9444444444444444,
@@ -1030,7 +1030,7 @@
      "seq": 0.9444444444444444,
      "seq_count": 17
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.911111111111111,
      "precision": 1.0,
@@ -1038,7 +1038,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -1046,7 +1046,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -1066,7 +1066,7 @@
      "seq": 0.973404255319149,
      "seq_count": 183
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9924528301886792,
      "precision": 1.0,
@@ -1116,7 +1116,7 @@
      "seq": 0.9444444444444444,
      "seq_count": 17
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.9555555555555555,
      "precision": 1.0,
@@ -1124,7 +1124,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 1.0,
      "precision": 1.0,
@@ -1132,7 +1132,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -1140,7 +1140,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -1150,7 +1150,7 @@
     }
    }
   },
-  "S8_agree": {
+  "v3_passage": {
    "by_corpus": {
     "stress_dev": {
      "n": 188,
@@ -1160,7 +1160,7 @@
      "seq": 0.9787234042553191,
      "seq_count": 184
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9924528301886792,
      "precision": 1.0,
@@ -1210,7 +1210,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 1.0,
      "precision": 1.0,
@@ -1218,7 +1218,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.9555555555555555,
      "precision": 1.0,
@@ -1226,7 +1226,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -1234,7 +1234,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -1254,7 +1254,7 @@
      "seq": 0.973404255319149,
      "seq_count": 183
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9660377358490566,
      "precision": 0.9811320754716981,
@@ -1304,7 +1304,7 @@
      "seq": 0.9444444444444444,
      "seq_count": 17
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.911111111111111,
      "precision": 1.0,
@@ -1312,7 +1312,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 0.9444444444444444,
      "precision": 0.9444444444444444,
@@ -1320,7 +1320,7 @@
      "seq": 0.9444444444444444,
      "seq_count": 17
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -1328,7 +1328,7 @@
      "seq": 1.0,
      "seq_count": 17
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -1348,7 +1348,7 @@
      "seq": 0.973404255319149,
      "seq_count": 183
     },
-    "v1": {
+    "set_a": {
      "n": 53,
      "recall": 0.9660377358490566,
      "precision": 0.9811320754716981,
@@ -1398,7 +1398,7 @@
      "seq": 1.0,
      "seq_count": 18
     },
-    "v1/medium": {
+    "set_a/medium": {
      "n": 18,
      "recall": 0.9444444444444444,
      "precision": 0.9444444444444444,
@@ -1406,7 +1406,7 @@
      "seq": 0.9444444444444444,
      "seq_count": 17
     },
-    "v1/multi": {
+    "set_a/multi": {
      "n": 9,
      "recall": 0.911111111111111,
      "precision": 1.0,
@@ -1414,7 +1414,7 @@
      "seq": 0.8888888888888888,
      "seq_count": 8
     },
-    "v1/long": {
+    "set_a/long": {
      "n": 9,
      "recall": 1.0,
      "precision": 1.0,
@@ -1422,7 +1422,7 @@
      "seq": 1.0,
      "seq_count": 9
     },
-    "v1/short": {
+    "set_a/short": {
      "n": 17,
      "recall": 1.0,
      "precision": 1.0,
@@ -1434,7 +1434,7 @@
   }
  },
  "predictions": {
-  "original": {
+  "v2_c2c": {
    "stress_dev/ali_jaber_single_04": {
     "surah": 54,
     "ayah": 15,
@@ -6475,7 +6475,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -6503,7 +6503,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -6531,7 +6531,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -6559,7 +6559,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -6587,7 +6587,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -6615,7 +6615,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -6643,7 +6643,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -6671,7 +6671,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -6699,7 +6699,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -6727,7 +6727,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -6755,7 +6755,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -6783,7 +6783,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -6811,7 +6811,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -6839,7 +6839,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -6867,7 +6867,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -6895,7 +6895,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -6923,7 +6923,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -6951,7 +6951,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -6979,7 +6979,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -7007,7 +7007,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -7035,7 +7035,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -7063,7 +7063,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -7091,7 +7091,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -7119,7 +7119,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -7147,7 +7147,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -7175,7 +7175,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -7259,7 +7259,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -7287,7 +7287,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -7315,7 +7315,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -7343,7 +7343,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -7371,7 +7371,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -7399,7 +7399,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -7427,7 +7427,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -7455,7 +7455,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -7483,7 +7483,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -7511,7 +7511,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -7539,7 +7539,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -7567,7 +7567,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -7595,7 +7595,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -7623,7 +7623,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -7651,7 +7651,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -7679,7 +7679,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -7707,7 +7707,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -7735,7 +7735,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -7763,7 +7763,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -7791,7 +7791,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -7819,7 +7819,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -7847,7 +7847,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -7875,7 +7875,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -7903,7 +7903,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -7931,7 +7931,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -7959,7 +7959,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -7987,7 +7987,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 3,
     "ayah_end": 5,
@@ -13169,7 +13169,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -13197,7 +13197,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -13225,7 +13225,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -13253,7 +13253,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -13281,7 +13281,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -13309,7 +13309,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -13337,7 +13337,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -13365,7 +13365,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -13393,7 +13393,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -13421,7 +13421,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -13449,7 +13449,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -13477,7 +13477,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -13505,7 +13505,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -13589,7 +13589,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -13617,7 +13617,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -13645,7 +13645,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -13673,7 +13673,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -13701,7 +13701,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -13729,7 +13729,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -13757,7 +13757,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -13785,7 +13785,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -13813,7 +13813,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -13841,7 +13841,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -13869,7 +13869,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -13897,7 +13897,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -13925,7 +13925,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -13953,7 +13953,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -13981,7 +13981,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -14009,7 +14009,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -14037,7 +14037,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -14065,7 +14065,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -14093,7 +14093,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -14121,7 +14121,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -14149,7 +14149,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -14177,7 +14177,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -14205,7 +14205,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -14233,7 +14233,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -14261,7 +14261,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -14289,7 +14289,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -14317,7 +14317,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -14345,7 +14345,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -14373,7 +14373,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -14401,7 +14401,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -14429,7 +14429,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -14457,7 +14457,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -14485,7 +14485,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -14513,7 +14513,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -14541,7 +14541,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -14569,7 +14569,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -14597,7 +14597,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 3,
     "ayah_end": 5,
@@ -14625,7 +14625,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -14653,7 +14653,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -14681,7 +14681,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -19919,7 +19919,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -19947,7 +19947,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -19975,7 +19975,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -20003,7 +20003,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -20087,7 +20087,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -20115,7 +20115,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -20143,7 +20143,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -20171,7 +20171,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -20199,7 +20199,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -20227,7 +20227,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -20255,7 +20255,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -20283,7 +20283,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -20311,7 +20311,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -20339,7 +20339,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -20423,7 +20423,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -20451,7 +20451,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -20479,7 +20479,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -20507,7 +20507,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -20535,7 +20535,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -20563,7 +20563,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -20591,7 +20591,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -20619,7 +20619,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -20647,7 +20647,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -20675,7 +20675,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -20703,7 +20703,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -20731,7 +20731,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -20759,7 +20759,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -20787,7 +20787,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -20815,7 +20815,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -20843,7 +20843,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -20871,7 +20871,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -20899,7 +20899,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -20927,7 +20927,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -20955,7 +20955,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -20983,7 +20983,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -21011,7 +21011,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -21039,7 +21039,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -21067,7 +21067,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -21095,7 +21095,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -21123,7 +21123,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -21151,7 +21151,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -21179,7 +21179,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -21207,7 +21207,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -21235,7 +21235,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -21263,7 +21263,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -21291,7 +21291,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -21319,7 +21319,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -21347,7 +21347,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -21375,7 +21375,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -21403,7 +21403,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -21431,7 +21431,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -21515,7 +21515,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -21543,7 +21543,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 3,
     "ayah_end": 5,
@@ -26669,7 +26669,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -26697,7 +26697,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -26725,7 +26725,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -26753,7 +26753,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -26781,7 +26781,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -26809,7 +26809,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -26837,7 +26837,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -26865,7 +26865,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -26893,7 +26893,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -26921,7 +26921,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -26949,7 +26949,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -26977,7 +26977,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -27005,7 +27005,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -27033,7 +27033,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -27061,7 +27061,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -27089,7 +27089,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -27117,7 +27117,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -27145,7 +27145,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -27173,7 +27173,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -27201,7 +27201,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -27229,7 +27229,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -27257,7 +27257,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -27285,7 +27285,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -27313,7 +27313,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -27341,7 +27341,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -27369,7 +27369,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -27397,7 +27397,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -27425,7 +27425,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -27453,7 +27453,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -27481,7 +27481,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -27509,7 +27509,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -27593,7 +27593,7 @@
     "category": "long",
     "speaker": "shaatree"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -27621,7 +27621,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -27649,7 +27649,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -27677,7 +27677,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -27705,7 +27705,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -27733,7 +27733,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -27761,7 +27761,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -27789,7 +27789,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -27817,7 +27817,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -27845,7 +27845,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -27873,7 +27873,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -27901,7 +27901,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -27929,7 +27929,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -27957,7 +27957,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -27985,7 +27985,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -28013,7 +28013,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -28097,7 +28097,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -28125,7 +28125,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -28153,7 +28153,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -28181,7 +28181,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -28209,7 +28209,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 3,
     "ayah_end": 5,
@@ -28237,7 +28237,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -33419,7 +33419,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -33447,7 +33447,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -33475,7 +33475,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -33503,7 +33503,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -33531,7 +33531,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -33559,7 +33559,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -33587,7 +33587,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -33615,7 +33615,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -33643,7 +33643,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -33671,7 +33671,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -33699,7 +33699,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -33727,7 +33727,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -33755,7 +33755,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -33783,7 +33783,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -33811,7 +33811,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -33839,7 +33839,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -33867,7 +33867,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -33895,7 +33895,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -33923,7 +33923,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -33951,7 +33951,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -33979,7 +33979,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -34007,7 +34007,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -34035,7 +34035,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -34063,7 +34063,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -34091,7 +34091,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -34119,7 +34119,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -34203,7 +34203,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -34231,7 +34231,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -34259,7 +34259,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -34287,7 +34287,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -34315,7 +34315,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -34343,7 +34343,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -34371,7 +34371,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -34399,7 +34399,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -34427,7 +34427,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -34455,7 +34455,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -34483,7 +34483,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -34511,7 +34511,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -34539,7 +34539,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -34567,7 +34567,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -34595,7 +34595,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -34623,7 +34623,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -34651,7 +34651,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -34679,7 +34679,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -34707,7 +34707,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -34735,7 +34735,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -34819,7 +34819,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -34847,7 +34847,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -34875,7 +34875,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -34903,7 +34903,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -34931,7 +34931,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -35015,7 +35015,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -35043,7 +35043,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 3,
     "ayah_end": 5,
@@ -40169,7 +40169,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -40197,7 +40197,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -40225,7 +40225,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -40253,7 +40253,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -40281,7 +40281,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -40309,7 +40309,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -40337,7 +40337,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -40365,7 +40365,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -40393,7 +40393,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -40421,7 +40421,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -40449,7 +40449,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -40477,7 +40477,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -40505,7 +40505,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -40533,7 +40533,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -40561,7 +40561,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -40589,7 +40589,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -40617,7 +40617,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -40645,7 +40645,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -40673,7 +40673,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -40701,7 +40701,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -40729,7 +40729,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -40757,7 +40757,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -40785,7 +40785,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -40813,7 +40813,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -40841,7 +40841,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -40869,7 +40869,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -40897,7 +40897,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -40925,7 +40925,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -40953,7 +40953,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -40981,7 +40981,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -41009,7 +41009,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -41037,7 +41037,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 27,
     "ayah": 31,
     "ayah_end": 31,
@@ -41065,7 +41065,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -41149,7 +41149,7 @@
     "category": "long",
     "speaker": "shaatree"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -41177,7 +41177,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -41205,7 +41205,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -41233,7 +41233,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -41261,7 +41261,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -41289,7 +41289,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -41317,7 +41317,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -41345,7 +41345,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -41373,7 +41373,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -41401,7 +41401,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -41429,7 +41429,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -41457,7 +41457,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -41485,7 +41485,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -41513,7 +41513,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -41597,7 +41597,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -41625,7 +41625,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -41653,7 +41653,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -41681,7 +41681,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -41709,7 +41709,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 5,
     "ayah_end": 5,
@@ -41737,7 +41737,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -46919,7 +46919,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -46947,7 +46947,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -46975,7 +46975,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -47003,7 +47003,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -47031,7 +47031,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -47059,7 +47059,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -47087,7 +47087,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -47115,7 +47115,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -47143,7 +47143,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -47171,7 +47171,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -47199,7 +47199,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -47227,7 +47227,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -47255,7 +47255,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -47283,7 +47283,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -47311,7 +47311,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -47339,7 +47339,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -47367,7 +47367,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -47395,7 +47395,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -47423,7 +47423,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -47451,7 +47451,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -47479,7 +47479,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -47507,7 +47507,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -47591,7 +47591,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -47619,7 +47619,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -47647,7 +47647,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -47675,7 +47675,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -47703,7 +47703,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -47731,7 +47731,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -47759,7 +47759,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -47787,7 +47787,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -47815,7 +47815,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -47843,7 +47843,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -47871,7 +47871,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -47899,7 +47899,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -47927,7 +47927,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -47955,7 +47955,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -47983,7 +47983,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -48011,7 +48011,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -48039,7 +48039,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -48067,7 +48067,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -48095,7 +48095,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -48123,7 +48123,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -48151,7 +48151,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -48179,7 +48179,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -48207,7 +48207,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -48235,7 +48235,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -48319,7 +48319,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -48347,7 +48347,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -48375,7 +48375,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -48403,7 +48403,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -48431,7 +48431,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -48515,7 +48515,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -48543,7 +48543,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 3,
     "ayah_end": 5,
@@ -53697,7 +53697,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -53725,7 +53725,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -53753,7 +53753,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -53781,7 +53781,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -53809,7 +53809,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -53837,7 +53837,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -53865,7 +53865,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -53893,7 +53893,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -53921,7 +53921,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -53949,7 +53949,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -53977,7 +53977,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -54005,7 +54005,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -54033,7 +54033,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -54061,7 +54061,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -54089,7 +54089,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -54117,7 +54117,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -54145,7 +54145,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -54173,7 +54173,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -54201,7 +54201,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -54229,7 +54229,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -54257,7 +54257,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -54285,7 +54285,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -54313,7 +54313,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -54341,7 +54341,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -54369,7 +54369,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -54397,7 +54397,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -54425,7 +54425,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -54453,7 +54453,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -54481,7 +54481,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -54509,7 +54509,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -54537,7 +54537,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -54565,7 +54565,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -54593,7 +54593,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -54621,7 +54621,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -54649,7 +54649,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -54677,7 +54677,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -54705,7 +54705,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -54733,7 +54733,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -54761,7 +54761,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -54789,7 +54789,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -54817,7 +54817,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -54845,7 +54845,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -54873,7 +54873,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -54901,7 +54901,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -55013,7 +55013,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -55041,7 +55041,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -55069,7 +55069,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -55097,7 +55097,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -55125,7 +55125,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -55153,7 +55153,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 3,
     "ayah_end": 5,
@@ -55181,7 +55181,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -55265,7 +55265,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -55293,7 +55293,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -60419,7 +60419,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -60447,7 +60447,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -60475,7 +60475,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -60503,7 +60503,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -60531,7 +60531,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -60559,7 +60559,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -60587,7 +60587,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -60615,7 +60615,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -60643,7 +60643,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -60671,7 +60671,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -60699,7 +60699,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -60727,7 +60727,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -60755,7 +60755,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -60783,7 +60783,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -60811,7 +60811,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -60839,7 +60839,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -60867,7 +60867,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -60895,7 +60895,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -60923,7 +60923,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -60951,7 +60951,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -60979,7 +60979,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -61007,7 +61007,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -61035,7 +61035,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -61063,7 +61063,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -61091,7 +61091,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -61119,7 +61119,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -61147,7 +61147,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -61175,7 +61175,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -61203,7 +61203,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -61231,7 +61231,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -61259,7 +61259,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -61287,7 +61287,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -61371,7 +61371,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -61399,7 +61399,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -61427,7 +61427,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -61455,7 +61455,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -61483,7 +61483,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -61511,7 +61511,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -61539,7 +61539,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -61567,7 +61567,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -61595,7 +61595,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -61623,7 +61623,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -61651,7 +61651,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -61679,7 +61679,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -61707,7 +61707,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -61735,7 +61735,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -61763,7 +61763,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -61791,7 +61791,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -61819,7 +61819,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -61847,7 +61847,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -61875,7 +61875,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -61959,7 +61959,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -61987,7 +61987,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 3,
     "ayah_end": 5,
@@ -67197,7 +67197,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -67225,7 +67225,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -67253,7 +67253,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -67281,7 +67281,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -67309,7 +67309,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -67337,7 +67337,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -67365,7 +67365,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -67393,7 +67393,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -67421,7 +67421,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -67449,7 +67449,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -67477,7 +67477,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -67505,7 +67505,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -67533,7 +67533,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -67561,7 +67561,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -67589,7 +67589,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -67617,7 +67617,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -67645,7 +67645,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -67673,7 +67673,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -67701,7 +67701,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -67729,7 +67729,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -67757,7 +67757,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -67785,7 +67785,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -67813,7 +67813,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -67841,7 +67841,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -67869,7 +67869,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -67897,7 +67897,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -67925,7 +67925,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -67953,7 +67953,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -67981,7 +67981,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -68009,7 +68009,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -68037,7 +68037,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 113,
     "ayah": 4,
     "ayah_end": 4,
@@ -68065,7 +68065,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -68093,7 +68093,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -68121,7 +68121,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -68149,7 +68149,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -68177,7 +68177,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -68205,7 +68205,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -68233,7 +68233,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -68261,7 +68261,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -68289,7 +68289,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -68317,7 +68317,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -68345,7 +68345,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -68373,7 +68373,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -68401,7 +68401,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -68485,7 +68485,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 5,
     "ayah_end": 5,
@@ -68513,7 +68513,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -68569,7 +68569,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -68597,7 +68597,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -68625,7 +68625,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -68653,7 +68653,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -68681,7 +68681,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -68709,7 +68709,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -68737,7 +68737,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -73919,7 +73919,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -73947,7 +73947,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -73975,7 +73975,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -74003,7 +74003,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -74031,7 +74031,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -74059,7 +74059,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -74087,7 +74087,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -74115,7 +74115,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -74143,7 +74143,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -74171,7 +74171,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -74199,7 +74199,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -74227,7 +74227,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -74255,7 +74255,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -74283,7 +74283,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -74311,7 +74311,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -74339,7 +74339,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -74367,7 +74367,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -74395,7 +74395,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -74423,7 +74423,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -74451,7 +74451,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -74479,7 +74479,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -74507,7 +74507,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -74535,7 +74535,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -74563,7 +74563,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -74591,7 +74591,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -74619,7 +74619,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -74647,7 +74647,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -74675,7 +74675,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -74703,7 +74703,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -74731,7 +74731,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -74759,7 +74759,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -74787,7 +74787,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 113,
     "ayah": 4,
     "ayah_end": 4,
@@ -74871,7 +74871,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -74899,7 +74899,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -74927,7 +74927,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -74955,7 +74955,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -74983,7 +74983,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -75011,7 +75011,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -75039,7 +75039,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -75067,7 +75067,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -75095,7 +75095,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -75123,7 +75123,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -75151,7 +75151,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -75179,7 +75179,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -75207,7 +75207,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -75235,7 +75235,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -75263,7 +75263,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -75291,7 +75291,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -75319,7 +75319,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -75347,7 +75347,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -75375,7 +75375,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -75459,7 +75459,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -75487,7 +75487,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 5,
     "ayah_end": 5,
@@ -80753,7 +80753,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -80781,7 +80781,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -80809,7 +80809,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -80837,7 +80837,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -80865,7 +80865,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -80893,7 +80893,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -80949,7 +80949,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -80977,7 +80977,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -81005,7 +81005,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -81033,7 +81033,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -81061,7 +81061,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -81089,7 +81089,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -81117,7 +81117,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -81145,7 +81145,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -81173,7 +81173,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -81201,7 +81201,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -81229,7 +81229,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -81257,7 +81257,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -81285,7 +81285,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -81313,7 +81313,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -81341,7 +81341,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -81369,7 +81369,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -81397,7 +81397,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -81425,7 +81425,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -81453,7 +81453,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -81481,7 +81481,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -81509,7 +81509,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -81537,7 +81537,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -81565,7 +81565,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -81593,7 +81593,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -81621,7 +81621,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -81705,7 +81705,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -81733,7 +81733,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -81761,7 +81761,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -81789,7 +81789,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -81817,7 +81817,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -81845,7 +81845,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -81873,7 +81873,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -81901,7 +81901,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -81929,7 +81929,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -81957,7 +81957,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -81985,7 +81985,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -82013,7 +82013,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -82041,7 +82041,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -82069,7 +82069,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -82097,7 +82097,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 3,
     "ayah_end": 5,
@@ -82125,7 +82125,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -82209,7 +82209,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -82237,7 +82237,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -82321,7 +82321,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -82349,7 +82349,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -82377,7 +82377,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -82405,7 +82405,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -82434,7 +82434,7 @@
     "speaker": "everyayah"
    }
   },
-  "S8_agree": {
+  "v3_passage": {
    "stress_dev/ali_jaber_single_00": {
     "surah": 24,
     "ayah": 16,
@@ -87475,7 +87475,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -87503,7 +87503,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -87531,7 +87531,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -87559,7 +87559,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -87587,7 +87587,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -87615,7 +87615,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -87699,7 +87699,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -87727,7 +87727,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -87755,7 +87755,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -87783,7 +87783,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -87811,7 +87811,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -87839,7 +87839,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -87867,7 +87867,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -87895,7 +87895,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -87923,7 +87923,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -87951,7 +87951,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -87979,7 +87979,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -88007,7 +88007,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -88035,7 +88035,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -88063,7 +88063,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -88091,7 +88091,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -88119,7 +88119,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -88147,7 +88147,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -88175,7 +88175,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -88203,7 +88203,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -88231,7 +88231,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -88259,7 +88259,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -88287,7 +88287,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -88315,7 +88315,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -88343,7 +88343,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -88371,7 +88371,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -88399,7 +88399,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -88427,7 +88427,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -88455,7 +88455,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -88483,7 +88483,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -88511,7 +88511,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -88539,7 +88539,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -88567,7 +88567,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -88595,7 +88595,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -88623,7 +88623,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -88651,7 +88651,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -88679,7 +88679,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -88707,7 +88707,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -88735,7 +88735,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -88763,7 +88763,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -88791,7 +88791,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -88819,7 +88819,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -88847,7 +88847,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 3,
     "ayah_end": 5,
@@ -88875,7 +88875,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -88903,7 +88903,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -88931,7 +88931,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -88959,7 +88959,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -88987,7 +88987,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -94197,7 +94197,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -94225,7 +94225,7 @@
     "category": "multi",
     "speaker": "user"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -94309,7 +94309,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -94337,7 +94337,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -94365,7 +94365,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -94393,7 +94393,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -94421,7 +94421,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -94449,7 +94449,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -94477,7 +94477,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -94505,7 +94505,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -94561,7 +94561,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -94589,7 +94589,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -94617,7 +94617,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -94645,7 +94645,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -94673,7 +94673,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -94701,7 +94701,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -94729,7 +94729,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -94757,7 +94757,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -94785,7 +94785,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -94813,7 +94813,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -94841,7 +94841,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -94869,7 +94869,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -94897,7 +94897,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -94925,7 +94925,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -94953,7 +94953,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -94981,7 +94981,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -95009,7 +95009,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -95037,7 +95037,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -95065,7 +95065,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -95093,7 +95093,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -95121,7 +95121,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -95149,7 +95149,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -95177,7 +95177,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -95205,7 +95205,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 113,
     "ayah": 4,
     "ayah_end": 4,
@@ -95233,7 +95233,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -95261,7 +95261,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -95289,7 +95289,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -95317,7 +95317,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -95345,7 +95345,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -95373,7 +95373,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -95401,7 +95401,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -95485,7 +95485,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -95513,7 +95513,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -95541,7 +95541,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -95569,7 +95569,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -95597,7 +95597,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 5,
     "ayah_end": 5,
@@ -95625,7 +95625,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -95653,7 +95653,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,
@@ -95681,7 +95681,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -95709,7 +95709,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -95737,7 +95737,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -95821,7 +95821,7 @@
     "category": "long_cut",
     "speaker": "sudais"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -95849,7 +95849,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -100919,7 +100919,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/user_imran_23": {
+   "set_a/user_imran_23": {
     "surah": 3,
     "ayah": 23,
     "ayah_end": 23,
@@ -100947,7 +100947,7 @@
     "category": "medium",
     "speaker": "user"
    },
-   "v1/user_ikhlas_2_3": {
+   "set_a/user_ikhlas_2_3": {
     "surah": 112,
     "ayah": 2,
     "ayah_end": 3,
@@ -101031,7 +101031,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/ref_001001": {
+   "set_a/ref_001001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -101059,7 +101059,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_001002": {
+   "set_a/ref_001002": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -101087,7 +101087,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002255": {
+   "set_a/ref_002255": {
     "surah": 2,
     "ayah": 255,
     "ayah_end": 255,
@@ -101115,7 +101115,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_112001": {
+   "set_a/ref_112001": {
     "surah": 112,
     "ayah": 1,
     "ayah_end": 1,
@@ -101199,7 +101199,7 @@
     "category": "long_cut",
     "speaker": "shaatree"
    },
-   "v1/ref_036001": {
+   "set_a/ref_036001": {
     "surah": 36,
     "ayah": 1,
     "ayah_end": 1,
@@ -101227,7 +101227,7 @@
     "category": "short",
     "speaker": "everyayah"
    },
-   "v1/retasy_000": {
+   "set_a/retasy_000": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -101255,7 +101255,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_003": {
+   "set_a/retasy_003": {
     "surah": 1,
     "ayah": 2,
     "ayah_end": 2,
@@ -101283,7 +101283,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_004": {
+   "set_a/retasy_004": {
     "surah": 114,
     "ayah": 3,
     "ayah_end": 3,
@@ -101311,7 +101311,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_001": {
+   "set_a/retasy_001": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -101339,7 +101339,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_002": {
+   "set_a/retasy_002": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -101367,7 +101367,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_005": {
+   "set_a/retasy_005": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -101395,7 +101395,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_006": {
+   "set_a/retasy_006": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -101423,7 +101423,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_007": {
+   "set_a/retasy_007": {
     "surah": 1,
     "ayah": 1,
     "ayah_end": 1,
@@ -101451,7 +101451,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_008": {
+   "set_a/retasy_008": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -101479,7 +101479,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_009": {
+   "set_a/retasy_009": {
     "surah": 111,
     "ayah": 3,
     "ayah_end": 3,
@@ -101507,7 +101507,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_010": {
+   "set_a/retasy_010": {
     "surah": 113,
     "ayah": 3,
     "ayah_end": 3,
@@ -101535,7 +101535,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_011": {
+   "set_a/retasy_011": {
     "surah": 1,
     "ayah": 6,
     "ayah_end": 6,
@@ -101563,7 +101563,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_012": {
+   "set_a/retasy_012": {
     "surah": 114,
     "ayah": 2,
     "ayah_end": 2,
@@ -101591,7 +101591,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_013": {
+   "set_a/retasy_013": {
     "surah": 103,
     "ayah": 2,
     "ayah_end": 2,
@@ -101619,7 +101619,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_014": {
+   "set_a/retasy_014": {
     "surah": 1,
     "ayah": 4,
     "ayah_end": 4,
@@ -101647,7 +101647,7 @@
     "category": "short",
     "speaker": "retasy"
    },
-   "v1/retasy_015": {
+   "set_a/retasy_015": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -101675,7 +101675,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_016": {
+   "set_a/retasy_016": {
     "surah": 3,
     "ayah": 2,
     "ayah_end": 2,
@@ -101703,7 +101703,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_017": {
+   "set_a/retasy_017": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -101731,7 +101731,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_018": {
+   "set_a/retasy_018": {
     "surah": 110,
     "ayah": 3,
     "ayah_end": 3,
@@ -101759,7 +101759,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_020": {
+   "set_a/retasy_020": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -101787,7 +101787,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_021": {
+   "set_a/retasy_021": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -101815,7 +101815,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_022": {
+   "set_a/retasy_022": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -101843,7 +101843,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_023": {
+   "set_a/retasy_023": {
     "surah": 110,
     "ayah": 2,
     "ayah_end": 2,
@@ -101871,7 +101871,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_024": {
+   "set_a/retasy_024": {
     "surah": 1,
     "ayah": 7,
     "ayah_end": 7,
@@ -101899,7 +101899,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_025": {
+   "set_a/retasy_025": {
     "surah": 113,
     "ayah": 4,
     "ayah_end": 4,
@@ -101927,7 +101927,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_026": {
+   "set_a/retasy_026": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -101955,7 +101955,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_027": {
+   "set_a/retasy_027": {
     "surah": 111,
     "ayah": 2,
     "ayah_end": 2,
@@ -101983,7 +101983,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/retasy_029": {
+   "set_a/retasy_029": {
     "surah": 103,
     "ayah": 3,
     "ayah_end": 3,
@@ -102011,7 +102011,7 @@
     "category": "medium",
     "speaker": "retasy"
    },
-   "v1/ref_024035": {
+   "set_a/ref_024035": {
     "surah": 24,
     "ayah": 35,
     "ayah_end": 35,
@@ -102039,7 +102039,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_003191": {
+   "set_a/ref_003191": {
     "surah": 3,
     "ayah": 191,
     "ayah_end": 191,
@@ -102067,7 +102067,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059023": {
+   "set_a/ref_059023": {
     "surah": 59,
     "ayah": 23,
     "ayah_end": 23,
@@ -102095,7 +102095,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_059024": {
+   "set_a/ref_059024": {
     "surah": 59,
     "ayah": 24,
     "ayah_end": 24,
@@ -102123,7 +102123,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_048029": {
+   "set_a/ref_048029": {
     "surah": 48,
     "ayah": 29,
     "ayah_end": 29,
@@ -102151,7 +102151,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_023115": {
+   "set_a/ref_023115": {
     "surah": 23,
     "ayah": 115,
     "ayah_end": 115,
@@ -102179,7 +102179,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_033056": {
+   "set_a/ref_033056": {
     "surah": 33,
     "ayah": 56,
     "ayah_end": 56,
@@ -102207,7 +102207,7 @@
     "category": "medium",
     "speaker": "everyayah"
    },
-   "v1/ref_002285": {
+   "set_a/ref_002285": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 285,
@@ -102235,7 +102235,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/ref_002286": {
+   "set_a/ref_002286": {
     "surah": 2,
     "ayah": 286,
     "ayah_end": 286,
@@ -102263,7 +102263,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_113_001_005": {
+   "set_a/multi_113_001_005": {
     "surah": 113,
     "ayah": 1,
     "ayah_end": 5,
@@ -102291,7 +102291,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_114_001_006": {
+   "set_a/multi_114_001_006": {
     "surah": 114,
     "ayah": 1,
     "ayah_end": 6,
@@ -102319,7 +102319,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/ref_074031": {
+   "set_a/ref_074031": {
     "surah": 74,
     "ayah": 31,
     "ayah_end": 31,
@@ -102347,7 +102347,7 @@
     "category": "long",
     "speaker": "everyayah"
    },
-   "v1/multi_036_001_005": {
+   "set_a/multi_036_001_005": {
     "surah": 36,
     "ayah": 5,
     "ayah_end": 5,
@@ -102431,7 +102431,7 @@
     "category": "long",
     "speaker": "sudais"
    },
-   "v1/multi_059_022_024": {
+   "set_a/multi_059_022_024": {
     "surah": 59,
     "ayah": 22,
     "ayah_end": 24,
@@ -102459,7 +102459,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_055_001_004": {
+   "set_a/multi_055_001_004": {
     "surah": 55,
     "ayah": 1,
     "ayah_end": 4,
@@ -102487,7 +102487,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_103_001_003": {
+   "set_a/multi_103_001_003": {
     "surah": 103,
     "ayah": 1,
     "ayah_end": 3,
@@ -102515,7 +102515,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_067_001_004": {
+   "set_a/multi_067_001_004": {
     "surah": 67,
     "ayah": 1,
     "ayah_end": 4,
@@ -102543,7 +102543,7 @@
     "category": "multi",
     "speaker": "everyayah"
    },
-   "v1/multi_002_285_286": {
+   "set_a/multi_002_285_286": {
     "surah": 2,
     "ayah": 285,
     "ayah_end": 286,

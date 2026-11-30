@@ -1,0 +1,43 @@
+{
+ "stress_dev": {
+  "whole verse outside 1-30 s": 10,
+  "repeated text": 14,
+  "boundary: verse under 6 words": 69,
+  "boundary: verse over 25 s": 41,
+  "already used": 2,
+  "long: over 140 words": 226,
+  "long: surah too short": 150,
+  "long: over 90 s": 269,
+  "long: end verse under 6 words": 178
+ },
+ "stress_test": {
+  "whole verse outside 1-30 s": 23,
+  "boundary: verse under 6 words": 222,
+  "boundary: verse over 25 s": 95,
+  "repeated text": 39,
+  "long: over 90 s": 519,
+  "long: over 140 words": 540,
+  "long: surah too short": 297,
+  "long: end verse under 6 words": 477,
+  "already used": 2
+ },
+ "stress_train": {
+  "whole verse outside 1-30 s": 36,
+  "boundary: verse under 6 words": 307,
+  "boundary: verse over 25 s": 167,
+  "repeated text": 49,
+  "already used": 6,
+  "long: surah too short": 262,
+  "long: over 140 words": 394,
+  "long: over 90 s": 395,
+  "long: end verse under 6 words": 323
+ },
+ "hard_train": {},
+ "hard_test": {},
+ "_pools": {
+  "verses": 6236,
+  "repeated text": 274,
+  "whole-verse pool (unique, 3-40 words)": 5682,
+  "hard pool (unique, >= 10 words)": 3318
+ }
+}

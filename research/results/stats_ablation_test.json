@@ -1,6 +1,6 @@
 {
- "a": "original",
- "b": "S8_agree",
+ "a": "v2_c2c",
+ "b": "v3_passage",
  "reps": 10000,
  "results": {
   "stress_test": {
@@ -87,7 +87,7 @@
    "only_b": 0,
    "mcnemar_p": 1.0
   },
-  "v1": {
+  "set_a": {
    "n": 53,
    "speakers": 3,
    "acc_a": 0.9811320754716981,
@@ -101,7 +101,7 @@
    "only_b": 0,
    "mcnemar_p": 1.0
   },
-  "v2": {
+  "set_b": {
    "n": 43,
    "speakers": 2,
    "acc_a": 0.9534883720930233,
@@ -115,7 +115,7 @@
    "only_b": 1,
    "mcnemar_p": 1.0
   },
-  "v3": {
+  "set_c": {
    "n": 256,
    "speakers": 4,
    "acc_a": 0.96484375,

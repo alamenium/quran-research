@@ -56,7 +56,7 @@ def panel(ax, letter, x=-0.14):
 def fig_eda():
     eda = J("eda.json")
     clips = RESULTS / "eda_clips.csv"
-    diag = J("diagnosis_original.json")
+    diag = J("diagnosis_v2_c2c.json")
     if not (eda and clips.exists() and diag):
         print("skip eda"); return
     df = pd.read_csv(clips).dropna(subset=["loss_old", "loss_new"])
@@ -73,8 +73,8 @@ def fig_eda():
 
     ax = axes[1]
     allc = pd.read_csv(clips)
-    order = ["v1", "v2", "v3", "neana", "personal193", "stress_test"]
-    names = {"v1": "v1", "v2": "v2", "v3": "v3", "neana": "Neana", "personal193": "Personal",
+    order = ["set_a", "set_b", "set_c", "neana", "personal193", "stress_test"]
+    names = {"set_a": "Set A", "set_b": "Set B", "set_c": "Set C", "neana": "Neana", "personal193": "Personal",
              "stress_test": "Stress-test"}
     vals = [100 * (allc[allc.corpus == c].vowel_frac >= 0.25).mean() for c in order]
     y = np.arange(len(order))
@@ -90,7 +90,7 @@ def fig_eda():
 
     ax = axes[2]
     summ = diag["summary"]
-    corp = ["v1", "v2", "v3", "neana", "personal193"]
+    corp = ["set_a", "set_b", "set_c", "neana", "personal193"]
     bins_ = [("gate", "accepted wrong text match", ORANGE), ("absent", "answer not in shortlist", GREY),
              ("ranked", "ranked below a wrong one", AQUA)]
     left = np.zeros(len(corp))
@@ -101,9 +101,9 @@ def fig_eda():
         left += v
     for i, t in enumerate(left):
         ax.text(t + 0.3, i, f"{int(t)}", va="center", fontsize=7, color=INK)
-    ax.set_yticks(np.arange(len(corp)), ["v1", "v2", "v3", "Neana", "Personal"])
+    ax.set_yticks(np.arange(len(corp)), ["Set A", "Set B", "Set C", "Neana", "Personal"])
     ax.invert_yaxis()
-    ax.set_xlabel("misses of the baseline")
+    ax.set_xlabel("misses of v2-c2c")
     ax.legend(frameon=False, loc="upper right", fontsize=6.3, handlelength=1, borderaxespad=0.1)
     ax.set_xlim(0, max(left) * 1.25)
     ax.grid(axis="y", visible=False)
@@ -121,15 +121,15 @@ def fig_stress():
     cats = [("single", "Full verse"), ("degraded", "Phone-like\nchannel"),
             ("boundary", "Mid-verse\nstart and stop"), ("long", "7-12 verses"),
             ("long_cut", "7-12 verses,\ncut mid-verse")]
-    o = ab["summary"]["original"]["by_category"]
+    o = ab["summary"]["v2_c2c"]["by_category"]
     f = ab["summary"][FINAL]["by_category"]
     fig, ax = plt.subplots(figsize=(3.5, 2.15))
     x = np.arange(len(cats))
     w = 0.36
     vo = [100 * o[f"stress_test/{c}"]["seq"] for c, _ in cats]
     vf = [100 * f[f"stress_test/{c}"]["seq"] for c, _ in cats]
-    ax.bar(x - w / 2 - 0.01, vo, w, color=ORANGE, label="baseline (c2c-direct)")
-    ax.bar(x + w / 2 + 0.01, vf, w, color=BLUE, label="final system")
+    ax.bar(x - w / 2 - 0.01, vo, w, color=ORANGE, label="TrueVerse v2-c2c")
+    ax.bar(x + w / 2 + 0.01, vf, w, color=BLUE, label="TrueVerse v3-passage")
     for xi, a, b in zip(x, vo, vf):
         ax.text(xi - w / 2, a + 1.5, f"{a:.0f}", ha="center", fontsize=6.5, color=INK)
         ax.text(xi + w / 2, b + 1.5, f"{b:.0f}", ha="center", fontsize=6.5, color=INK)

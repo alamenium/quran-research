@@ -1,6 +1,6 @@
 {
- "a": "original",
- "b": "S8_agree",
+ "a": "v2_c2c",
+ "b": "v3_passage",
  "reps": 10000,
  "results": {
   "hard_test": {

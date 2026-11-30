@@ -1,4 +1,4 @@
-"""Why does c2c-direct miss? For every clip whose exact ordered sequence is
+"""Why does TrueVerse v2-c2c miss? For every clip whose exact ordered sequence is
 wrong, put the miss in one bin:
 
   gate        greedy-text match was >= 0.80, so the wrong text answer was
@@ -80,7 +80,7 @@ def init(cfg_name):
     CFG = CONFIGS[cfg_name]
 
 
-def main(cfg_name="original", corpora=None):
+def main(cfg_name="v2_c2c", corpora=None):
     corpora = corpora or REGRESSION_CORPORA + STRESS_CORPORA
     samples = [s for c in corpora for s in load_corpus(c)]
     with Pool(6, initializer=init, initargs=(cfg_name,)) as pool:
@@ -94,4 +94,4 @@ def main(cfg_name="original", corpora=None):
 
 
 if __name__ == "__main__":
-    main(*(sys.argv[1:2] or ["original"]), corpora=sys.argv[2:] or None)
+    main(*(sys.argv[1:2] or ["v2_c2c"]), corpora=sys.argv[2:] or None)

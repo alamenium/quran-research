@@ -65,7 +65,7 @@ def split(df):
     df = df[df["no_answer"] == 0].copy()
     train = df[df.corpus.isin(["stress_train", "hard_train"])].copy()
     dev = set(dev_reciters())
-    test = df[~df.corpus.isin(["stress_train", "hard_train", "stress_dev", "v1"])].copy()
+    test = df[~df.corpus.isin(["stress_train", "hard_train", "stress_dev", "set_a"])].copy()
     # (v1 and stress_dev were used to tune the decoder, so they are not test data)
     test = test[~test.speaker.isin(dev)]
     test = test.drop_duplicates("sha256")             # mixed100 repeats personal193 files

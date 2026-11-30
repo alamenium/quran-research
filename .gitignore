@@ -4,13 +4,13 @@
 # Repo layout:
 #   <root>   -> our project (the deliverable; tracked) — shared/, benchmark/,
 #               experiments/, data/quran.json, reports/, compare/, deploy/
-#   yazin/   -> upstream offline-tarteel reference (NOT ours; ignored)
+#   v1-textmatch/ -> TrueVerse v1-textmatch, upstream reference checkout (ignored)
 #   data/reciters/ -> shared, large, regenerable audio dataset (ignored)
 # =====================================================================
 
-# ---------- Upstream reference project (Yazin's offline-tarteel) ----------
+# ---------- TrueVerse v1-textmatch (upstream checkout by Yazin) ----------
 # Kept locally for comparison/benchmarking but not part of our repo.
-yazin/
+v1-textmatch/
 
 # ---------- Large / regenerable data ----------
 # 20-reciter EveryAyah audio dataset (~25 GB) — re-downloadable via

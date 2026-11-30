@@ -1,5 +1,5 @@
-# us (c2c-direct) vs the baseline (nvidia-fastconformer), side by side.
-# default tests = v1 + mixed100. you can pass others, see --tests.
+# TrueVerse v2-c2c vs TrueVerse v1-textmatch, side by side.
+# default tests = set_a + mixed100. you can pass others, see --tests.
 #
 # reports all four metrics with the span-aware scorer:
 #   recall    = how many expected verses we found (in order)
@@ -10,7 +10,7 @@
 # each side runs in its own subprocess, their `shared` packages clash otherwise.
 # live progress bars, summary per test.
 #
-#   ./.venv/bin/python compare/run_comparison.py --tests v1 mixed100
+#   ./.venv/bin/python compare/run_comparison.py --tests set_a mixed100
 import argparse
 import json
 import os
@@ -28,18 +28,18 @@ EMIT = lambda **_: None
 
 REPO = Path(__file__).resolve().parent.parent
 RECITERS_DIR = REPO / "data" / "reciters"
-V1_CORPUS = REPO / "yazin" / "benchmark" / "test_corpus"
+SET_A_CORPUS = REPO / "v1-textmatch" / "benchmark" / "test_corpus"
 WORKER = REPO / "compare" / "worker.py"
 PYTHON = REPO / ".venv" / "bin" / "python"
 
 IMPLS = {
-    "OURS  (c2c-direct)": {
+    "TrueVerse v2-c2c": {
         "project_root": str(REPO),
-        "run_py": str(REPO / "experiments" / "c2c-direct" / "run.py"),
+        "run_py": str(REPO / "experiments" / "v2-c2c" / "run.py"),
     },
-    "YAZIN (baseline)": {
-        "project_root": str(REPO / "yazin"),
-        "run_py": str(REPO / "yazin" / "experiments" / "nvidia-fastconformer" / "run.py"),
+    "TrueVerse v1-textmatch": {
+        "project_root": str(REPO / "v1-textmatch"),
+        "run_py": str(REPO / "v1-textmatch" / "experiments" / "nvidia-fastconformer" / "run.py"),
     },
 }
 
@@ -90,9 +90,9 @@ def score_one(expected: list[tuple], emitted: list[tuple]) -> dict:
 # --------------------------------------------------------------------------
 # Sample sources
 # --------------------------------------------------------------------------
-def samples_from_v1():
-    # the upstream v1 set. has expected_verses + also_accept + multi-verse spans
-    man = json.load(open(V1_CORPUS / "manifest.json"))["samples"]
+def samples_from_set_a():
+    # Set A (53 clips). has expected_verses + also_accept + multi-verse spans
+    man = json.load(open(SET_A_CORPUS / "manifest.json"))["samples"]
     out = []
     for s in man:
         expected = [(e["surah"], e["ayah"])
@@ -101,13 +101,13 @@ def samples_from_v1():
         also = [[(e["surah"], e["ayah"]) for e in alt] for alt in s.get("also_accept", [])]
         out.append({
             "id": s["id"],
-            "path": str(V1_CORPUS / s["file"]),
+            "path": str(SET_A_CORPUS / s["file"]),
             "expected": expected,
             "also_accept": also,
             "source": s.get("source", "?"),
             "category": s.get("category", "?"),
         })
-    return out, "v1 corpus (53, mixed personal+professional, multi-verse)"
+    return out, "Set A (53, mixed personal+professional, multi-verse)"
 
 
 def samples_from_corpus(cdir, build_hint):
@@ -331,8 +331,8 @@ def run_test(name, samples, desc, seed):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tests", nargs="+", default=["v1", "mixed100"],
-                    help="any of: v1 | mixed<N> | personal<N> | pro<N> "
+    ap.add_argument("--tests", nargs="+", default=["set_a", "mixed100"],
+                    help="any of: set_a | mixed<N> | personal<N> | pro<N> "
                          "(cached corpora) | <int> (random professional-only)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--json", action="store_true",
@@ -365,9 +365,9 @@ def main():
     }
 
     for t in a.tests:
-        if t == "v1":
-            samples, desc = samples_from_v1()
-            run_test("v1", samples, desc, a.seed)
+        if t == "set_a":
+            samples, desc = samples_from_set_a()
+            run_test("set_a", samples, desc, a.seed)
             continue
         matched = False
         for prefix, resolve in CACHED.items():

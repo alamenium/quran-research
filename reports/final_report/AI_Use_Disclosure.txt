@@ -1,0 +1,5 @@
+AI use disclosure
+TrueVerse final report, ENG-500 Data Science for Engineers
+Youssef Elkhayat
+
+OpenAI Codex assisted the earlier project phase. For this revision, Anthropic's Claude (Claude Code) wrote and ran the analysis scripts, the stress-corpus builder, the ONNX export and the verifier study under my direction, drafted the report from the measured results, and checked each reference against its source record. I reviewed the code, results and text. Third-party code, data and models are attributed where they are used.

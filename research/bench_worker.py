@@ -4,8 +4,8 @@ the on-disk size of everything the process imported.
     ./.venv/bin/python research/bench_worker.py <runtime> <clips.json> <out.json>
 
 runtime:
-  nemo_original   NeMo/PyTorch encoder + original c2c-direct decoder
-  nemo_final      NeMo/PyTorch encoder + final decoder
+  nemo_v2   NeMo/PyTorch encoder + original TrueVerse v2-c2c decoder
+  nemo_v3      NeMo/PyTorch encoder + final decoder
   lite_fp32       NumPy front end + ONNX fp32 encoder + final decoder (NumPy CTC)
   lite_int8c      same with the int8 encoder (MatMul + Conformer conv quantised)
   lite_int8m      same with the int8 encoder (MatMul only)
@@ -82,7 +82,7 @@ def main(runtime, clips_path, out_path):
         model_bytes = (L.LITE / f"fastconformer_ctc_{variant}.onnx").stat().st_size
     import decoder
     from configs import CONFIGS, FINAL
-    cfg = CONFIGS["original"] if runtime == "nemo_original" else CONFIGS[FINAL]
+    cfg = CONFIGS["v2_c2c"] if runtime == "nemo_v2" else CONFIGS[FINAL]
     if runtime.startswith("lite"):
         import dataclasses
         cfg = dataclasses.replace(cfg, ctc_backend="numpy")

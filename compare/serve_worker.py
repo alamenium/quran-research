@@ -4,10 +4,10 @@
 # loads ONE implementation's run.py once (the slow NeMo load happens a single
 # time) and then answers identify requests as they arrive, one per line.
 #
-# Why a separate long-lived process: ours/ and yazin/ both ship a top-level
+# Why a separate long-lived process: ours and v1-textmatch/ both ship a top-level
 # `shared` package, so they can't be imported into the same interpreter. The
 # local server imports OUR model in-process and talks to THIS worker (loaded with
-# yazin's project root on the path) over a pipe, so the two never collide.
+# v1-textmatch's project root on the path) over a pipe, so the two never collide.
 #
 # Same stdout/stderr trick as worker.py: NeMo + run.py print to stdout, which
 # would corrupt our JSON, so we dup the real stdout to a private channel and

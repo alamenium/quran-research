@@ -1,4 +1,4 @@
-True Verse | Verification and build notes (29 November 2026 revision)
+TrueVerse | Verification and build notes (29 November 2026 revision)
 
 Build
   ./.venv/bin/python research/make_figures.py
@@ -11,8 +11,8 @@ The previous version (27 November) is kept in archive_2026-11-27/.
 Claim ledger (claim -> evidence)
 
 Reproduction of the earlier system
-  research/decoder.py with Config() gives the same answer as the unchanged
-  experiments/c2c-direct/run.py on 876/876 clips; the extracted SentencePiece
+  research/decoder.py with Config() (TrueVerse v2-c2c) gives the same answer as the unchanged
+  experiments/v2-c2c/run.py on 876/876 clips; the extracted SentencePiece
   tokenizer matches NeMo's on every verse text.
   -> research/results/reproduction_check.json
 
@@ -24,24 +24,29 @@ Text and spelling (Sections III-IV)
   spelling), 0.0027 (model's own greedy output), over 1,316 full-verse clips;
   64% of clips decoded with vowel marks; max 0.45 tokens per frame.
   -> results/eda.json "audio", results/eda_clips.csv
-  Original misses on v1, v2, v3, Neana, personal: 34 (27 gate, 20 of them
-  identical-text; 2 absent; 5 ranked). -> results/diagnosis_original.json
+  v2-c2c misses on Sets A-C, Neana, personal: 34 (27 gate, 20 of them
+  identical-text; 2 absent; 5 ranked). -> results/diagnosis_v2_c2c.json
   (counted in research/make_tex.py)
 
 Design choices (dev data only)
-  stress_dev + v1 ladder -> results/dev_selection.json
-  FINAL = S8_agree in research/configs.py
+  stress_dev + Set A ladder -> results/dev_selection.json
+  FINAL = v3_passage (TrueVerse v3-passage) in research/configs.py
 
 Test results
-  Ladder on stress_test and v1-v3, Neana, personal, mixed -> results/ablation_test.json
+  Ladder on stress_test and Sets A-C, Neana, personal, mixed -> results/ablation_test.json
   McNemar exact tests and speaker-bootstrap intervals -> results/stats_ablation_test.json
   Hard conditions (built after the decoder was frozen) -> results/ablation_hard.json,
   results/stats_ablation_hard.json
-  Early gate changes no answer on 1,687 clips: compare "original" and "S1_gate"
+  Early gate changes no answer on 1,687 clips: compare "v2_c2c" and "S1_gate"
   predictions in ablation_test.json and dev_selection.json.
-  Changed clips on the earlier benchmarks (+v2 1:3, +v3 1:1-7, +v3 77:1-7,
-  +Neana 74:54, -v2 42:4): per-clip predictions in ablation_test.json.
-  Remaining stress_test misses: results/diagnosis_S8_agree.json.
+  Changed clips on the earlier benchmarks (+Set B 1:3, +Set C 1:1-7, +Set C 77:1-7,
+  +Neana 74:54, -Set B 42:4): per-clip predictions in ablation_test.json.
+  Remaining stress_test misses: results/diagnosis_v3_passage.json.
+
+Data statistics, rejected candidates, recognizer error rates, label check
+  -> results/data_stats.json, results/build_rejections.json (build_stress.py --dry-run;
+  the replay reproduces every saved clip id)
+Text-match threshold sweep (tuning data only) -> results/threshold_sweep.json
 
 Compact runtime
   ONNX export, quantisation recipes, front-end and CTC checks: research/export_onnx.py,
@@ -74,8 +79,8 @@ Reference audit (new entries, 29 November 2026)
                autoregressively for streaming; shorter version at ICASSP 2024.
   Earlier entries (tilawa, graves2006, rekesh2023, nvidia_ar, everyayah, retasy,
   tlog, alquran, grid, permutation) were audited on 27 November; see
-  archive_2026-11-27/verification.txt. The Tilawa citation for duplicate
-  collisions refers to EXPERIMENTS.md in the upstream checkout (yazin/), which
+  archive_2026-11-27/verification.txt. The tilawa citation for duplicate
+  collisions refers to EXPERIMENTS.md in the TrueVerse v1-textmatch checkout (v1-textmatch/), which
   lists 55:53->55:13, 30:1->2:1 and 26:122 among the remaining batch errors.
 
 Research skills used

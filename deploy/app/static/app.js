@@ -1,4 +1,4 @@
-/* c2c-direct ui.
+/* TrueVerse v2-c2c ui.
  * one circle button. record, identify, show the ayahs.
  * the ring around the button is a real web audio waveform, not a fake animation. */
 
@@ -26,7 +26,7 @@ const STATE = { IDLE: 0, RECORDING: 1, PROCESSING: 2 };
 let state = STATE.IDLE;
 let mediaRec = null, stream = null, chunks = [];
 let audioCtx = null, analyser = null, vizFrame = null;
-let compareMode = false;   // when on, audio is sent to /compare (ours vs baseline)
+let compareMode = false;   // when on, audio is sent to /compare (v2-c2c vs v1-textmatch)
 
 // ── Arabic numerals ───────────────────────────────────────────────────────────
 const toArab = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[+d]);
@@ -411,7 +411,7 @@ function wireFiles() {
   });
 }
 
-// ── compare (ours vs baseline) ───────────────────────────────────────────────────
+// ── compare (v2-c2c vs v1-textmatch) ───────────────────────────────────────────────────
 async function runCompare(blob, filename) {
   resultEl.hidden = false;
   errorMsg.hidden = true;
@@ -428,7 +428,7 @@ function renderCompare(d) {
   versesEl.innerHTML = "";
   errorMsg.hidden = true;
   resultEl.hidden = false;
-  const { ours, yazin, agreement, model_size } = d;
+  const { ours, v1, agreement, model_size } = d;
   resultRef.textContent = agreement.match ? "Both models agree" : "Models differ";
 
   const banner = el("div", "compare-banner " + (agreement.match ? "agree" : "differ"));
@@ -438,8 +438,8 @@ function renderCompare(d) {
   versesEl.appendChild(banner);
 
   const grid = el("div", "compare-grid");
-  grid.appendChild(compareCol("Ours · c2c-direct", ours, model_size && model_size.ours));
-  grid.appendChild(compareCol("Baseline · nvidia-fastconformer", yazin, model_size && model_size.yazin));
+  grid.appendChild(compareCol("TrueVerse v2-c2c", ours, model_size && model_size.ours));
+  grid.appendChild(compareCol("TrueVerse v1-textmatch", v1, model_size && model_size.v1));
   versesEl.appendChild(grid);
 }
 
@@ -490,7 +490,7 @@ async function initLocal() {
 
   // lock corpus-based tests if their corpus isn't present
   const corp = info.corpora || {};
-  if (!corp.v1) lockBtn("v1", "v1 corpus not found");
+  if (!corp.set_a) lockBtn("set_a", "Set A not found");
   if (!corp.personal193) lockBtn("personal193", "personal-193 corpus not built");
 
   document.querySelectorAll(".test-btn").forEach(b => {

@@ -1,4 +1,4 @@
-# fastapi server for c2c-direct. recite a verse, get surah:ayah back.
+# fastapi server for TrueVerse v2-c2c. recite a verse, get surah:ayah back.
 #
 # Production endpoints (always on - this is what ships to Cloud Run):
 #   POST /identify  -> audio in, verse json out (with the per-ayah verses list)
@@ -6,9 +6,9 @@
 #   GET  /health    -> is the model loaded yet
 #
 # Local-only endpoints (active only when run from the repo checkout, i.e. when
-# yazin/ + .venv are present next to deploy/; they 404 in the container):
+# v1-textmatch/ + .venv are present next to deploy/; they 404 in the container):
 #   GET  /local/status        -> what local features are available + locked
-#   POST /compare             -> run OURS + the yazin baseline concurrently
+#   POST /compare             -> run v2-c2c + v1-textmatch concurrently
 #   POST /local/batch         -> start a batch comparison (v1 / personal / pro)
 #   GET  /local/batch/{id}    -> poll a batch job's progress + results
 #
@@ -33,7 +33,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 import uvicorn
 
-import ctc_direct
+import v2_c2c
 from shared.quran_db import QuranDB
 
 APP_DIR = Path(__file__).resolve().parent
@@ -41,21 +41,21 @@ STATIC_DIR = APP_DIR / "static"
 
 # --------------------------------------------------------------------------
 # Local-mode detection. In the container the layout is flat (/app/...) with no
-# repo around it, so REPO/yazin/.venv won't exist and LOCAL stays False -> the
+# repo around it, so REPO/v1-textmatch/.venv won't exist and LOCAL stays False -> the
 # extra endpoints are disabled and the UI hides the local panel.
 # --------------------------------------------------------------------------
 REPO = APP_DIR.parent.parent
 VENV_PY = REPO / ".venv" / "bin" / "python"
-YAZIN_RUN = REPO / "yazin" / "experiments" / "nvidia-fastconformer" / "run.py"
+V1_RUN = REPO / "v1-textmatch" / "experiments" / "nvidia-fastconformer" / "run.py"
 SERVE_WORKER = REPO / "compare" / "serve_worker.py"
 RUN_COMPARISON = REPO / "compare" / "run_comparison.py"
 RECITERS_DIR = REPO / "data" / "reciters"
-V1_MANIFEST = REPO / "yazin" / "benchmark" / "test_corpus" / "manifest.json"
+SET_A_MANIFEST = REPO / "v1-textmatch" / "benchmark" / "test_corpus" / "manifest.json"
 PERSONAL_CORPUS = REPO / "compare" / "corpus_personal_193"
 
-LOCAL = YAZIN_RUN.exists() and VENV_PY.exists() and SERVE_WORKER.exists()
+LOCAL = V1_RUN.exists() and VENV_PY.exists() and SERVE_WORKER.exists()
 
-app = FastAPI(title="c2c-direct", description="Quran verse identifier (FastConformer CTC-direct)")
+app = FastAPI(title="TrueVerse v2-c2c", description="Quran verse identifier")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 _db = None
@@ -76,7 +76,7 @@ def ours_model_size() -> int:
     global _ours_size
     if _ours_size is None:
         try:
-            _ours_size = int(ctc_direct.model_size())
+            _ours_size = int(v2_c2c.model_size())
         except Exception:
             _ours_size = 0
     return _ours_size
@@ -86,7 +86,7 @@ def ours_model_size() -> int:
 def _warm():
     # load the model now at startup, not on the first request
     try:
-        ctc_direct._ensure_loaded()
+        v2_c2c._ensure_loaded()
         print("[startup] model loaded, ready")
     except Exception as e:  # noqa: BLE001
         print(f"[startup] model load failed: {e}")
@@ -96,7 +96,7 @@ def _warm():
 
 @app.get("/health")
 def health():
-    loaded = ctc_direct._model is not None
+    loaded = v2_c2c._model is not None
     return {"status": "ok", "model_loaded": loaded, "local": LOCAL}
 
 
@@ -124,7 +124,7 @@ def build_match(s, a, a_end, sc):
 
 
 def shape_prediction(result: dict) -> dict:
-    # our ctc_direct.predict() output -> {found, top match, candidates, transcript}
+    # our v2_c2c.predict() output -> {found, top match, candidates, transcript}
     surah = result.get("surah", 0)
     ayah = result.get("ayah", 0)
     if surah == 0:
@@ -155,7 +155,7 @@ def shape_prediction(result: dict) -> dict:
 
 
 def shape_baseline(raw: dict) -> dict:
-    # yazin baseline output -> same shape (no candidates, it only emits a top-1)
+    # v1-textmatch output -> same shape (no candidates, it only emits a top-1)
     surah = raw.get("surah", 0)
     ayah = raw.get("ayah", 0)
     if not surah:
@@ -182,7 +182,7 @@ async def identify(audio: UploadFile = File(...)):
     tmp_path = await _read_to_tempfile(audio)
     try:
         with _infer_lock:
-            result = ctc_direct.predict(tmp_path)
+            result = v2_c2c.predict(tmp_path)
     except Exception as e:  # noqa: BLE001
         raise HTTPException(500, f"inference error: {e}")
     finally:
@@ -208,7 +208,7 @@ def _require_local():
 
 
 class BaselineWorker:
-    """Persistent yazin-baseline subprocess. Loads NeMo once, answers identify
+    """Persistent v1-textmatch subprocess. Loads NeMo once, answers identify
     requests over a pipe. Lives in its own process so its `shared` package never
     clashes with ours (which is imported in-process)."""
 
@@ -224,7 +224,7 @@ class BaselineWorker:
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL, text=True, bufsize=1,
         )
-        cfg = {"project_root": str(REPO / "yazin"), "run_py": str(YAZIN_RUN)}
+        cfg = {"project_root": str(REPO / "v1-textmatch"), "run_py": str(V1_RUN)}
         self.proc.stdin.write(json.dumps(cfg) + "\n")
         self.proc.stdin.flush()
         line = self.proc.stdout.readline()  # blocks until model loaded (~30s)
@@ -287,10 +287,10 @@ def local_status():
             "load_error": _baseline.load_error,
             "model_size": _baseline.model_size,
         },
-        "ours_model_size": ours_model_size() if ctc_direct._model is not None else None,
+        "ours_model_size": ours_model_size() if v2_c2c._model is not None else None,
         "reciters": reciters_status(),
         "corpora": {
-            "v1": V1_MANIFEST.exists(),
+            "set_a": SET_A_MANIFEST.exists(),
             "personal193": (PERSONAL_CORPUS / "manifest.json").exists(),
         },
     }
@@ -311,15 +311,15 @@ async def compare(audio: UploadFile = File(...)):
 
     def run_ours():
         with _infer_lock:
-            return ctc_direct.predict(tmp_path)
+            return v2_c2c.predict(tmp_path)
 
-    def run_yazin():
+    def run_v1():
         return _baseline.identify(tmp_path)
 
     try:
-        ours_raw, yazin_res = await asyncio.gather(
+        ours_raw, v1_res = await asyncio.gather(
             loop.run_in_executor(None, run_ours),
-            loop.run_in_executor(None, run_yazin),
+            loop.run_in_executor(None, run_v1),
             return_exceptions=True,
         )
     finally:
@@ -332,24 +332,24 @@ async def compare(audio: UploadFile = File(...)):
         raise HTTPException(500, f"ours inference error: {ours_raw}")
     ours = shape_prediction(ours_raw)
 
-    if isinstance(yazin_res, Exception):
-        yazin = {"found": False, "transcript": "", "candidates": [],
-                 "error": str(yazin_res)[:200]}
+    if isinstance(v1_res, Exception):
+        v1 = {"found": False, "transcript": "", "candidates": [],
+                 "error": str(v1_res)[:200]}
     else:
-        yazin = shape_baseline(yazin_res)
+        v1 = shape_baseline(v1_res)
 
-    oe, ye = _emissions(ours), _emissions(yazin)
+    oe, ye = _emissions(ours), _emissions(v1)
     agreement = {
         "match": bool(oe) and oe == ye,
         "overlap": len(set(oe) & set(ye)),
         "ours_n": len(oe),
-        "yazin_n": len(ye),
+        "v1_n": len(ye),
     }
     return {
         "ours": ours,
-        "yazin": yazin,
+        "v1": v1,
         "agreement": agreement,
-        "model_size": {"ours": ours_model_size(), "yazin": _baseline.model_size},
+        "model_size": {"ours": ours_model_size(), "v1": _baseline.model_size},
     }
 
 
@@ -419,10 +419,10 @@ def _run_batch(job_id: str, test_token: str, seed: int):
 # UI test name -> run_comparison token (+ whether it needs the reciter download)
 def _resolve_test(spec: dict) -> tuple[str, str]:
     name = spec.get("test")
-    if name == "v1":
-        if not V1_MANIFEST.exists():
-            raise HTTPException(400, "v1 corpus not found")
-        return "v1", "v1 corpus (53 clips, personal + professional)"
+    if name == "set_a":
+        if not SET_A_MANIFEST.exists():
+            raise HTTPException(400, "Set A not found")
+        return "set_a", "Set A (53 clips, personal + professional)"
     if name == "personal193":
         if not (PERSONAL_CORPUS / "manifest.json").exists():
             raise HTTPException(400, "personal-193 corpus not built")
@@ -473,6 +473,6 @@ if __name__ == "__main__":
     port = int(os.getenv("PORT", "8080"))
     host = os.getenv("HOST", "0.0.0.0")
     if LOCAL:
-        print(f"\n  c2c-direct local server -> http://localhost:{port}\n"
+        print(f"\n  TrueVerse v2-c2c local server -> http://localhost:{port}\n"
               f"  (compare + batch tests enabled)\n")
     uvicorn.run(app, host=host, port=port)

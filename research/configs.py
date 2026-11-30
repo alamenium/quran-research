@@ -1,5 +1,5 @@
 """Named decoder configurations. The ladder is cumulative: each step keeps
-every change above it. Only stress_dev (5 reciters) and v1 were used to choose
+every change above it. Only stress_dev (5 reciters) and Set A were used to choose
 between the alternatives marked "choice"; every other corpus is reported only.
 """
 from decoder import Config
@@ -7,8 +7,8 @@ from decoder import Config
 _base = dict(early_gate=True, feasibility="exact")
 
 CONFIGS = {
-    # experiments/c2c-direct/run.py as shipped
-    "original": Config(name="original"),
+    # TrueVerse v2-c2c (experiments/v2-c2c/run.py), the starting point
+    "v2_c2c": Config(name="v2_c2c"),
     # S1. gate before building fallback candidates (speed; same answers)
     "S1_gate": Config(name="S1_gate", early_gate=True),
     # S2. exact CTC feasibility condition
@@ -35,7 +35,7 @@ CONFIGS = {
                           scoring="raw", **_base),
 }
 
-LADDER = ["original", "S1_gate", "S2_feas", "S3_textfix", "S4_ortho", "S5_passage",
+LADDER = ["v2_c2c", "S1_gate", "S2_feas", "S3_textfix", "S4_ortho", "S5_passage",
           "S6_cap", "S6_agree", "S7_cap_raw", "S7_agree_raw"]
 
 
@@ -46,9 +46,11 @@ def _lean(cfg: Config, name: str) -> Config:
     return dataclasses.replace(cfg, name=name, cand_mode="lean", vowel_mode="auto")
 
 
-for _k in ("S6_cap", "S6_agree", "S7_cap_raw", "S7_agree_raw"):
+for _k in ("S6_cap", "S7_cap_raw", "S7_agree_raw"):
     CONFIGS["S8_" + _k[3:]] = _lean(CONFIGS[_k], "S8_" + _k[3:])
 
-# Chosen on stress_dev + v1 only (research/results/dev_selection.json): highest
-# stress_dev exact-sequence accuracy (97.9%), no loss on v1, fastest fallback.
-FINAL = "S8_agree"
+# TrueVerse v3-passage: S6_agree with the lean candidate set. Chosen on
+# stress_dev + Set A only (research/results/dev_selection.json): highest
+# stress_dev exact-sequence accuracy (97.9%), no loss on Set A, fastest fallback.
+CONFIGS["v3_passage"] = _lean(CONFIGS["S6_agree"], "v3_passage")
+FINAL = "v3_passage"

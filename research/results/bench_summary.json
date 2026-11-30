@@ -158,7 +158,7 @@
   "seq_acc": 0.9833333333333333,
   "n": 120
  },
- "nemo_original": {
+ "nemo_v2": {
   "process_to_ready_s": 9.22719291699832,
   "process_to_first_answer_s": 10.049407124999561,
   "warm_median_s": 0.24646329199822503,
@@ -211,7 +211,7 @@
   "seq_acc": 0.8083333333333333,
   "n": 120
  },
- "nemo_final": {
+ "nemo_v3": {
   "process_to_ready_s": 8.711128499999177,
   "process_to_first_answer_s": 9.472936250000203,
   "warm_median_s": 0.2799370409993571,

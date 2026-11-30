@@ -24,7 +24,7 @@ def main():
     torch.set_num_threads(1)
     rng = random.Random(5)
     st = load_corpus("stress_test")
-    clips = load_corpus("v1") + rng.sample(load_corpus("personal193"), 30)
+    clips = load_corpus("set_a") + rng.sample(load_corpus("personal193"), 30)
     for cat in ("single", "degraded", "boundary", "long", "long_cut"):
         clips += rng.sample([s for s in st if s["category"] == cat], 24)
     clips += rng.sample(load_corpus("hard_test"), 60)

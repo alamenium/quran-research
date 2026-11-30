@@ -103,7 +103,10 @@ SPLITS = {
 }
 
 
-def main(only=None):
+def main(only=None, dry=False):
+    """dry=True replays the same random draws without writing audio, counts why
+    candidates were rejected, and checks the selection equals the saved manifests."""
+    rej = {}
     db = QuranDB()
     counts = Counter(verse_text(db, v["surah"], v["ayah"]) for v in db.verses)
     unique = {(v["surah"], v["ayah"]) for v in db.verses
@@ -123,13 +126,15 @@ def main(only=None):
         outdir = CORPORA / split
         outdir.mkdir(parents=True, exist_ok=True)
         samples = []
+        R = rej.setdefault(split, Counter())
         for rec in reciters:
             used = set()
 
             def save(kind, audio, expected, extra=None):
                 sid = f"{rec}_{kind}_{len([x for x in samples if x['reciter'] == rec and x['category'] == kind]):02d}"
                 fn = f"{sid}.wav"
-                sf.write(outdir / fn, audio, SR, subtype="PCM_16")
+                if not dry:
+                    sf.write(outdir / fn, audio, SR, subtype="PCM_16")
                 row = {
                     "id": sid, "file": fn, "category": kind, "source": "everyayah",
                     "reciter": rec, "surah": expected[0][0], "ayah": expected[0][1],
@@ -148,9 +153,11 @@ def main(only=None):
                 while k < per_reciter.get(kind, 0):
                     s, a = pool.pop()
                     if (s, a) in used:
+                        R["already used"] += 1
                         continue
                     audio = load_audio(str(path(rec, s, a)))
                     if not (1.0 <= len(audio) / SR <= 30.0):
+                        R["whole verse outside 1-30 s"] += 1
                         continue
                     used.add((s, a))
                     extra = {}
@@ -165,15 +172,22 @@ def main(only=None):
             while k < per_reciter.get("boundary", 0):
                 s = rng.randint(1, 114)
                 if surah_len[s] < 2:
+                    R["boundary: one-verse surah"] += 1
                     continue
                 a = rng.randint(1, surah_len[s] - 1)
-                if (s, a) in used or (s, a) not in unique or (s, a + 1) not in unique:
+                if (s, a) in used:
+                    R["already used"] += 1
+                    continue
+                if (s, a) not in unique or (s, a + 1) not in unique:
+                    R["repeated text"] += 1
                     continue
                 if nwords[(s, a)] < 6 or nwords[(s, a + 1)] < 6:
+                    R["boundary: verse under 6 words"] += 1
                     continue
                 x1 = load_audio(str(path(rec, s, a)))
                 x2 = load_audio(str(path(rec, s, a + 1)))
                 if len(x1) / SR > 25 or len(x2) / SR > 25:
+                    R["boundary: verse over 25 s"] += 1
                     continue
                 c1, c2 = cut_point(x1), cut_point(x2)
                 audio = np.concatenate([x1[c1:], x2[:c2]])
@@ -192,17 +206,21 @@ def main(only=None):
                     n = rng.randint(7, 12)
                     s = rng.randint(1, 114)
                     if surah_len[s] < n + 1:
+                        R["long: surah too short"] += 1
                         continue
                     a0 = rng.randint(1, surah_len[s] - n + 1)
                     refs = [(s, a) for a in range(a0, a0 + n)]
                     if sum(nwords[r] for r in refs) > 140:
+                        R["long: over 140 words"] += 1
                         continue
                     xs = [load_audio(str(path(rec, *r))) for r in refs]
                     if sum(len(x) for x in xs) / SR > 90:
+                        R["long: over 90 s"] += 1
                         continue
                     extra = {}
                     if kind == "long_cut":
                         if nwords[refs[0]] < 6 or nwords[refs[-1]] < 6:
+                            R["long: end verse under 6 words"] += 1
                             continue
                         c1, c2 = cut_point(xs[0]), cut_point(xs[-1])
                         extra = {"spoken_frac_first": round(spoken_fraction(xs[0], c1, "after"), 3),
@@ -218,6 +236,7 @@ def main(only=None):
                 while k < per_reciter.get(kind, 0) and hard_pool:
                     s, a = hard_pool.pop()
                     if (s, a) in used:
+                        R["already used"] += 1
                         continue
                     x = load_audio(str(path(rec, s, a)))
                     s0, s1 = speech_bounds(x)
@@ -225,16 +244,19 @@ def main(only=None):
                     extra = {}
                     if kind == "fragment":          # a phrase from inside the verse
                         if spoken < 5:
+                            R["hard: verse under 5 s spoken"] += 1
                             continue
                         u, w = rng.uniform(0.2, 0.5), rng.uniform(0.25, 0.4)
                         c1 = cut_point(x, max(0.05, u - 0.05), u + 0.05)
                         c2 = cut_point(x, min(0.93, u + w - 0.05), min(0.98, u + w + 0.05))
                         if c2 - c1 < 1.2 * SR:
+                            R["hard: fragment under 1.2 s"] += 1
                             continue
                         audio = x[c1:c2]
                         extra = {"spoken_frac": round((c2 - c1) / max(1, s1 - s0), 3)}
                     elif kind == "truncated":       # the reader stops after 2-4 s
                         if spoken < 6:
+                            R["hard: verse under 6 s spoken"] += 1
                             continue
                         t = rng.uniform(2.0, 4.0)
                         c = cut_point(x, (t - 0.3) / spoken, (t + 0.3) / spoken)
@@ -246,20 +268,35 @@ def main(only=None):
                     else:                           # much slower or faster recitation
                         import librosa
                         rate = rng.uniform(0.75, 0.85) if rng.random() < 0.5 else rng.uniform(1.2, 1.4)
-                        audio = librosa.effects.time_stretch(x, rate=rate).astype(np.float32)
+                        audio = x if dry else librosa.effects.time_stretch(x, rate=rate).astype(np.float32)
                         extra = {"rate": round(rate, 3)}
                     used.add((s, a))
                     save(kind, audio, [(s, a)], extra)
                     k += 1
             print(f"{split} {rec}: {sum(1 for x in samples if x['reciter'] == rec)} clips", flush=True)
 
+        if dry:
+            saved = [x["id"] for x in json.load(open(outdir / "manifest.json"))["samples"]]
+            assert saved == [x["id"] for x in samples], f"{split}: replay differs from saved manifest"
+            print(split, "replay matches", len(samples), dict(R), flush=True)
+            continue
         write_json(outdir / "manifest.json", {
             "description": __doc__.strip().split("\n")[0],
             "reciters": reciters, "per_reciter": per_reciter, "snr_range_db": snr_range,
             "samples": samples,
         })
         print(split, Counter(x["category"] for x in samples))
+    # verses excluded from every pool before sampling
+    rej["_pools"] = {"verses": len(db.verses), "repeated text": len(db.verses) - len(unique),
+                     "whole-verse pool (unique, 3-40 words)": sum(1 for x in unique if 3 <= nwords[x] <= 40),
+                     "hard pool (unique, >= 10 words)": sum(1 for x in unique if nwords[x] >= 10)}
+    return {k: dict(v) for k, v in rej.items()}
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or None)
+    dry = "--dry-run" in sys.argv
+    names = [a for a in sys.argv[1:] if a != "--dry-run"]
+    out = main(names or None, dry=dry)
+    if dry:
+        from common import RESULTS
+        write_json(RESULTS / "build_rejections.json", out)

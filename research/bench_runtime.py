@@ -20,13 +20,13 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import REPO, RESULTS, load_corpus, score_sample, write_json  # noqa: E402
 
-RUNTIMES = ["nemo_original", "nemo_final", "lite_fp32", "lite_int8m", "lite_int8c"]
+RUNTIMES = ["nemo_v2", "nemo_v3", "lite_fp32", "lite_int8m", "lite_int8c"]
 
 
 def clip_list():
     rng = random.Random(7)
     ok = lambda s: s["path"].lower().endswith((".wav", ".mp3"))  # noqa: E731
-    reg = [s for c in ("v2", "v3") for s in load_corpus(c) if ok(s)]
+    reg = [s for c in ("set_b", "set_c") for s in load_corpus(c) if ok(s)]
     per = [s for s in load_corpus("personal193") if ok(s)]
     st = load_corpus("stress_test")
     out = rng.sample(reg, 40) + rng.sample(per, 40)

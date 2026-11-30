@@ -1,4 +1,4 @@
-# c2c-direct — Quran verse identifier (FastConformer CTC-direct) on Cloud Run.
+# TrueVerse v2-c2c: Quran verse identifier on Cloud Run.
 FROM python:3.11-slim
 
 # System deps: libsndfile for soundfile, ffmpeg for decoding webm/m4a uploads.

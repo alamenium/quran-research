@@ -27,13 +27,13 @@ def main():
     torch.set_num_threads(1)
     import random
     rng = random.Random(3)
-    clips = load_corpus("v1") + load_corpus("v2")
-    for c in ("v3", "neana", "personal193"):
+    clips = load_corpus("set_a") + load_corpus("set_b")
+    for c in ("set_c", "neana", "personal193"):
         clips += rng.sample(load_corpus(c), 100)
     st = load_corpus("stress_test")
     for cat in ("single", "degraded", "boundary", "long", "long_cut"):
         clips += rng.sample([s for s in st if s["category"] == cat], 24)
-    cfgs = {"original": CONFIGS["original"], "final": CONFIGS[FINAL]}
+    cfgs = {"v2_c2c": CONFIGS["v2_c2c"], "v3_passage": CONFIGS[FINAL]}
     lps = [get_logprobs(s) for s in clips]
     for name, cfg in cfgs.items():               # warm caches (indexes, tokenizer)
         decoder.decode(lps[0], cfg)
@@ -41,7 +41,7 @@ def main():
     paths = {k: [None] * len(clips) for k in cfgs}
     for rep in range(3):
         for i, lp in enumerate(lps):
-            for name in (("original", "final") if (i + rep) % 2 == 0 else ("final", "original")):
+            for name in (("v2_c2c", "v3_passage") if (i + rep) % 2 == 0 else ("v3_passage", "v2_c2c")):
                 t0 = time.perf_counter()
                 r = decoder.decode(lp, cfgs[name])
                 times[name][i].append(time.perf_counter() - t0)

@@ -2,7 +2,7 @@
 the outputs in place (a minimal stand-in for `jupyter nbconvert --execute`,
 using only nbformat + jupyter_client, which the venv already has).
 
-    ./.venv/bin/python research/run_notebook.py reports/final_report/true_verse_analysis.ipynb
+    ./.venv/bin/python research/run_notebook.py reports/final_report/trueverse_analysis.ipynb
 """
 from __future__ import annotations
 

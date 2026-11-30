@@ -22,7 +22,7 @@ from common import RESULTS, write_json  # noqa: E402
 from configs import FINAL  # noqa: E402
 
 
-def main(name="ablation_test", a="original", b=FINAL, reps=10000, seed=0):
+def main(name="ablation_test", a="v2_c2c", b=FINAL, reps=10000, seed=0):
     ab = json.load(open(RESULTS / f"{name}.json"))
     pa, pb = ab["predictions"][a], ab["predictions"][b]
     by_corpus = defaultdict(list)

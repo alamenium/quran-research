@@ -1,7 +1,7 @@
-"""Write reports/final_report/true_verse_analysis.ipynb (the course notebook).
+"""Write reports/final_report/trueverse_analysis.ipynb (the course notebook).
 
     ./.venv/bin/python research/build_notebook.py
-    ./.venv/bin/python research/run_notebook.py reports/final_report/true_verse_analysis.ipynb
+    ./.venv/bin/python research/run_notebook.py reports/final_report/trueverse_analysis.ipynb
 """
 from pathlib import Path
 
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 
 cells = [
-md("""# True Verse: offline identification of recited Quran passages
+md("""# TrueVerse v3-passage: offline identification of recited Quran passages
 ENG-500 Data Science for Engineers, final project notebook. Youssef Elkhayat.
 
 The notebook follows the five course phases. Heavy steps (running the acoustic model on ~3,000 clips, decoding every configuration, the runtime benchmark) are scripts in `research/`; their outputs are saved in `research/results/`, and this notebook loads them. Set `RUN_HEAVY = True` to rerun those scripts first (several hours on a laptop). The verifier study in Phase IV is fast and runs here every time.
@@ -38,24 +38,26 @@ def run(*args):
 
 if RUN_HEAVY:
     for step in [["research/build_stress.py"],
-                 ["research/cache_logprobs.py", "v1", "v2", "v3", "neana", "personal193", "mixed100",
+                 ["research/cache_logprobs.py", "set_a", "set_b", "set_c", "neana", "personal193", "mixed100",
                   "stress_dev", "stress_test", "stress_train", "hard_train", "hard_test"],
                  ["research/check_reproduction.py"],
-                 ["research/run_ablation.py", "--corpora", "stress_dev", "v1", "--out", "dev_selection"],
-                 ["research/run_ablation.py", "--corpora", "stress_test", "v1", "v2", "v3", "neana",
-                  "personal193", "mixed100", "--out", "ablation_test", "--configs", "original", "S1_gate",
-                  "S2_feas", "S3_textfix", "S4_ortho", "S5_passage", "S6_agree", "S8_cap", "S8_agree"],
-                 ["research/stats.py"], ["research/diagnose.py", "original"], ["research/diagnose.py", "S8_agree"],
-                 ["research/run_ablation.py", "--configs", "original", "S8_agree", "--corpora", "hard_test",
+                 ["research/run_ablation.py", "--corpora", "stress_dev", "set_a", "--out", "dev_selection"],
+                 ["research/run_ablation.py", "--corpora", "stress_test", "set_a", "set_b", "set_c", "neana",
+                  "personal193", "mixed100", "--out", "ablation_test", "--configs", "v2_c2c", "S1_gate",
+                  "S2_feas", "S3_textfix", "S4_ortho", "S5_passage", "S6_agree", "S8_cap", "v3_passage"],
+                 ["research/stats.py"], ["research/diagnose.py", "v2_c2c"], ["research/diagnose.py", "v3_passage"],
+                 ["research/run_ablation.py", "--configs", "v2_c2c", "v3_passage", "--corpora", "hard_test",
                   "--out", "ablation_hard"], ["research/stats.py", "ablation_hard"],
-                 ["research/eda.py"], ["research/features.py"]]:
+                 ["research/eda.py"], ["research/features.py"],
+                 ["research/build_stress.py", "--dry-run"], ["research/data_stats.py"],
+                 ["research/threshold_sweep.py"]]:
         run(*step)
 print("project root:", ROOT)"""),
 
 md("""## Phase I. Data acquisition
-Labelled corpora from the earlier phase (upstream v1-v3, Neana, RetaSy personal, mixed) and three corpora built from the 20-reciter EveryAyah archive. Five reciters, drawn with a fixed seed, are the only ones used for development; the other fifteen are test reciters."""),
+Labelled real recordings from the earlier phase (Sets A, B and C, Neana, RetaSy personal, mixed) and three corpora built from the 20-reciter EveryAyah archive. Five reciters, drawn with a fixed seed, are the only ones used for development; the other fifteen are test reciters."""),
 code("""from common import load_corpus, dev_reciters, test_reciters, RECITERS_DIR
-names = ["v1", "v2", "v3", "neana", "personal193", "mixed100",
+names = ["set_a", "set_b", "set_c", "neana", "personal193", "mixed100",
          "stress_dev", "stress_test", "stress_train", "hard_train", "hard_test"]
 rows = []
 for c in names:
@@ -79,6 +81,15 @@ for c in names:
 dups = {h: v for h, v in sha.items() if len(v) > 1}
 by_pair = pd.Series(["+".join(sorted({x.split('/')[0] for x in v})) for v in dups.values()]).value_counts()
 print(len(dups), "files appear in more than one place:"); display(by_pair.to_frame("files"))"""),
+
+code("""# dataset statistics, rejected candidates and the label check (research/data_stats.py)
+st = load("data_stats.json")
+display(pd.DataFrame(st["groups"]).drop(columns=["corpora"]).round(2))
+rej = st["rejections"]
+print("verses excluded from every pool:", rej["_pools"])
+display(pd.DataFrame({k: v for k, v in rej.items() if k != "_pools"}).fillna(0).astype(int))
+print("Set C TLOG label check by match ratio:"); display(pd.DataFrame(st["label_check"]["bands"]))
+print("recognizer error rates on whole-verse test clips:"); display(pd.DataFrame(st["error_rates"]).T.round(3))"""),
 
 md("""## Phase II. Pre-processing and feature engineering
 **Text.** The cleaned Quran text keeps four marks that are not spoken and are missing from the acoustic model's vocabulary. The model also writes standard Arabic spelling, often with vowel marks, while the cleaned text is normalised Uthmani spelling. `orthography.py` converts each verse to standard spelling, plain and vowelled."""),
@@ -134,23 +145,25 @@ fig.colorbar(im, shrink=0.8, label="Spearman correlation"); ax.set_title("Verifi
 plt.tight_layout(); plt.show()"""),
 
 md("""## Phase IV. Modelling
-**A. Identifier.** Each change is a switch in `research/decoder.py`. Alternatives were chosen on stress-dev and v1 only; the test corpora were decoded once with the fixed ladder."""),
+**A. Identifier.** Each change is a switch in `research/decoder.py`. TrueVerse v2-c2c is the starting point and v3-passage the final configuration. Alternatives were chosen on stress-dev and Set A only; the test corpora were decoded once with the fixed ladder."""),
 code("""dev, ab = load("dev_selection.json"), load("ablation_test.json")
 def table(res, cfgs, cols):
     return pd.DataFrame({c: {k: round(100 * res["summary"][c]["by_corpus"][k]["seq"], 1) for k in cols}
                          for c in cfgs}).T
 print("development (choice of alternatives):")
-display(table(dev, list(dev["summary"]), ["stress_dev", "v1"]))
+display(table(dev, list(dev["summary"]), ["stress_dev", "set_a"]))
 print("test (decoded once):")
-display(table(ab, list(ab["summary"]), ["stress_test", "v1", "v2", "v3", "neana", "personal193", "mixed100"]))
+display(table(ab, list(ab["summary"]), ["stress_test", "set_a", "set_b", "set_c", "neana", "personal193", "mixed100"]))
 s = load("stats_ablation_test.json")["results"]
 display(pd.DataFrame(s).T[["n", "acc_a", "acc_b", "only_b", "only_a", "mcnemar_p"]]
-        .rename(columns={"acc_a": "original", "acc_b": "final", "only_b": "gained", "only_a": "lost"}))
+        .rename(columns={"acc_a": "v2-c2c", "acc_b": "v3-passage", "only_b": "gained", "only_a": "lost"}))
 print("hard conditions (built after the decoder was frozen):")
 h = load("stats_ablation_hard.json")["results"]
 display(pd.DataFrame(h).T[["n", "acc_a", "acc_b", "only_b", "only_a", "mcnemar_p"]]
-        .rename(columns={"acc_a": "original", "acc_b": "final", "only_b": "gained", "only_a": "lost"}))"""),
-md("""**B. Answer verifier (the course's three-model comparison).** Binary target: the final identifier's answer is wrong. Logistic regression, random forest and gradient boosting are tuned by grid search with leave-one-reciter-out cross-validation on development reciters, scored by average precision; the model with the best cross-validated score is selected before any test score is computed."""),
+        .rename(columns={"acc_a": "v2-c2c", "acc_b": "v3-passage", "only_b": "gained", "only_a": "lost"}))"""),
+code("""# text-match threshold sensitivity on the tuning data (research/threshold_sweep.py)
+display(pd.DataFrame(load("threshold_sweep.json")).T.round(3))"""),
+md("""**B. Answer verifier (the course's three-model comparison).** Binary target: TrueVerse v3-passage's answer is wrong. Logistic regression, random forest and gradient boosting are tuned by grid search with leave-one-reciter-out cross-validation on development reciters, scored by average precision; the model with the best cross-validated score is selected before any test score is computed."""),
 code("""import verifier
 verifier.main()
 rep = load("verifier_report.json")
@@ -181,6 +194,6 @@ print(open(FIG / "numbers.tex").read()[:1500])"""),
 nb = nbf.v4.new_notebook(cells=cells, metadata={
     "kernelspec": {"name": "python3", "display_name": "Python 3 (quran-research .venv)", "language": "python"},
     "language_info": {"name": "python"}})
-out = ROOT / "reports" / "final_report" / "true_verse_analysis.ipynb"
+out = ROOT / "reports" / "final_report" / "trueverse_analysis.ipynb"
 nbf.write(nb, out)
 print("wrote", out)

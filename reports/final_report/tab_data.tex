@@ -1,0 +1,22 @@
+\begin{table}[!t]
+\caption{Evaluation data. Tune: used to choose between decoder variants. Train: used to train the verifier. Test: decoded only after TrueVerse \vthree{} was fixed. Verses: distinct verses covered. Multi: clips covering more than one verse. Reciters: distinct named reciters; a plus sign or dash marks clips whose source records no speaker ID (RetaSy, TLOG and user recordings, and the EveryAyah clips of Sets A and B).}
+\label{tab:corpora}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Group & Use & Clips & Hours & Mean (s) & Verses & Multi & Reciters \\
+\midrule
+Real & tune & 53 & 0.28 & 19.2 & 53 & 9 & -- \\
+ & test & 723 & 2.84 & 14.1 & 553 & 25 & 3+ \\
+\addlinespace
+Stress & tune & 188 & 1.31 & 25.1 & 523 & 108 & 5 \\
+ & train & 510 & 3.24 & 22.9 & 1,156 & 260 & 5 \\
+ & test & 570 & 4.01 & 25.3 & 1,401 & 330 & 15 \\
+\addlinespace
+Hard & train & 425 & 1.62 & 13.7 & 407 & 0 & 5 \\
+ & test & 375 & 1.38 & 13.2 & 354 & 0 & 15 \\
+\bottomrule
+\end{tabular*}
+\end{table}

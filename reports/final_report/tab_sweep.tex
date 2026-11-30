@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\caption{Text-match threshold of TrueVerse \vthree{} on the tuning data (stress-dev and Set A, 241 clips). Rescored: clips sent to acoustic rescoring. Decode times are relative (six parallel workers).}
+\label{tab:sweep}
+\centering
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Threshold & Exact (\%) & Rescored (\%) & Decode (ms) \\
+\midrule
+0.70 & 97.9 & 40 & 268 \\
+0.75 & 97.9 & 44 & 240 \\
+0.80 & 97.9 & 48 & 245 \\
+0.85 & 97.9 & 49 & 250 \\
+0.90 & 97.9 & 49 & 247 \\
+0.95 & 97.9 & 55 & 271 \\
+always & 97.9 & 100 & 312 \\
+\bottomrule
+\end{tabular*}
+\end{table}

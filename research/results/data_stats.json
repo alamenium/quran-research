@@ -1,0 +1,209 @@
+{
+ "groups": [
+  {
+   "group": "Real",
+   "use": "tune",
+   "corpora": [
+    "set_a"
+   ],
+   "clips": 53,
+   "hours": 0.28238524305555557,
+   "mean_s": 19.180884433962262,
+   "median_s": 8.953,
+   "unique_verses": 53,
+   "multi_verse": 9,
+   "named_reciters": 0,
+   "clips_without_speaker_id": 53
+  },
+  {
+   "group": "Real",
+   "use": "test",
+   "corpora": [
+    "set_b",
+    "set_c",
+    "neana",
+    "personal193"
+   ],
+   "clips": 723,
+   "hours": 2.8406720138888892,
+   "mean_s": 14.144424965421855,
+   "median_s": 7.734,
+   "unique_verses": 553,
+   "multi_verse": 25,
+   "named_reciters": 3,
+   "clips_without_speaker_id": 318
+  },
+  {
+   "group": "Stress",
+   "use": "tune",
+   "corpora": [
+    "stress_dev"
+   ],
+   "clips": 188,
+   "hours": 1.313344704861111,
+   "mean_s": 25.14915392287234,
+   "median_s": 15.18265625,
+   "unique_verses": 523,
+   "multi_verse": 108,
+   "named_reciters": 5,
+   "clips_without_speaker_id": 0
+  },
+  {
+   "group": "Stress",
+   "use": "train",
+   "corpora": [
+    "stress_train"
+   ],
+   "clips": 510,
+   "hours": 3.2445784027777775,
+   "mean_s": 22.90290637254902,
+   "median_s": 15.1850625,
+   "unique_verses": 1156,
+   "multi_verse": 260,
+   "named_reciters": 5,
+   "clips_without_speaker_id": 0
+  },
+  {
+   "group": "Stress",
+   "use": "test",
+   "corpora": [
+    "stress_test"
+   ],
+   "clips": 570,
+   "hours": 4.010892430555555,
+   "mean_s": 25.331952192982452,
+   "median_s": 16.2220625,
+   "unique_verses": 1401,
+   "multi_verse": 330,
+   "named_reciters": 15,
+   "clips_without_speaker_id": 0
+  },
+  {
+   "group": "Hard",
+   "use": "train",
+   "corpora": [
+    "hard_train"
+   ],
+   "clips": 425,
+   "hours": 1.6150917361111115,
+   "mean_s": 13.680777058823532,
+   "median_s": 8.49,
+   "unique_verses": 407,
+   "multi_verse": 0,
+   "named_reciters": 5,
+   "clips_without_speaker_id": 0
+  },
+  {
+   "group": "Hard",
+   "use": "test",
+   "corpora": [
+    "hard_test"
+   ],
+   "clips": 375,
+   "hours": 1.375774027777778,
+   "mean_s": 13.207430666666667,
+   "median_s": 9.4994375,
+   "unique_verses": 354,
+   "multi_verse": 0,
+   "named_reciters": 15,
+   "clips_without_speaker_id": 0
+  }
+ ],
+ "rejections": {
+  "stress_dev": {
+   "whole verse outside 1-30 s": 10,
+   "repeated text": 14,
+   "boundary: verse under 6 words": 69,
+   "boundary: verse over 25 s": 41,
+   "already used": 2,
+   "long: over 140 words": 226,
+   "long: surah too short": 150,
+   "long: over 90 s": 269,
+   "long: end verse under 6 words": 178
+  },
+  "stress_test": {
+   "whole verse outside 1-30 s": 23,
+   "boundary: verse under 6 words": 222,
+   "boundary: verse over 25 s": 95,
+   "repeated text": 39,
+   "long: over 90 s": 519,
+   "long: over 140 words": 540,
+   "long: surah too short": 297,
+   "long: end verse under 6 words": 477,
+   "already used": 2
+  },
+  "stress_train": {
+   "whole verse outside 1-30 s": 36,
+   "boundary: verse under 6 words": 307,
+   "boundary: verse over 25 s": 167,
+   "repeated text": 49,
+   "already used": 6,
+   "long: surah too short": 262,
+   "long: over 140 words": 394,
+   "long: over 90 s": 395,
+   "long: end verse under 6 words": 323
+  },
+  "hard_train": {},
+  "hard_test": {},
+  "_pools": {
+   "verses": 6236,
+   "repeated text": 274,
+   "whole-verse pool (unique, 3-40 words)": 5682,
+   "hard pool (unique, >= 10 words)": 3318
+  }
+ },
+ "error_rates": {
+  "Real test": {
+   "clips": 723,
+   "cer": 0.04275221501268074,
+   "wer": 0.09252768820972943
+  },
+  "Stress test": {
+   "clips": 330,
+   "cer": 0.018313427433948606,
+   "wer": 0.05692425401683244
+  },
+  "Hard test": {
+   "clips": 165,
+   "cer": 0.06597222222222222,
+   "wer": 0.15552
+  }
+ },
+ "label_check": {
+  "clips": 80,
+  "bands": [
+   {
+    "band": [
+     0.75,
+     0.85
+    ],
+    "clips": 12,
+    "agree": 10
+   },
+   {
+    "band": [
+     0.85,
+     0.9
+    ],
+    "clips": 13,
+    "agree": 12
+   },
+   {
+    "band": [
+     0.9,
+     0.95
+    ],
+    "clips": 17,
+    "agree": 17
+   },
+   {
+    "band": [
+     0.95,
+     1.0
+    ],
+    "clips": 38,
+    "agree": 38
+   }
+  ]
+ }
+}

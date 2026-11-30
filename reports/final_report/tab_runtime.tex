@@ -8,11 +8,11 @@
  & Model & Libraries & Peak RSS & First answer & Warm median & Warm p95 & Accuracy \\
 Runtime & (MiB) & (MiB) & (MiB) & (s) & (ms) & (ms) & (\%) \\
 \midrule
-NeMo, baseline decoder & 438 & 1467 & 4575 & 10.0 & 246 & 1699 & 80.8 \\
-NeMo, final decoder & 438 & 1467 & 4846 & 9.5 & 280 & 1790 & 98.3 \\
-ONNX fp32, final & 437 & 121 & 3428 & 2.2 & 149 & 2453 & 98.3 \\
-ONNX int8m, final & 166 & 121 & 2867 & 1.5 & 117 & 2100 & 98.3 \\
-ONNX int8c, final & 127 & 121 & 3068 & 1.6 & 148 & 2372 & 98.3 \\
+\vtwo{}, NeMo & 438 & 1467 & 4575 & 10.0 & 246 & 1699 & 80.8 \\
+\vthree{}, NeMo & 438 & 1467 & 4846 & 9.5 & 280 & 1790 & 98.3 \\
+\vthree{}, ONNX fp32 & 437 & 121 & 3428 & 2.2 & 149 & 2453 & 98.3 \\
+\vthree{}, ONNX int8m & 166 & 121 & 2867 & 1.5 & 117 & 2100 & 98.3 \\
+\vthree{}, ONNX int8c & 127 & 121 & 3068 & 1.6 & 148 & 2372 & 98.3 \\
 \bottomrule
 \end{tabular*}
 \end{table*}

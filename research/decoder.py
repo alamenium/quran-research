@@ -1,7 +1,7 @@
-"""c2c-direct decoding on precomputed CTC log-probabilities, with a switch for
+"""TrueVerse v2-c2c decoding on precomputed CTC log-probabilities, with a switch for
 each change evaluated in the final report.
 
-Config() with defaults reproduces experiments/c2c-direct/run.py exactly
+Config() with defaults reproduces experiments/v2-c2c/run.py exactly
 (research/check_reproduction.py: 876/876 identical answers). Switches:
 
   early_gate   decide on the greedy-text gate *before* building fallback
@@ -144,7 +144,7 @@ def greedy_decode(lp: np.ndarray) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Original candidate builder (logic of experiments/c2c-direct/run.py)
+# Original candidate builder (logic of experiments/v2-c2c/run.py)
 # ---------------------------------------------------------------------------
 def _span_len(c):
     return (c.get("ayah_end") or c["ayah"]) - c["ayah"] + 1

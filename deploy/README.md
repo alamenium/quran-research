@@ -1,6 +1,6 @@
-# deploy/ - the local c2c-direct web app
+# deploy/ - the local TrueVerse v2-c2c web app
 
-FastAPI app. It records in the browser, sends audio to the local server, runs c2c-direct, and returns the surah:ayah plus Arabic text.
+FastAPI app. It records in the browser, sends audio to the local server, runs TrueVerse v2-c2c, and returns the surah:ayah plus Arabic text.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ to keep the docker image self-contained, `deploy/app/` has its own copies of cod
 
 | in `deploy/app/` | copy of | whats different |
 |---|---|---|
-| `ctc_direct.py` | `experiments/c2c-direct/run.py` | just the 3 path constants, pointed at the flat container layout |
+| `v2_c2c.py` | `experiments/v2-c2c/run.py` | just the 3 path constants, pointed at the flat container layout |
 | `shared/` | root `shared/` | same |
 | `data/quran.json`, `data/vocab.json` | root `data/` | same |
 | `model/model.nemo` | hf cache (`~/.cache/huggingface/.../*.nemo`, ~438mb) | git-ignored, re-copy before each build |
@@ -29,7 +29,7 @@ to keep the docker image self-contained, `deploy/app/` has its own copies of cod
 cd deploy
 
 # 1. refresh the copied code if the experiment or shared changed
-cp ../experiments/c2c-direct/run.py app/ctc_direct.py   # then re-fix the 3 path lines
+cp ../experiments/v2-c2c/run.py app/v2_c2c.py   # then re-fix the 3 path lines
 cp ../shared/*.py app/shared/
 cp ../data/quran.json ../data/vocab.json app/data/
 
@@ -46,7 +46,7 @@ deploy/
 ├── README.md           # this
 └── app/
     ├── server.py       # fastapi: GET / (ui), POST /identify, GET /health
-    ├── ctc_direct.py   # the method (copy of the experiment, paths adapted)
+    ├── v2_c2c.py       # the method (copy of the experiment, paths adapted)
     ├── shared/         # audio, normalizer, quran_db
     ├── data/           # quran.json, vocab.json
     ├── model/          # model.nemo (git-ignored, ~438mb, baked into the image)

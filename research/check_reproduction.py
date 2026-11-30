@@ -1,5 +1,5 @@
 """Check that decoder.decode(lp, Config()) reproduces the original
-experiments/c2c-direct/run.py prediction on every cached clip, and that the
+experiments/v2-c2c/run.py prediction on every cached clip, and that the
 SentencePiece tokenizer extracted from the .nemo matches NeMo's tokenizer.
 
 The original module is imported unchanged; only its audio->log-prob function
@@ -18,7 +18,7 @@ import decoder  # noqa: E402
 
 def main(corpora):
     model = load_model()
-    spec = importlib.util.spec_from_file_location("orig", REPO / "experiments" / "c2c-direct" / "run.py")
+    spec = importlib.util.spec_from_file_location("orig", REPO / "experiments" / "v2-c2c" / "run.py")
     orig = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(orig)
     orig._model = model
@@ -58,4 +58,4 @@ def main(corpora):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["v1", "v2", "v3", "neana", "personal193", "mixed100"])
+    main(sys.argv[1:] or ["set_a", "set_b", "set_c", "neana", "personal193", "mixed100"])

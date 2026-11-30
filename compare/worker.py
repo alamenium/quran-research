@@ -1,5 +1,5 @@
 # runs ONE implementation in its own subprocess.
-# why a subprocess: ours/ and yazin/ both have a top-level `shared` package, you
+# why a subprocess: ours and v1-textmatch/ both have a top-level `shared` package, you
 # cant import both in one process. so each worker puts one project root on the
 # path, loads its run.py once (the nemo load is the slow bit), then streams
 # predictions out as json lines.

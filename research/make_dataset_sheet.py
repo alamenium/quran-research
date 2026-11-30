@@ -40,7 +40,7 @@ TYPE = {"single": "whole verse", "degraded": "phone-quality audio",
 
 
 def recipe_csv():
-    path = OUT / "True_Verse_Constructed_Clips.csv"
+    path = OUT / "TrueVerse_Constructed_Clips.csv"
     n = 0
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
@@ -60,20 +60,24 @@ def recipe_csv():
 
 def sheet(n_clips):
     dev = set(dev_reciters())
-    c = {k: len(load_corpus(k)) for k in ("v1", "v2", "v3", "neana", "personal193", *USE)}
-    real_test = c["v2"] + c["v3"] + c["neana"] + c["personal193"]
+    c = {k: len(load_corpus(k)) for k in ("set_a", "set_b", "set_c", "neana", "personal193", *USE)}
+    real_test = c["set_b"] + c["set_c"] + c["neana"] + c["personal193"]
+    groups = {"Real": ["set_a", "set_b", "set_c", "neana", "personal193"],
+              "Stress": ["stress_dev", "stress_train", "stress_test"], "Hard": ["hard_train", "hard_test"]}
+    hrs = {g: sum(m["duration_s"] for k in ks for m in json.load(open(CACHE / "nemo" / k / "_meta.json")).values()) / 3600
+           for g, ks in groups.items()}
     rows = "\n".join(
         rf"{r.replace('_', ' ').title()} & {'development' if r in dev else 'held out'} & "
         rf"\url{{{BASE}/{FOLDERS[r]}/}} \\" for r in sorted(FOLDERS))
     gh = "https://github.com/alamenium/quran-research"
     tex = rf"""\documentclass[10pt]{{article}}
-\usepackage[margin=2cm]{{geometry}}
+\usepackage[margin=1.7cm]{{geometry}}
 \usepackage{{booktabs,tabularx,xurl}}
 \usepackage[hidelinks]{{hyperref}}
 \usepackage{{mathptmx}}
 \setlength{{\parindent}}{{0pt}}\setlength{{\parskip}}{{5pt}}
 \begin{{document}}
-{{\large\bfseries True Verse: data sources}}\\
+{{\large\bfseries TrueVerse: data sources}}\\
 Youssef Elkhayat \textbar{{}} ENG-500 Data Science for Engineers \textbar{{}} Kuwait University
 
 \section*{{Sources}}
@@ -83,23 +87,24 @@ Quran text & Al Quran Cloud Uthmani edition, 6,236 verses: \url{{https://alquran
 Professional recitations & EveryAyah verse files: \url{{https://everyayah.com/}} \\
 Learner recordings & RetaSy: \url{{https://huggingface.co/datasets/RetaSy/quranic_audio_dataset}} \\
 Other real recordings & TLOG (needs a Hugging Face account): \url{{https://huggingface.co/datasets/tarteel-ai/tlog}} \\
-Earlier test sets (v1--v3) & Tilawa repository: \url{{https://github.com/yazinsai/tilawa}} \\
+Sets A--C and TrueVerse v1-textmatch & Yazin's repository: \url{{https://github.com/yazinsai/tilawa}} \\
+Project repository & Code and data lists: \url{{{gh}}} \\
 Acoustic model & NVIDIA Arabic FastConformer, CC BY 4.0: \url{{https://huggingface.co/nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0}} \\
 \bottomrule
 \end{{tabularx}}
 
 \section*{{The three groups of clips}}
-\begin{{tabularx}}{{\linewidth}}{{@{{}}lXrrr@{{}}}}
+\begin{{tabularx}}{{\linewidth}}{{@{{}}lXrrrr@{{}}}}
 \toprule
-Group & Where it comes from & Tune & Train & Test \\
+Group & Where it comes from & Tune & Train & Test & Hours \\
 \midrule
-Real & Five labelled sets of real recordings from the previous phase (EveryAyah, RetaSy, TLOG, one Neana set); v1 is the tuning set & {c['v1']} & -- & {real_test} \\
-Stress & Cut from the 20 EveryAyah reciters below & {c['stress_dev']} & {c['stress_train']} & {c['stress_test']} \\
-Hard & Cut from the same reciters, after the decoder was frozen & -- & {c['hard_train']} & {c['hard_test']} \\
+Real & Five labelled sets of real recordings from the previous phase (EveryAyah, RetaSy, TLOG, one Neana set); Set A is the tuning set & {c['set_a']} & -- & {real_test} & {hrs['Real']:.1f} \\
+Stress & Cut from the 20 EveryAyah reciters below & {c['stress_dev']} & {c['stress_train']} & {c['stress_test']} & {hrs['Stress']:.1f} \\
+Hard & Cut from the same reciters, after the decoder was frozen & -- & {c['hard_train']} & {c['hard_test']} & {hrs['Hard']:.1f} \\
 \bottomrule
 \end{{tabularx}}
 
-Tuning and training clips come from v1 or the five development reciters; constructed test clips come from the fifteen held-out reciters. The file \texttt{{True\_Verse\_Constructed\_Clips.csv}} lists the {n_clips:,} stress and hard clips with their group, use, type, reciter, verses and source-file URLs, and \texttt{{research/build\_stress.py}} rebuilds them. The real recordings are listed in the Tilawa manifests and the project repository (\url{{{gh}}}).
+Tuning and training clips come from Set A or the five development reciters; constructed test clips come from the fifteen held-out reciters. The file \texttt{{TrueVerse\_Constructed\_Clips.csv}} lists the {n_clips:,} stress and hard clips with their group, use, type, reciter, verses and source-file URLs, and \texttt{{research/build\_stress.py}} rebuilds them. The real recordings are listed in the manifests in Yazin's repository and in the project repository.
 
 \section*{{EveryAyah reciters}}
 \begin{{tabularx}}{{\linewidth}}{{@{{}}llX@{{}}}}
@@ -116,11 +121,11 @@ Reciter & Role & Folder \\
     (tdir / "dataset_links.tex").write_text(tex)
     subprocess.run(["tectonic", "dataset_links.tex"], cwd=tdir, check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    (tdir / "dataset_links.pdf").replace(OUT / "True_Verse_Dataset_Links.pdf")
+    (tdir / "dataset_links.pdf").replace(OUT / "TrueVerse_Dataset_Links.pdf")
 
 
 if __name__ == "__main__":
     p, n = recipe_csv()
     print("wrote", p, n)
     sheet(n)
-    print("wrote", OUT / "True_Verse_Dataset_Links.pdf")
+    print("wrote", OUT / "TrueVerse_Dataset_Links.pdf")

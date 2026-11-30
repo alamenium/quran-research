@@ -1,4 +1,4 @@
-# true-verse: c2c-direct with the changes evaluated in the final report
+# TrueVerse v3-passage: v2-c2c with the changes evaluated in the final report
 # (research/decoder.py, configuration FINAL in research/configs.py):
 #   * exact CTC feasibility, unspoken marks removed from the text
 #   * CTC scored in the model's own spelling (merged token classes, standard
@@ -7,11 +7,11 @@
 #   * the text gate is trusted only when the word-position aligner agrees
 #   * lean candidate set
 #
-# TRUE_VERSE_RUNTIME=nemo (default) uses the NeMo checkpoint through PyTorch.
-# TRUE_VERSE_RUNTIME=int8c / int8m / fp32 uses the ONNX export in
+# TRUEVERSE_RUNTIME=nemo (default) uses the NeMo checkpoint through PyTorch.
+# TRUEVERSE_RUNTIME=int8c / int8m / fp32 uses the ONNX export in
 # research/lite/ with a NumPy front end and NumPy CTC (no PyTorch import).
 #
-# Same interface as experiments/c2c-direct/run.py: predict() + model_size().
+# Same interface as experiments/v2-c2c/run.py: predict() + model_size().
 from __future__ import annotations
 
 import dataclasses
@@ -27,7 +27,7 @@ import decoder  # noqa: E402
 import equivalence  # noqa: E402
 from configs import CONFIGS, FINAL  # noqa: E402
 
-RUNTIME = os.getenv("TRUE_VERSE_RUNTIME", "nemo")
+RUNTIME = os.getenv("TRUEVERSE_RUNTIME", "nemo")
 _enc = None
 _load = None
 _cfg = CONFIGS[FINAL]

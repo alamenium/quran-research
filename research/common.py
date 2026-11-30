@@ -80,12 +80,12 @@ def _from_manifest(name: str, mdir: Path, speaker_key=None) -> list[dict]:
 
 
 def load_corpus(name: str) -> list[dict]:
-    y = REPO / "yazin" / "benchmark"
-    if name == "v1":
+    y = REPO / "v1-textmatch" / "benchmark"
+    if name == "set_a":
         return _from_manifest(name, y / "test_corpus")
-    if name == "v2":
+    if name == "set_b":
         return _from_manifest(name, y / "test_corpus_v2")
-    if name == "v3":
+    if name == "set_c":
         return _from_manifest(name, y / "test_corpus_v3")
     if name == "neana":
         return _from_manifest(name, REPO / "benchmark" / "test_corpus_neana",
@@ -100,7 +100,7 @@ def load_corpus(name: str) -> list[dict]:
     raise ValueError(name)
 
 
-REGRESSION_CORPORA = ["v1", "v2", "v3", "neana", "personal193", "mixed100"]
+REGRESSION_CORPORA = ["set_a", "set_b", "set_c", "neana", "personal193", "mixed100"]
 STRESS_CORPORA = ["stress_dev", "stress_test"]
 TRAIN_CORPORA = ["stress_train"]
 HARD_CORPORA = ["hard_train", "hard_test"]

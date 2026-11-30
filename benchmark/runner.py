@@ -1,8 +1,8 @@
 # our benchmark runner. scores an experiment's predict() against a corpus
-# manifest, same metrics as upstream (recall/precision/seqacc) but no yazin deps.
+# manifest, same metrics as upstream (recall/precision/seqacc) but no v1-textmatch deps.
 # experiments only need predict(); we score the surah/ayah/ayah_end it emits.
 #
-#   ./.venv/bin/python -m benchmark.runner --experiment c2c-direct --corpus test_corpus_neana
+#   ./.venv/bin/python -m benchmark.runner --experiment v2-c2c --corpus test_corpus_neana
 import argparse
 import importlib.util
 import json
@@ -20,9 +20,8 @@ EXPERIMENTS_DIR = PROJECT_ROOT / "experiments"
 RESULTS_DIR = Path(__file__).parent / "results"
 
 EXPERIMENT_REGISTRY = {
-    # c2c-direct is the winner (deployed). old name still works as an alias.
-    "c2c-direct": EXPERIMENTS_DIR / "c2c-direct" / "run.py",
-    "fastconformer-ctc-direct": EXPERIMENTS_DIR / "c2c-direct" / "run.py",
+    "v2-c2c": EXPERIMENTS_DIR / "v2-c2c" / "run.py",
+    "v3-passage": EXPERIMENTS_DIR / "v3-passage" / "run.py",
     "embedding-retrieval": EXPERIMENTS_DIR / "embedding-retrieval" / "run.py",
 }
 

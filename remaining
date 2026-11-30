@@ -1,13 +1,13 @@
-# c2c-direct local setup
+# TrueVerse local setup
 
-The local project name is **c2c-direct**. It is not `ayahquest` and does not require Cloud Run.
+The local project name is **TrueVerse** (deployed version: v2-c2c). It is not `ayahquest` and does not require Cloud Run.
 
 ## Already working locally
 
 - Web app: `http://localhost:8080`
 - Model: `deploy/app/model/model.nemo`
 - Voice-to-ayah: runs entirely on this Mac after startup
-- Benchmarks: `.venv` plus the local `yazin/` baseline checkout
+- Benchmarks: `.venv` plus the local `v1-textmatch/` checkout
 - No internet is required for normal recording-to-ayah inference.
 
 ## Downloading now
@@ -30,10 +30,10 @@ PORT=8080 ../../.venv/bin/python server.py
 
 Then open `http://localhost:8080`.
 
-## Run the v1 comparison
+## Run the Set A comparison
 
 ```bash
-./.venv/bin/python compare/run_comparison.py --tests v1
+./.venv/bin/python compare/run_comparison.py --tests set_a
 ```
 
 ## Run a professional-reciter comparison after the download completes

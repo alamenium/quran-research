@@ -1,43 +1,64 @@
-# c2c-direct - Quran verse identifier
+# TrueVerse - Quran verse identifier
 
 you recite a verse, it tells you which one (surah:ayah, like 2:255). runs on cpu, under a second.
 
 local app: http://localhost:8080 (tap mic, recite, done)
 
-c2c-direct is built on top of Yazin's work.
-heads up: the `yazin/` folder is NOT ours. its the upstream offline-tarteel repo (https://github.com/yazinsai/offline-tarteel), we just keep it around to reproduce its baseline and compare. our code never imports it. its git-ignored.
+three versions, each named after the trick it adds:
+
+| version | what it does | where |
+|---|---|---|
+| **v1-textmatch** | transcript -> fuzzy text match. Yazin's system (https://github.com/yazinsai/tilawa) | `v1-textmatch/` (git-ignored, not ours) |
+| **v2-c2c** | v1 + ctc rescoring of candidate verses when the text match is shaky | `experiments/v2-c2c/`, the deployed app |
+| **v3-passage** | v2 + scoring in the model's own spelling, word-level passages, answer verifier | `experiments/v3-passage/`, `research/` |
+
+our code never imports `v1-textmatch/`, we just keep it to reproduce v1 and compare.
 
 ## numbers
 
+v2-c2c on the earlier test sets (Sets A, B, C are the upstream test sets):
+
 | test set | samples | recall | precision | accuracy | seqacc |
 |---|---|---|---|---|---|
-| v1 | 53 | **99.2%** | 100% | 98.1% | 98.1% |
-| v2 (blind) | 43 | 95.3% | 95.3% | - | 95.3% |
-| v3 | 256 | **97.2%** | 97.3% | - | 96.5% |
+| Set A | 53 | **99.2%** | 100% | 98.1% | 98.1% |
+| Set B (blind) | 43 | 95.3% | 95.3% | - | 95.3% |
+| Set C | 256 | **97.2%** | 97.3% | - | 96.5% |
 | Ahmad Neana (unseen reciter) | 231 | 93.9% | 93.9% | 93.9% | 93.9% |
 | mixed (50 personal + 50 pro) | 100 | 98.0% | 97.5% | 97.0% | 97.0% |
 | personal only (RetaSy) | 193 | 96.4% | 96.1% | 95.9% | 95.9% |
 
-baseline we had to beat (nvidia-fastconformer): ~95% recall, 0.7s, 115mb. we beat it on everything - ~99% on v1, ~121mb, ~0.3s. full writeup is in `reports/Quran_Verse_Identifier_Report.pdf`.
+v1-textmatch got ~95% recall on Set A, v2-c2c ~99%.
+
+v3-passage (final report, `reports/final_report/`), exact verse range, on 15 reciters never used for tuning:
+
+| test | v2-c2c | v3-passage |
+|---|---|---|
+| 570 clips: whole verses, verse boundaries, 7-12 verse passages | 61.2% | **98.1%** |
+| 375 harder clips: fragments, first few seconds, noise, tempo | 70.7% | **86.4%** |
+| 776 real recordings (Sets A-C, Neana, personal) | 95.6% | 96.0% |
+
+int8 onnx version of v3: 127mb model, no pytorch, 1.6s to first answer. everything to rerun it is in `research/README.md`.
 
 ## whats where
 
 ```
 .
 ├── experiments/
-│   ├── c2c-direct/          the actual method (this is what's deployed)
+│   ├── v2-c2c/              the deployed method
+│   ├── v3-passage/          the final report's method
 │   └── embedding-retrieval/    the other idea we tried, didnt win (66.7%)
 ├── shared/                  audio.py, normalizer.py, quran_db.py
 ├── benchmark/               scorer + runner + the Neana test set (231 verses)
-├── compare/                 us vs the baseline, head to head
+├── compare/                 v2-c2c vs v1-textmatch, head to head
+├── research/                final report experiments (v3-passage)
 ├── tools/                   download_reciters.py (the 20 reciter dataset)
 ├── deploy/                  the local web app (see deploy/README.md)
 ├── data/                    quran.json, vocab.json, reciters/ (git-ignored, 25gb)
-├── reports/                 the pdf
-└── yazin/                   upstream repo (git-ignored, not ours)
+├── reports/                 the pdfs
+└── v1-textmatch/            upstream repo (git-ignored, not ours)
 ```
 
-two readmes only: this one, and `deploy/README.md` for the local web service.
+readmes: this one, `deploy/README.md` for the local web service, `research/README.md` for the final report.
 
 ## setup
 
@@ -58,28 +79,28 @@ mac stuff the code already deals with: import faiss AFTER torch or it segfaults,
 
 ```bash
 # the winning method on the Neana set
-./.venv/bin/python -m benchmark.runner --experiment c2c-direct --corpus test_corpus_neana
+./.venv/bin/python -m benchmark.runner --experiment v2-c2c --corpus test_corpus_neana
 
 # the other one
 ./.venv/bin/python -m benchmark.runner --experiment embedding-retrieval --corpus test_corpus_neana
 ```
 
-output goes to `benchmark/results/<timestamp>_<experiment>_<corpus>.json`. only `test_corpus_neana` is in our repo. the v1/v2/v3 sets are upstream's, they live in `yazin/benchmark/` (git-ignored).
+output goes to `benchmark/results/<timestamp>_<experiment>_<corpus>.json`. only `test_corpus_neana` is in our repo. Sets A, B and C are upstream's, they live in `v1-textmatch/benchmark/` (git-ignored).
 
-## 2. compare vs the baseline
+## 2. compare v2-c2c vs v1-textmatch
 
-`compare/` runs us vs nvidia-fastconformer on the exact same samples, prints recall/precision/accuracy/seqacc + a head to head. each side runs in its own subprocess otherwise the two `shared` packages clash.
+`compare/` runs v2-c2c vs v1-textmatch on the exact same samples, prints recall/precision/accuracy/seqacc + a head to head. each side runs in its own subprocess otherwise the two `shared` packages clash.
 
 ```bash
-# v1 + a 100 sample mix of personal and pro reciters
-./.venv/bin/python compare/run_comparison.py --tests v1 mixed100
+# Set A + a 100 sample mix of personal and pro reciters
+./.venv/bin/python compare/run_comparison.py --tests set_a mixed100
 ```
 
 `--tests` takes:
 
 | token | what |
 |---|---|
-| `v1` | the upstream 53 sample set (mixed, has multi-verse spans) |
+| `set_a` | Set A, 53 samples (mixed, has multi-verse spans) |
 | `mixed<N>` | N samples, half personal half pro |
 | `personal<N>` | N personal (RetaSy crowdsourced) clips |
 | `pro<N>` | N pro reciter clips |
@@ -99,7 +120,7 @@ the cached ones need building first (they go in `compare/corpus_*`):
 
 `build_mixed_corpus.py` flags: `--n` (total, split 50/50), `--personal`, `--professional`, `--seed`. results land in `compare/results_<test>_seed<seed>.json`.
 
-note: on single-verse sets recall = precision = accuracy = seqacc, they're the same number. the four only split apart on multi-verse sets like v1.
+note: on single-verse sets recall = precision = accuracy = seqacc, they're the same number. the four only split apart on multi-verse sets like Set A.
 
 ## 3. the 20 reciter dataset (~25gb, optional)
 
@@ -113,7 +134,7 @@ grabs the full quran for 20 different Hafs reciters off EveryAyah into `data/rec
 
 ## 4. the web app
 
-it records you in the browser and identifies live - every ~1.6s it reruns c2c-direct on everything you've said so far, so the match shows up and then grows as you keep going (36:1 then 36:1-2 then 36:1-5). every update has the full audio so accuracy doesnt drop. naive chunk-by-chunk streaming would tank it, we dont do that. one final pass when you stop.
+it records you in the browser and identifies live - every ~1.6s it reruns v2-c2c on everything you've said so far, so the match shows up and then grows as you keep going (36:1 then 36:1-2 then 36:1-5). every update has the full audio so accuracy doesnt drop. naive chunk-by-chunk streaming would tank it, we dont do that. one final pass when you stop.
 
 run it locally:
 
@@ -125,7 +146,7 @@ PORT=8080 ../../.venv/bin/python server.py
 
 endpoints: `GET /` (the ui), `POST /identify` (audio in, verse json out), `GET /health`. `deploy/app/model/model.nemo` is already present locally, so no network connection is required for normal identification.
 
-## how c2c-direct actually works
+## how v2-c2c works
 
 ```
 audio -> fastconformer ctc log-probs -> greedy transcript
@@ -136,7 +157,7 @@ audio -> fastconformer ctc log-probs -> greedy transcript
 
 if the greedy transcript is a confident text match we just trust it. if its not, we take a shortlist of candidate verses and rescore them by how well the audio's ctc log-probs back each one's exact text (`torch.nn.functional.ctc_loss`). thats what fixes the hard cases - multi-verse spans, messy decodes - without breaking the easy ones. no cheating: candidates come from the decoded audio only, never the manifest/filename/answer.
 
-`embedding-retrieval` (the loser) skips text entirely, does faiss nearest-verse on a mean-pooled ctc vector. zero training it got 66.7% which is way better than the upstream embedding tries (0%), so the signal is real, but one pooled vector cant split multi-verse clips so it never beat the baseline. kept it for the writeup and maybe future streaming work.
+`embedding-retrieval` (the loser) skips text entirely, does faiss nearest-verse on a mean-pooled ctc vector. zero training it got 66.7% which is way better than the upstream embedding tries (0%), so the signal is real, but one pooled vector cant split multi-verse clips so it never beat v1-textmatch. kept it for the writeup and maybe future streaming work.
 
 ## experiment interface
 
@@ -150,3 +171,10 @@ def predict(audio_path: str) -> dict:
 
 def model_size() -> int:   # size in bytes
 ```
+
+## how v3-passage differs
+
+- scores candidates against the text in the model's own spelling (standard arabic, with or without vowel marks), not the uthmani spelling. the old score was mostly measuring spelling.
+- candidates can start and end at any word, so mid-verse starts and passages longer than 6 verses work.
+- the quick text match is only trusted when a word-level aligner lands on the same verses.
+- a trained verifier says when to hold back an answer ("keep reciting").

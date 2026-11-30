@@ -1,14 +1,14 @@
 {
  "configs": [
-  "original",
-  "S8_agree"
+  "v2_c2c",
+  "v3_passage"
  ],
  "corpora": [
   "hard_test"
  ],
  "tag": "nemo",
  "summary": {
-  "original": {
+  "v2_c2c": {
    "by_corpus": {
     "hard_test": {
      "n": 375,
@@ -54,7 +54,7 @@
     }
    }
   },
-  "S8_agree": {
+  "v3_passage": {
    "by_corpus": {
     "hard_test": {
      "n": 375,
@@ -102,7 +102,7 @@
   }
  },
  "predictions": {
-  "original": {
+  "v2_c2c": {
    "hard_test/abdul_basit_fragment_06": {
     "surah": 27,
     "ayah": 84,
@@ -10604,7 +10604,7 @@
     "speaker": "shuraym"
    }
   },
-  "S8_agree": {
+  "v3_passage": {
    "hard_test/abdul_basit_fragment_01": {
     "surah": 44,
     "ayah": 56,
