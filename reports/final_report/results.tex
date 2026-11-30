@@ -1,0 +1,26 @@
+\subsection{Effect of each change}
+Table~\ref{tab:ladder} adds the changes in order. Moving the gate before candidate construction gave the same answer on \GateSame{} of the \GateClips{} clips decoded with both versions; it only skips work. The exact CTC length rule changed nothing measurable, consistent with Section~\ref{sec:eda}: no clip came near the old screen. Removing unspoken marks recovered the Neana recitation of 74:54 (\emph{kalla innahu tadhkirah}), which the baseline had confused with 80:11 because of a stray small waw.
+
+Scoring in the model's own spelling, on its own, lowered stress-test accuracy from \SThreeStress\% to \SFourStress\%. The whole drop came from boundary clips (\SThreeBoundary\% to \SFourBoundary\%). Adding passage candidates raised stress-test accuracy to \SFiveStress\%, and the agreement gate raised it to \SSixStress\%. The lean candidate set left every accuracy unchanged. On stress-dev, the cap-at-six gate reached \DevCap\% against \DevFinal\% for the agreement gate, and total log-likelihood scoring lost a v1 clip (\DevRawVone\%), so per-token scoring with the agreement gate was fixed as the final configuration. On the test data the cap variant scored \CapStress\% on stress-test and got one more real recording right than the final system (a v2 clip).
+
+\input{tab_ladder.tex}
+
+\subsection{Held-out reciters}
+On the \NStressTest{} stress-test clips from \NTestReciters{} held-out reciters, exact sequence accuracy rose from \StressOrig\% to \StressFinal\% (Fig.~\ref{fig:stress}). The difference is \StressDiff{} \pp{} (95\% speaker-bootstrap interval \StressCIlo{} to \StressCIhi); \StressGain{} clips were gained and \StressLost{} lost (McNemar $p=\StressP$). Boundary clips rose from \BoundaryOrig\% to \BoundaryFinal\%, long passages from \LongOrig\% to \LongFinal\%, and long passages cut mid-verse from \LongCutOrig\% to \LongCutFinal\%. On long clips the baseline usually returned part of the passage, with ordered recall of \LongRecallOrig\% and precision of \LongPrecOrig\%. Full verses and phone-channel clips stayed at 100\% under both systems.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_stress.pdf}
+\caption{Exact sequence accuracy on the stress-test corpus by clip type, \NTestReciters{} reciters held out from every design choice. Per type: 150 full-verse, 90 phone-channel, 180 boundary, 90 long and 60 long-cut clips.}
+\label{fig:stress}
+\end{figure}
+
+The final system still missed \StressTestMisses{} stress-test clips. Five boundary clips returned only one of their two verses, and four returned a verse from another surah. One long-cut clip dropped its last partial verse. One passage from Surat al-Rahman (55:18--27) lost its first four verses. The refrain \emph{fa-bi-ayyi ala'i rabbikuma tukadhdhiban} occurs four times in that passage (55:18, 21, 23 and 25).
+
+\subsection{Hard conditions}
+The hard-test corpus was built after the decoder was frozen. Exact sequence accuracy rose from \HardOrig\% to \HardFinal\% (\HardGain{} clips gained, \HardLost{} lost, McNemar $p=\HardP$; 95\% speaker-bootstrap interval for the difference \HardCIlo{} to \HardCIhi{} \pp). Fragments rose from \FragOrig\% to \FragFinal\% and truncated clips from \TruncOrig\% to \TruncFinal\%. Noisy clips stayed at \NoisyFinal\% and tempo-shifted clips at \TempoFinal\% under both systems, so all of the gain came from clips that contain only part of a verse.
+
+\subsection{Real recordings}
+On all \NRegUnique{} real recordings, \RegPlus{} clips were gained and \RegMinus{} lost ($p=\RegP$), from \RegOrig\% to \RegFinal\%; on the \NRegTest{} test clips alone, accuracy went from \RealOrig\% to \RealFinal\%. The gains were one recitation of 1:3, two seven-verse passages (1:1--7 and 77:1--7) that the baseline had cut to six verses, and the Neana recitation of 74:54. The loss was a RetaSy clip of 42:4 whose transcript holds only the phrase \emph{lahu ma fi al-samawati wa-ma fi al-ard}; the aligner placed it inside 2:255, which contains the same words. Of the final system's \FinalMisses{} misses on these clips, \FinalDupMisses{} return a verse whose words are identical to the label's. Counting those as correct, the real-recording test sets reach \RealTestEquiv\% (last row of Table~\ref{tab:ladder}).
+
+\input{results_runtime.tex}

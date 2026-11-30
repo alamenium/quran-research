@@ -56,3 +56,9 @@ __pycache__/
 
 # ---------- Git worktrees (transient) ----------
 .worktrees/
+
+# ---------- final-report research artifacts (regenerable) ----------
+research/cache/
+research/corpora/
+research/logs/
+research/lite/*.onnx

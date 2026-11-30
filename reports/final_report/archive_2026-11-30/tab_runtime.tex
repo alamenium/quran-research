@@ -1,0 +1,18 @@
+\begin{table*}[!t]
+\caption{Size, memory and speed on 120 fixed clips (Apple M3, four threads, one runtime at a time in a fresh process). Model: weights file. Libraries: site-packages directories the process imported. First answer: process start to the first result, including imports and loading. Warm: per-clip time for decoding the file, encoding and decoding, excluding the first clip. Accuracy: exact sequence on the same clips.}
+\label{tab:runtime}
+\centering
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & Model & Libraries & Peak RSS & First answer & Warm median & Warm p95 & Accuracy \\
+Runtime & (MiB) & (MiB) & (MiB) & (s) & (ms) & (ms) & (\%) \\
+\midrule
+NeMo, \cdirect{} decoder & 438 & 1467 & 4575 & 10.0 & 246 & 1699 & 80.8 \\
+NeMo, final decoder & 438 & 1467 & 4846 & 9.5 & 280 & 1790 & 98.3 \\
+ONNX fp32, final & 437 & 121 & 3428 & 2.2 & 149 & 2453 & 98.3 \\
+ONNX int8m, final & 166 & 121 & 2867 & 1.5 & 117 & 2100 & 98.3 \\
+ONNX int8c, final & 127 & 121 & 3068 & 1.6 & 148 & 2372 & 98.3 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

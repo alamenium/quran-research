@@ -1,0 +1,31 @@
+% Pipeline of the final system. Included by main.tex.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!55, rounded corners=2pt, align=center, inner sep=3pt,
+              minimum height=1.55em, fill=white},
+  new/.style={box, draw=blue!70!black, fill=blue!6, line width=0.6pt},
+  arr/.style={-{Stealth[length=4pt]}, black!65, line width=0.5pt},
+  lab/.style={font=\scriptsize, text=black!70}]
+  \node[box] (a) {Recitation audio\\16 kHz mono};
+  \node[box, right=4mm of a] (b) {FastConformer\\CTC frames};
+  \node[box, right=4mm of b] (c) {Greedy\\transcript};
+  \node[box, below=5mm of c, xshift=-14mm] (t) {Text match\\verses, spans $\le 6$};
+  \node[new, below=5mm of c, xshift=14mm] (w) {Word-position\\aligner};
+  \node[new, below=5mm of t, xshift=14mm, minimum width=36mm] (g) {Agree, and text score $\ge 0.80$?};
+  \node[box, left=4mm of g] (ans1) {Answer from\\text match};
+  \node[new, below=5mm of g] (k) {Candidates: verses, spans,\\word-range passages};
+  \node[new, below=4mm of k] (s) {CTC score in the model's spelling\\(merged tokens; plain or vowelled)};
+  \node[box, below=4mm of s] (r) {Best verse range};
+  \node[new, left=4mm of r] (v) {Verifier: show,\\or ``keep reciting''};
+  \draw[arr] (a) -- (b); \draw[arr] (b) -- (c);
+  \draw[arr] (c.south) -- ++(0,-1.5mm) -| (t.north);
+  \draw[arr] (c.south) -- ++(0,-1.5mm) -| (w.north);
+  \draw[arr] (t.south) -- (t.south |- g.north);
+  \draw[arr] (w.south) -- (w.south |- g.north);
+  \draw[arr] (g.west) -- node[lab, above]{yes} (ans1.east);
+  \draw[arr] (g.south) -- node[lab, right]{no} (k.north);
+  \draw[arr] (k) -- (s); \draw[arr] (s) -- (r);
+  \draw[arr] (r.west) -- (v.east);
+  \draw[arr] (ans1.south) -- (ans1.south |- v.north);
+  \draw[arr, dashed] (b.south) -- ++(0,-2mm) -| ([xshift=5mm]s.east) -- (s.east);
+\end{tikzpicture}

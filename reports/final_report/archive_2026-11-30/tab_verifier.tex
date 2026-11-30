@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\caption{Answer verifiers. CV AP: average precision for the error class in leave-one-reciter-out cross-validation on the training data (stress-train and hard-train), used for model selection. Test columns: 1,592 held-out clips (71 errors); F1, precision and recall use the threshold chosen on the cross-validation predictions.}
+\label{tab:verifier}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Model & CV AP & AP & AUC & F1 & Prec. & Rec. \\
+\midrule
+Logistic regression & 0.89 & 0.43 & 0.95 & 0.60 & 0.45 & 0.87 \\
+Random forest & 0.91 & 0.85 & 0.97 & 0.75 & 0.64 & 0.89 \\
+Gradient boosting & 0.91 & 0.84 & 0.96 & 0.79 & 0.72 & 0.87 \\
+CTC loss per token (baseline) & -- & 0.15 & 0.80 & -- & -- & -- \\
+Text match score (baseline) & -- & 0.36 & 0.89 & -- & -- & -- \\
+\bottomrule
+\end{tabular*}
+\end{table}

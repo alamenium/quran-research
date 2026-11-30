@@ -1,8 +1,15 @@
-# deploy/ - the cloud run web service
+# deploy/ - the local c2c-direct web app
 
-live: https://c2c-direct-950188810770.me-central1.run.app
+FastAPI app. It records in the browser, sends audio to the local server, runs c2c-direct, and returns the surah:ayah plus Arabic text.
 
-fastapi app. records you in the browser, sends the audio to the server, runs c2c-direct, sends back the surah:ayah + arabic text.
+## Run locally
+
+```bash
+cd deploy/app
+PORT=8080 ../../.venv/bin/python server.py
+```
+
+Open http://localhost:8080. The local checkout includes `app/model/model.nemo`, so normal voice-to-ayah recognition runs without downloading the FastConformer model again.
 
 ## heads up: this folder has COPIES
 
@@ -16,7 +23,7 @@ to keep the docker image self-contained, `deploy/app/` has its own copies of cod
 | `model/model.nemo` | hf cache (`~/.cache/huggingface/.../*.nemo`, ~438mb) | git-ignored, re-copy before each build |
 | `static/` | the web ui, only here | not at the root |
 
-## re-sync + redeploy
+## Refresh the local copy
 
 ```bash
 cd deploy
@@ -29,11 +36,6 @@ cp ../data/quran.json ../data/vocab.json app/data/
 # 2. model is git-ignored, copy it in before building
 cp ~/.cache/huggingface/hub/models--nvidia--stt_ar_fastconformer_*/snapshots/*/*.nemo app/model/model.nemo
 
-# 3. build + deploy (me-central1)
-gcloud builds submit --tag me-central1-docker.pkg.dev/c2c-direct-project/c2c-direct/app:vN .
-gcloud run deploy c2c-direct \
-    --image me-central1-docker.pkg.dev/c2c-direct-project/c2c-direct/app:vN \
-    --region me-central1 --memory 4Gi --cpu 2 --allow-unauthenticated --port 8080
 ```
 
 ## layout

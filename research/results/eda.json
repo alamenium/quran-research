@@ -1,0 +1,43 @@
+{
+ "text": {
+  "verses": 6236,
+  "index_words": 77430,
+  "chars_missing_from_vocab": {
+   "U+06E5": 1257,
+   "U+06E6": 995,
+   "U+06DE": 199,
+   "U+06E9": 15
+  },
+  "verses_with_unk_original": 1728,
+  "verses_with_unk_fixed": 0,
+  "verses_in_identical_groups": 276,
+  "identical_groups": 96,
+  "largest_identical_group": 31,
+  "verses_with_unique_bigram": 5681
+ },
+ "audio": {
+  "clips": 1634,
+  "vowelled_clips_frac": 0.6419828641370869,
+  "plain_clips_frac": 0.291921664626683,
+  "loss_clips": 1316,
+  "loss_old_median": 18.445100402832033,
+  "loss_new_median": 0.1112240375105797,
+  "loss_own_median": 0.002725767327303236,
+  "loss_old_p90": 37.46467208862305,
+  "loss_new_p90": 1.9240448993185293,
+  "tokens_per_frame_max": 0.45,
+  "tokens_per_frame_p99": 0.3395263157894734,
+  "strict_screen_fails": 0,
+  "exact_screen_fails": 0,
+  "vowelled_by_corpus": {
+   "mixed100": 0.53,
+   "neana": 0.8138528138528138,
+   "personal193": 0.33678756476683935,
+   "stress_dev": 0.7127659574468085,
+   "stress_test": 0.6491228070175439,
+   "v1": 0.4716981132075472,
+   "v2": 0.6046511627906976,
+   "v3": 0.734375
+  }
+ }
+}

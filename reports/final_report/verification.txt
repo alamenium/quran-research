@@ -1,0 +1,84 @@
+True Verse | Verification and build notes (29 November 2026 revision)
+
+Build
+  ./.venv/bin/python research/make_figures.py
+  ./.venv/bin/python research/make_tex.py      # writes numbers.tex and tab_*.tex
+  cd reports/final_report && tectonic main.tex
+Every number in the report text is a macro in numbers.tex, generated from
+research/results/*. A number with no result behind it prints as "??".
+The previous version (27 November) is kept in archive_2026-11-27/.
+
+Claim ledger (claim -> evidence)
+
+Reproduction of the earlier system
+  research/decoder.py with Config() gives the same answer as the unchanged
+  experiments/c2c-direct/run.py on 876/876 clips; the extracted SentencePiece
+  tokenizer matches NeMo's on every verse text.
+  -> research/results/reproduction_check.json
+
+Text and spelling (Sections III-IV)
+  1,728 of 6,236 verses put <unk> in the CTC target (U+06E5 x1257, U+06E6 x995,
+  U+06DE x199, U+06E9 x15); 0 after the text fix. Word index: 77,430 words.
+  276 verses in 96 identical-text groups, largest 31. -> results/eda.json "text"
+  Labelled-verse CTC loss per token: median 18.45 (old target), 0.11 (model
+  spelling), 0.0027 (model's own greedy output), over 1,316 full-verse clips;
+  64% of clips decoded with vowel marks; max 0.45 tokens per frame.
+  -> results/eda.json "audio", results/eda_clips.csv
+  Original misses on v1, v2, v3, Neana, personal: 34 (27 gate, 20 of them
+  identical-text; 2 absent; 5 ranked). -> results/diagnosis_original.json
+  (counted in research/make_tex.py)
+
+Design choices (dev data only)
+  stress_dev + v1 ladder -> results/dev_selection.json
+  FINAL = S8_agree in research/configs.py
+
+Test results
+  Ladder on stress_test and v1-v3, Neana, personal, mixed -> results/ablation_test.json
+  McNemar exact tests and speaker-bootstrap intervals -> results/stats_ablation_test.json
+  Hard conditions (built after the decoder was frozen) -> results/ablation_hard.json,
+  results/stats_ablation_hard.json
+  Early gate changes no answer on 1,687 clips: compare "original" and "S1_gate"
+  predictions in ablation_test.json and dev_selection.json.
+  Changed clips on the earlier benchmarks (+v2 1:3, +v3 1:1-7, +v3 77:1-7,
+  +Neana 74:54, -v2 42:4): per-clip predictions in ablation_test.json.
+  Remaining stress_test misses: results/diagnosis_S8_agree.json.
+
+Compact runtime
+  ONNX export, quantisation recipes, front-end and CTC checks: research/export_onnx.py,
+  research/lite_runtime.py; int8 accuracy -> results/ablation_onnx_int8c.json,
+  ablation_onnx_int8m.json; NumPy-vs-PyTorch CTC answers -> results/numpy_ctc_parity.json
+  Size, memory, latency -> results/bench_*.json, results/bench_summary.json,
+  results/bench_decode.json
+
+Verifier
+  Features -> results/verifier_features.csv; models, tuning, test metrics,
+  operating point, permutation importance -> results/verifier_report.json;
+  per-clip test predictions -> results/verifier_test_predictions.csv
+
+Live preview -> results/live_sim.json
+
+Reference audit (new entries, 29 November 2026)
+  sellers1980  Crossref record for 10.1016/0196-6774(80)90016-4: P. H. Sellers,
+               J. Algorithms 1(4):359-373, 1980. Cited for the free-endpoint
+               edit-distance recurrence used by the aligner.
+  geifman2017  arXiv:1705.08500 abstract: rejecting inputs to reach a target
+               risk, trading off coverage. The arXiv page names no venue, so
+               the entry cites arXiv.
+  ortquant     ONNX Runtime "Quantize ONNX models": dynamic quantisation computes
+               activation scale and zero point at run time; per-channel option.
+  rabiner1989  Crossref record for 10.1109/5.18626: L. R. Rabiner, Proc. IEEE
+               77(2):257-286, 1989. Identity confirmed from the record (no
+               abstract); cited for the scaled forward algorithm (the tutorial's
+               section on scaling).
+  noroozi2024  arXiv:2312.17279: activation caching lets the encoder run
+               autoregressively for streaming; shorter version at ICASSP 2024.
+  Earlier entries (tilawa, graves2006, rekesh2023, nvidia_ar, everyayah, retasy,
+  tlog, alquran, grid, permutation) were audited on 27 November; see
+  archive_2026-11-27/verification.txt. The Tilawa citation for duplicate
+  collisions refers to EXPERIMENTS.md in the upstream checkout (yazin/), which
+  lists 55:53->55:13, 30:1->2:1 and 26:122 among the remaining batch errors.
+
+Research skills used
+  Research Writing (planning, evidence map, drafting), Audit Results, Audit
+  Methods and Audit Citations (checks against the result files and sources),
+  Humanizer (prose pass), and the Data Visualization guidance for the figures.

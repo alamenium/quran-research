@@ -1,0 +1,78 @@
+\subsection{Held-out reciter classification}
+The RBF SVM had the best validation macro-F1 (27.8\%). Its selected parameters were \(C=10\) and \(\gamma=0.01\). After refitting, it classified 19 of 72 held-out clips correctly, with 10/36 for Abdul Basit and 9/36 for Neana. The random forest correctly identified 18 clips and k-nearest neighbours identified 16. The observed test accuracy gap between the SVM and the forest is one clip. The study includes only two test voices, so their scores cannot establish a reliable ranking across reciters generally.
+
+\begin{table}[!t]
+\caption{Tuned classifiers on 72 held-out clips. Validation F1 is measured on Minshawy before refitting. Metrics are percentages and P, R, and F1 are macro averages.}
+\label{tab:classifiers}
+\centering
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Test} \\
+\cmidrule(l){3-6}
+Classifier & Val. F1 & Acc. & P & R & F1 \\
+\midrule
+kNN & 24.5 & 22.2 & 24.5 & 22.2 & 20.7 \\
+RBF SVM & 27.8 & 26.4 & 28.5 & 26.4 & 24.0 \\
+Random forest & 21.0 & 25.0 & 22.4 & 25.0 & 21.0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The forest selected depth 5 and \(\sqrt p\) features per split, where \(p=161\). The kNN selected one neighbour with uniform weighting. With 36 balanced classes, uniform guessing has an expected accuracy of 2.8\%. All three classifiers exceeded this reference, but the best model still misclassified 53 clips. Figure~\ref{fig:models} compares their held-out macro-F1. Three input recordings per verse before validation make it difficult to separate recurring speech sounds from reciter and recording characteristics.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{models.pdf}
+\caption{Held-out macro-F1 and grouped permutation sensitivity of the validation-selected SVM. Error bars show one standard deviation across 40 shuffles, not uncertainty across reciters.}
+\label{fig:models}
+\end{figure*}
+
+\subsection{Which audio features mattered?}
+Shuffling the early MFCC block lowered the SVM's macro-F1 by 12.1 \pp{} on average. Middle and late block shuffles lowered it by 10.3 and 7.8 points. Global MFCCs and log duration had smaller drops, 2.5 and 2.2 points. The SVM depended most on the pooled spectral features from the first two thirds of a clip under this perturbation. The groups can share information, and shuffling breaks their natural relationships, so the drops should not be added or interpreted as causal effects.
+
+The duration plot also reveals a long tail. Husary's rendition of \texttt{2:264}, a 38-word reference, lasts 87.87 seconds. Several other renditions of the same verse are considerably shorter. The clip passed the decoding and duplicate checks and was retained. Duration carries information about reference length, while the tempo differences show why it does not uniquely identify a verse. Preserving some frame order through separate blocks helps describe the audio, but a block average still erases the sequence of sounds within that block.
+
+\subsection{Full-Quran comparison}
+Table~\ref{tab:paired} compares end-to-end retrieval on the same audio and expected references within each corpus. Figure~\ref{fig:retrieval} shows exact sequence accuracy. On v1, the improvement was 5.7 \pp{} (three clips). Four additional exact sequences were recovered on the 193 personal clips and one on the 100 mixed clips. The personal corpus contains selected, annotated recordings, so it does not represent every type of recitation error or microphone condition.
+
+\begin{table}[!t]
+\caption{Paired retrieval benchmarks. R, P, Set, and Seq. are recall, precision, exact set accuracy, and exact sequence accuracy, in percent. Counts accompany sequence accuracy.}
+\label{tab:paired}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Corpus & Method & R & P & Set & Seq. (count) \\
+\midrule
+v1 (53) & Baseline & 95.6 & 98.1 & 92.5 & 92.5 (49/53) \\
+        & \cdirect & 99.2 & 100.0 & 98.1 & 98.1 (52/53) \\
+\addlinespace
+Mixed (100) & Baseline & 96.0 & 96.0 & 96.0 & 96.0 (96/100) \\
+            & \cdirect & 98.0 & 97.5 & 97.0 & 97.0 (97/100) \\
+\addlinespace
+Personal (193) & Baseline & 93.8 & 93.8 & 93.8 & 93.8 (181/193) \\
+               & \cdirect & 96.4 & 96.1 & 95.9 & 95.9 (185/193) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.84\textwidth]{retrieval.pdf}
+\caption{Fraction of clips for which the two systems recovered the entire ordered sequence. Each pair uses the same labelled clips.}
+\label{fig:retrieval}
+\end{figure*}
+
+The earlier implementation report recorded \cdirect{} recall, precision and exact sequence accuracy of 95.3\%, 95.3\%, and 95.3\% on v2 (43 clips). Its corresponding v3 figures were 97.2\%, 97.3\%, and 96.5\% (256 clips). These figures come from the project archive and were not recomputed by the accompanying notebook. They provide context for the range of scores across corpora. The paired comparisons in Table~\ref{tab:paired} are the controlled basis for the baseline comparison. The v1 corpus informed project development. Its results should not be read as independently blinded estimates.
+
+\subsection{Failure analysis and interpretation}
+In the archived v1 error example, a clip containing Ya-Sin 36:1--5 was returned as 36:3--5. The answer kept three correct verses and added none, so precision stayed at 100\% while recall fell to 60\% for that clip. The exact-sequence score was zero. The candidate scorer operates on whole-clip frame scores and may prefer a plausible suffix when the beginning is short or weakly decoded. The recorded output establishes the omission. It does not establish whether the full span was missing from the shortlist or simply ranked below the suffix.
+
+The stored embedding prototype results give a separate check on that design decision. For the probability mean that excludes the blank token, the 53-clip artifact reports 75.5\% top-1 hits, 83.0\% top-5 hits, 66.7\% ordered recall and 62.3\% exact sequence accuracy. Top-1 and top-5 are shortlist hit measures with different denominators and criteria from an exact span match. For a reader who needs the whole passage, the ordered sequence metric is the more direct success measure.
+
+\subsection{Local operation and use}
+The browser records the user's voice and submits it to the FastAPI process on the same computer. During a session, the app re-evaluates the accumulated recording about every 1.6 seconds and performs a final pass when recording stops. A local check of the Ikhlas clip returned 112:2--3. This demonstrates verse lookup in the app. It does not measure word-level streaming stability or tajweed accuracy. A teacher or learner can use the returned chapter, verse range and Arabic text to locate and review a passage.
+
+The May implementation report recorded average per-clip times of 0.32--0.41 seconds on its three corpus runs. The paired JSON logs record whole-run wall time, including process and model startup, and are unsuitable for estimating warm browser response time. The local app loads a 459,233,280-byte checkpoint (438 MiB). The earlier estimate of roughly 121 MiB represents the parameter budget for a hypothetical int8 CTC path. The report therefore makes no claim of a measured compressed phone build.
+
+The results apply to the sampled recordings and the fixed canonical text. More testing is needed for clipped beginnings, overlapping speech, recordings spanning surah boundaries, and pronunciation mistakes. The structured output helps make false positives and omissions visible, but the score used for ranking has not been calibrated as a probability of correctness.

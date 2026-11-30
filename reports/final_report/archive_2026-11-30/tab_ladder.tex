@@ -1,0 +1,23 @@
+\begin{table*}[!t]
+\caption{Exact sequence accuracy (\%) as the changes are added in order. Stress-dev and v1 were used to choose between alternatives; all other columns were decoded once, after the final configuration was fixed. The last row also counts an answer whose words are identical to the label's.}
+\label{tab:ladder}
+\centering
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & Stress-dev & Stress-test & v1 & v2 & v3 & Neana & Personal \\
+Configuration & (188) & (570) & (53) & (43) & (256) & (231) & (193) \\
+\midrule
+\cdirect{} as shipped & 65.4 & 61.2 & 98.1 & 95.3 & 96.5 & 93.9 & 95.9 \\
++ gate before candidates & 65.4 & 61.2 & 98.1 & 95.3 & 96.5 & 93.9 & 95.9 \\
++ exact CTC length rule & 65.4 & 61.4 & 98.1 & 95.3 & 96.5 & 93.9 & 95.9 \\
++ unspoken marks removed & 66.5 & 61.8 & 98.1 & 95.3 & 96.5 & 94.4 & 95.9 \\
++ model-spelling CTC & 58.5 & 57.0 & 98.1 & 97.7 & 96.5 & 94.4 & 95.9 \\
++ word-position passages & 81.4 & 80.5 & 98.1 & 97.7 & 96.5 & 94.4 & 95.9 \\
++ aligner must agree & 97.9 & 98.1 & 98.1 & 95.3 & 97.3 & 94.4 & 95.9 \\
++ lean candidates (final) & 97.9 & 98.1 & 98.1 & 95.3 & 97.3 & 94.4 & 95.9 \\
+\addlinespace
+Final, identical text allowed & 97.9 & 98.1 & 98.1 & 95.3 & 98.8 & 100.0 & 97.4 \\
+\bottomrule
+\end{tabular*}
+\end{table*}

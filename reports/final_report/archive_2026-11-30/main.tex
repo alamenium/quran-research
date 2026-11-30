@@ -1,0 +1,173 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[journal,letterpaper]{IEEEtran}
+\usepackage{microtype,graphicx,booktabs,tabularx,amsmath,amssymb,cite,balance,xurl}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={True Verse: Offline Identification of Recited Quran Passages},
+            pdfauthor={Youssef Elkhayat}}
+\pagestyle{plain}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\cdirect}{\texttt{c2c-direct}}
+\newcommand{\pp}{percentage points}
+\input{numbers.tex}
+
+\begin{document}
+\title{True Verse: Offline Identification of Recited\\ Quran Passages by Rescoring in the\\ Recognizer's Own Spelling}
+\author{Youssef~Elkhayat%
+  \thanks{Youssef Elkhayat (student ID 226127953), Computer Engineering Department,
+  College of Engineering and Petroleum, Kuwait University. Final report for
+  ENG-500 Data Science for Engineers, Fall 2026--2027. Instructor: Dr.\ Ameer Mohammed.}}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+A recitation aid should tell a reader which verse, or run of verses, they are reciting, even when they start or stop inside a verse. The project's earlier system, \cdirect{}, decodes a pretrained Arabic FastConformer, matches the transcript to the Quran and rescores uncertain cases with connectionist temporal classification (CTC). Its misses traced to three faults. The CTC targets used normalised Uthmani spelling while the model writes standard spelling, often with vowel marks, so the labelled verse cost a median of \LossOldMed{} nats per token. Candidates were whole verses, at most six in a row. A text gate accepted six-verse fragments of longer passages. The revised decoder scores candidates in the model's own spelling (median \LossNewMed{} nats per token), adds candidates that start and end at word positions, and trusts the text gate only when a word-position aligner agrees. On \NStressTest{} clips from \NTestReciters{} reciters held out from every design decision, exact sequence accuracy rose from \StressOrig\% to \StressFinal\% (\StressGain{} clips gained, none lost); on \NHardTest{} harder clips built after the decoder was frozen, it rose from \HardOrig\% to \HardFinal\%. On the earlier benchmarks, \RegPlus{} of \NRegUnique{} clips were gained and \RegMinus{} lost. An int8 export of the acoustic model takes \SizeIntMiB{}~MiB instead of \SizeNemoMiB{}~MiB and runs without PyTorch, at the cost of one test clip. A gradient-boosted verifier trained on five other reciters ranks wrong answers with a test ROC-AUC of \VerAUC{}, against \BaseAUC{} for the decoder's CTC score. Withholding the answers it flags lowers the error rate among shown answers from \VerErrAll\% to \VerErrShown\% while answering \VerCoverage\% of clips.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Quran recitation, speech retrieval, CTC, orthography, selective prediction, model compression.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{} reader who recites part of the Quran from memory may want the app to show where they are. The useful answer is a reference such as \texttt{112:2--3}, which a learner or teacher can open without typing Arabic. Two properties make the task harder than ordinary transcription. First, the Quran contains repeated and near-repeated wording, so a perfect transcript of a short phrase can belong to several places. Second, people rarely start and stop exactly at verse boundaries, and a session can cover many verses.
+
+The project's earlier system, \cdirect{}, reused NVIDIA's Arabic FastConformer \cite{rekesh2023,nvidia_ar} and the text matcher, corpora and scoring rules of the upstream Offline Tarteel project, now Tilawa \cite{tilawa}. When the greedy transcript matched a verse or a span of up to six verses with similarity at least 0.80, it returned that match. Otherwise it rescored a shortlist with CTC \cite{graves2006}. In the earlier phase that design scored 98.1\% exact sequence accuracy on the upstream v1 corpus, against 92.5\% for the upstream baseline (\nolinkurl{compare/results_v1_seed0.json}).
+
+This report asks what still limits that design and whether fixing it helps on recordings it was not developed on. It follows the plan set at the end of the previous phase: find out why the system misses before adding models, measure any gain on reciters the system was not tuned on, and report speed, memory and installed size next to accuracy. It contributes four things. (i)~A diagnosis showing that the CTC rescorer mostly measured spelling differences rather than sound. (ii)~A decoder that scores in the model's own spelling, retrieves passages by word position, and checks the text gate against an aligner. (iii)~A learned verifier that tells the app when not to show an answer, built to meet the course's modelling phase. (iv)~A PyTorch-free int8 runtime, and a live-preview policy that encodes under a third of the audio the current app does.
+
+\section{Data Acquisition}
+\label{sec:data}
+\subsection{Text and existing corpora}
+The reference text is the 6,236-verse Uthmani edition from Al Quran Cloud \cite{alquran}, stored with a cleaned matching string per verse. Six labelled corpora come from the earlier phase (Table~\ref{tab:corpora}). Upstream v1--v3 mix EveryAyah professional recordings \cite{everyayah}, RetaSy crowdsourced recordings by non-Arabic speakers \cite{retasy}, TLOG recordings \cite{tlog} and two user clips; v1 and v3 contain multi-verse clips, and one v1 clip lists an accepted alternative location. The Neana set holds 231 single verses by one reciter, and the personal set holds 193 RetaSy clips marked correct. The mixed set reuses 50 of those RetaSy files, so pooled statistics drop it.
+
+\subsection{Twenty-reciter archive and constructed corpora}
+I downloaded the complete verse-by-verse recitation of 20 Hafs reciters from EveryAyah, 124,720 MP3 files in about 25~GB. The existing labels mark whole verses only, so they cannot test a start or stop inside a verse, and only two of their 876 clips cover more than six verses. Five corpora were therefore built from the archive (Section~\ref{sec:stress}). Five reciters were drawn with a fixed seed for development: \DevReciters. The other \NTestReciters{} form the test pool, and no test clip was decoded while choosing any method or parameter. \emph{Stress-dev} (\NStressDev{} clips) and \emph{stress-test} (\NStressTest{} clips) have the same composition, 38 clips per reciter (two long-cut clips short in stress-dev, where the sampler found no further eligible passage). \emph{Stress-train} (\NStressTrain{} clips, development reciters only, harsher noise) exists to train the verifier. Because the final decoder made few errors on stress-train, two \emph{hard-conditions} corpora were added after the decoder was frozen: \emph{hard-train} (\NHardTrain{} clips, development reciters) for the verifier, and \emph{hard-test} (\NHardTest{} clips, held-out reciters) as a further test.
+
+\begin{table}[!t]
+\caption{Corpora. Counts are clips; a multi-verse clip counts once.}
+\label{tab:corpora}
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lrX@{}}
+\toprule
+Corpus & Clips & Source and role \\
+\midrule
+v1 & 53 & 23 EveryAyah, 28 RetaSy, 2 user. Used in earlier development. \\
+v2 & 43 & 17 EveryAyah, 26 RetaSy. Test. \\
+v3 & 256 & 174 EveryAyah, 80 TLOG, 2 user; 21 multi-verse. Test. \\
+Neana & 231 & One professional reciter. Test. \\
+Personal & 193 & RetaSy recordings marked correct. Test. \\
+Mixed & 100 & 50 of the personal files plus 50 EveryAyah. Test. \\
+\addlinespace
+Stress-dev & \NStressDev & 5 development reciters. Method choice. \\
+Stress-test & \NStressTest & \NTestReciters{} held-out reciters. Test. \\
+Stress-train & \NStressTrain & 5 development reciters. Verifier training. \\
+Hard-train & \NHardTrain & 5 development reciters. Verifier training. \\
+Hard-test & \NHardTest & \NTestReciters{} held-out reciters. Test. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Licensing}
+The acoustic checkpoint is released under CC BY 4.0 \cite{nvidia_ar}. EveryAyah, RetaSy, TLOG and Al Quran Cloud are credited as sources; I found no single licence that permits redistributing their audio, so the submission contains code, manifests, hashes and source links, and the notebook rebuilds the constructed corpora from a local copy of the archive.
+
+\section{Preprocessing and Feature Engineering}
+\subsection{Audio}
+Every file is decoded to mono 16~kHz \texttt{float32}. Each clip's SHA-256 hash is recorded. That check found the 50 shared RetaSy files and confirmed that no verifier test file also appears in its training data. The acoustic model turns 10~ms filterbank frames into one CTC distribution per 80~ms over 1,024 subword tokens and a blank. I ran it once per clip and cached the log-probabilities, so every decoder variant below sees the same acoustic evidence.
+
+\subsection{Text: unspoken marks and spelling}
+\label{sec:ortho}
+The cleaned text keeps four marks that are not pronounced and do not exist in the model's vocabulary: the small waw and small yeh that mark a lengthened pronoun, the hizb marker (U+06DE, stored as a separate ``word''), and the prostration mark. In \UnkVerses{} verses (\UnkPct\%) they tokenise to the unknown token. The text fix removes them from both the matching text and the CTC targets.
+
+A larger mismatch is spelling. The model writes standard (imla'i) Arabic. On \VowelledPct\% of evaluation clips its greedy output also carries vowel marks. The cleaned Uthmani strings differ systematically from that output, for example \emph{al-\textquotesingle{}alamin} written without its long alef. I wrote a rule-based converter from the Uthmani text to standard spelling, with and without vowel marks. It turns alef wasla and the superscript alef into alef, except in words written without it in standard spelling such as \emph{al-rahman}, \emph{dhalika} and \emph{ilah}. It writes the long \emph{a} of \emph{salah} and \emph{zakah} as alef, separates the vocative \emph{ya}, and drops pause and recitation marks. After conversion, all 6,236 verses align word for word with the cleaned text, which lets one index serve both representations.
+
+\subsection{Constructed clips}
+\label{sec:stress}
+Each stress corpus has five clip types per reciter: 10 full verses; 6 full verses passed through a phone-like channel (300--3,400~Hz band-pass, 8~kHz resampling, white noise at 5--15~dB SNR); 12 \emph{boundary} clips that start inside verse $i$ and stop inside verse $i{+}1$; 6 \emph{long} clips of 7--12 consecutive verses; and 4 \emph{long-cut} clips that also start and stop mid-verse. A cut is placed at the quietest 100~ms between 35\% and 65\% of the spoken part of the verse, after trimming file silence 30~dB below peak, so it usually falls on a pause and keeps a third to two thirds of the recitation. The hard-conditions corpora use four further types, each a single verse of at least ten words: a \emph{fragment}, a phrase covering a quarter to two fifths of the spoken verse and starting 20--50\% of the way through it; a \emph{truncated} clip, the first 2--4~s of the recitation; a \emph{noisy} clip through the phone-like channel at $-5$ to 5~dB SNR; and a \emph{tempo} clip stretched to 0.75--0.85 or 1.2--1.4 times the original speed. Full-verse clips use verses of 3--40 words lasting 1--30~s; both verses of a boundary clip have at least six words and last at most 25~s; a long passage has at most 140 words and 90~s. Verses whose words recur elsewhere were excluded, so every label is unambiguous. Verses and cut positions were drawn with a fixed seed per corpus. A partially recited verse counts as recited.
+
+\subsection{Verifier features}
+The verifier sees only signals the decoder already has when it answers: whether the text gate opened; text-match score and margin; CTC loss per token and per frame of the chosen answer; the CTC margin to the best different verse range; the number of locations with identical words; transcript-to-answer similarity and length ratio; speech rate; and the acoustic model's blank fraction, frame confidence and entropy (21 features). The CTC margin is undefined when the text gate answers; it is imputed with the training median and flagged by an indicator, as are other missing values. Linear models see standardised features, fitted on training data only. Labels come from the scorer, not from any feature.
+
+\section{Exploratory Data Analysis}
+\label{sec:eda}
+Fig.~\ref{fig:eda} summarises the three observations that set the design. Under the original target, the CTC loss of the labelled verse had a median of \LossOldMed{} nats per token, and \LossOldPninety{} at the 90th percentile, over \NLossClips{} clips. The model's own greedy token sequence, scored the same way, cost a median of \LossOwnMed{} nats per token, so most of the original loss came from spelling. Under the converted target the median fell to \LossNewMed{}. The loss also depends on whether the model chose to write vowel marks, and that choice varies by corpus (panel B). Uncorrected, the rescorer therefore penalises clips for the model's writing style.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_eda.pdf}
+\caption{Exploratory analysis. (A) CTC loss of the labelled verse per target token on full-verse clips, under the cleaned Uthmani target used by \cdirect{} and under the target in the model's own spelling (log scale). (B) Share of clips on which the acoustic model's greedy output carries vowel marks on at least a quarter of letters. (C) Misses of the original system on the earlier benchmarks by stage: the text gate accepted a wrong match, the correct range never reached the shortlist, or it was rescored and lost.}
+\label{fig:eda}
+\end{figure*}
+
+Panel C sorts the original system's \OrigMisses{} misses on the earlier benchmarks by where they arose. Most came from the text gate (\OrigGateMisses), and \OrigGateDup{} of those returned a verse with exactly the same words as the label: \DupVerses{} verses share their exact words with at least one other verse, in \DupGroups{} groups, the largest of which has \DupLargest{} members. No acoustic model can separate such pairs in an isolated clip. The upstream experiment log lists two of the same cases, 55:53 decoded as 55:13 and 30:1 as 2:1, as remaining errors of a phoneme model \cite{tilawa}. Only \OrigAbsentMisses{} misses were shortlist failures. On the stress-dev clips the pattern was different: boundary and long clips failed because the candidates were whole verses with at most six per span, and because the text gate accepted six-verse fragments of longer passages. No clip in any corpus came close to the original feasibility screen; the fastest speech used \TokPerFrameMax{} target tokens per frame, against a limit of 0.5.
+
+\section{Methods}
+\subsection{Decoder}
+Fig.~\ref{fig:pipeline} shows the final pipeline. The greedy transcript feeds two text retrievers. The original matcher scores single verses and spans of up to six verses by Levenshtein ratio. The new word-position aligner treats the Quran as one sequence of \NWords{} words, each mapped to its verse. Transcript word bigrams that occur at most 200 times in the Quran, and single words that occur at most 30 times (at half weight), vote for an offset; votes within a quarter of the transcript length form a region. Inside each of the four strongest regions, a dynamic program finds the substring of the reference with the smallest edit distance to the whole space-free transcript, with free start and end in the reference \cite{sellers1980}. A second pass on the reversed strings recovers the start. The aligned first and last words give a verse range that may begin or end mid-verse and may cover any number of verses.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{\input{fig_pipeline.tex}}
+\caption{Final pipeline. Shaded boxes are new in this report. The dashed line carries the frame-level CTC scores to the rescoring step.}
+\label{fig:pipeline}
+\end{figure}
+
+The text answer is accepted only if its similarity is at least 0.80 and the aligner's best region maps to the same verse range. Otherwise the decoder builds candidates: the 40 best single verses from the three original retrievers, spans of up to six verses around the best ten (skipping verses and spans whose text is far longer than the transcript), and, for each aligned region, every word range whose ends lie within two words of the aligned ends. Each candidate $c$ is scored by CTC in the model's output space. Let $p_t(k)$ be the model's posterior for token $k$ at frame $t$, and let $n(k)$ be the token's spelling after normalisation. Tokens with the same normalised spelling are merged into a class $g$,
+\begin{equation}
+  \tilde p_t(g) = \sum_{k:\,n(k)=g} p_t(k),
+\end{equation}
+and tokens that carry only vowel marks or punctuation are merged into the blank. The target is the candidate's words in standard spelling, tokenised by the model's own tokenizer and mapped to classes, $z(c,v)$, for spelling variant $v$: plain or vowelled, with an optional basmala before a surah's first verse. The greedy output selects the variant: vowelled when at least 25\% of its letters carry a mark, plain below 3\%, and both in between. With $v^\ast$ the variant of highest CTC likelihood, the score is
+\begin{equation}
+  S(c) = \frac{\log P_{\mathrm{CTC}}\big(z(c,v^\ast)\mid \tilde p\big)}{|z(c,v^\ast)|} - 0.05\,(m_c-1),
+\end{equation}
+where $m_c$ is the number of verses in $c$, as in \cdirect{}. Merging classes is exact marginalisation over spellings the reader cannot hear, and it keeps CTC's sum over alignments \cite{graves2006}. A candidate is scored only if it satisfies the CTC length condition $|z|+r\le T$, where $r$ counts adjacent repeated labels and $T$ is the number of frames.
+
+\subsection{Evaluation protocol}
+Each clip's prediction is expanded into verse IDs and scored with the upstream rules: ordered recall and precision, exact set accuracy and exact sequence accuracy, averaged over clips \cite{tilawa}. Exact sequence accuracy is the headline metric, because a reader needs the whole passage. A second count, text-equivalent accuracy, also accepts an answer whose words are identical to the label's. The changes were added one at a time (Table~\ref{tab:ladder}). Every alternative was chosen on stress-dev and v1 alone: the gate check (cap at six verses versus aligner agreement), the score (per-token versus total log-likelihood) and the candidate set. The test corpora were decoded once, after the final configuration was fixed, and the hard-test corpus was built and decoded with both systems after that. Paired differences use an exact McNemar test on per-clip outcomes, with a 95\% interval from 10,000 bootstrap resamples of speakers.
+
+\subsection{Answer verifier}
+The verifier predicts whether the final system's answer is wrong, after allowing word-for-word identical locations. Three model families were compared: L2-regularised logistic regression, a random forest and histogram gradient boosting. Each was tuned by exhaustive grid search \cite{grid} on the training data, with leave-one-reciter-out cross-validation (five folds) scored by average precision for the error class, because errors are rare. Table~\ref{tab:grid} lists the grids. The decision threshold maximises F1 on the out-of-fold predictions. The family with the best cross-validated average precision was selected before any test score was computed. The training data are stress-train and hard-train. The test set holds stress-test, hard-test and the real recordings in v2, v3, Neana, personal and mixed, minus v3's Husary clips (a development reciter) and duplicate files: \VerNTest{} clips with \VerNTestErr{} errors. V1 and stress-dev are left out because they informed the decoder, and the two training clips with no answer were dropped. Permutation importance on the test set measures which features the selected model relies on \cite{permutation}.
+
+\begin{table}[!t]
+\caption{Verifier hyperparameter grids, searched exhaustively with leave-one-reciter-out cross-validation.}
+\label{tab:grid}
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+Model & Settings & Fits \\
+\midrule
+Logistic regression & $C\in\{0.01,0.1,1,10\}$; class weight none or balanced & 8 \\
+Random forest & 300 trees; depth 3, 6 or unlimited; min.\ leaf 1, 5 or 20; features $\sqrt p$ or $0.5p$; class weight none or balanced & 36 \\
+Gradient boosting & learning rate 0.03 or 0.1; depth 2, 3 or unlimited; 100 or 300 iterations; L2 penalty 0 or 1 & 24 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Compact runtime}
+The CTC branch (encoder and CTC head, without the unused RNN-T decoder) was exported to ONNX and quantised with dynamic int8 weights per output channel \cite{ortquant}. Quantising every operator, including the convolutional subsampling stem, changed three of five probe transcripts and was dropped. Two recipes were kept: int8m quantises the attention and feed-forward matrix multiplications, and int8c also quantises the Conformer convolutions while keeping the stem in fp32. The filterbank front end was rewritten in NumPy with NeMo's filterbank and window copied from the checkpoint; it matches NeMo to within $3.3\times10^{-4}$ on the probe clips, and the fp32 export reproduces NeMo's greedy transcripts. CTC scores are computed in NumPy with the scaled forward algorithm \cite{rabiner1989}, which renormalises each candidate's forward probabilities once per frame; a candidate whose path to its last label underflows double precision is dropped. This gave the same answer as PyTorch's CTC on \ParitySame{} of \ParityN{} sampled clips. Decoder speed was also measured alone: both decoders ran in one single-threaded process on the same cached frame scores for \DecN{} clips, alternating clip by clip over three passes, keeping each clip's median time. Each runtime ran alone, in a fresh process, on a fixed list of \BenchN{} clips on an Apple M3 laptop with four threads. Installed size counts the model file plus the site-packages directories of every module the process imported.
+
+\subsection{Live preview}
+The local app re-identifies everything recorded so far every 1.6~s while the user recites, and runs one full pass when they stop. Three preview policies were simulated on \LiveN{} held-out long passages, with real encoder runs on each submitted prefix and measured compute time; a new preview starts only after the previous one returns. \emph{Fixed} is the current behaviour. \emph{Backoff} waits $\max(1.6\,\mathrm{s},\,0.25\,t)$ after $t$ seconds of recording. \emph{Follow} searches the whole Quran until two consecutive previews agree on the first verse, then sends only the last 10~s and aligns it within the next 15 verses, returning to global search if the alignment's character error exceeds 0.5. The final pass is identical under all three, so final accuracy does not change.
+
+\section{Results}
+\input{results.tex}
+
+\section{Discussion}
+\input{discussion.tex}
+
+\section{Conclusion}
+\input{conclusion.tex}
+
+\section*{AI use disclosure}
+OpenAI Codex assisted the earlier project phase. For this revision, Anthropic's Claude (Claude Code) wrote and ran the analysis scripts, the stress-corpus builder, the ONNX export and the verifier study under my direction, drafted the report from the measured results, and checked each reference against its source record. I reviewed the code, results and text. Third-party code, data and models are attributed where they are used.
+
+\balance
+\appendix[Reproduction]
+All scripts are in \nolinkurl{research/} of the \href{https://github.com/alamenium/quran-research}{\texttt{quran-research}} repository, and \nolinkurl{research/README.md} lists the commands in order. The notebook \nolinkurl{true_verse_analysis.ipynb} follows the five course phases and loads the saved results; setting \texttt{RUN\_HEAVY=True} reruns the expensive steps. The final decoder is \nolinkurl{experiments/true-verse/run.py}; \texttt{TRUE\_VERSE\_RUNTIME=int8c} selects the PyTorch-free runtime.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

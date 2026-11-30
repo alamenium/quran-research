@@ -1,0 +1,1 @@
+{"inputs": ["audio_signal", "length"], "outputs": ["logprobs"]}

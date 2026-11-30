@@ -1,0 +1,1274 @@
+{
+ "window_s": 10.0,
+ "follow_ahead": 15,
+ "sessions": [
+  {
+   "id": "matroud_long_05",
+   "category": "long",
+   "fixed": {
+    "duration_s": 36.885,
+    "n_previews": 23,
+    "audio_encoded_s": 441.59975,
+    "compute_s": 8.61315449799622,
+    "first_correct_start_s": 2.9650114160009253,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 23
+   },
+   "backoff": {
+    "duration_s": 36.885,
+    "n_previews": 11,
+    "audio_encoded_s": 136.587875,
+    "compute_s": 2.581993957002851,
+    "first_correct_start_s": 1.761127207999016,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 11
+   },
+   "follow": {
+    "duration_s": 36.885,
+    "n_previews": 23,
+    "audio_encoded_s": 203.6000625,
+    "compute_s": 3.8499803340018843,
+    "first_correct_start_s": 1.7610249169989403,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 23
+   }
+  },
+  {
+   "id": "shuraym_long_03",
+   "category": "long",
+   "fixed": {
+    "duration_s": 47.094375,
+    "n_previews": 29,
+    "audio_encoded_s": 695.99975,
+    "compute_s": 11.077653415000896,
+    "first_correct_start_s": 1.7692529169995397,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 29
+   },
+   "backoff": {
+    "duration_s": 47.094375,
+    "n_previews": 12,
+    "audio_encoded_s": 174.7348125,
+    "compute_s": 4.334752918004597,
+    "first_correct_start_s": 1.8511509169999045,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 12
+   },
+   "follow": {
+    "duration_s": 47.094375,
+    "n_previews": 29,
+    "audio_encoded_s": 263.60006250000004,
+    "compute_s": 5.184828292005477,
+    "first_correct_start_s": 1.7897011250002834,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 29
+   }
+  },
+  {
+   "id": "matroud_long_cut_03",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 47.271,
+    "n_previews": 29,
+    "audio_encoded_s": 695.99975,
+    "compute_s": 11.07628674800435,
+    "first_correct_start_s": 3.378821875000722,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 29
+   },
+   "backoff": {
+    "duration_s": 47.271,
+    "n_previews": 12,
+    "audio_encoded_s": 174.7348125,
+    "compute_s": 4.406177458997263,
+    "first_correct_start_s": 3.471662707998985,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 12
+   },
+   "follow": {
+    "duration_s": 47.271,
+    "n_previews": 29,
+    "audio_encoded_s": 263.60006250000004,
+    "compute_s": 5.507180500990216,
+    "first_correct_start_s": 3.390100834000987,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 29
+   }
+  },
+  {
+   "id": "shuraym_long_cut_03",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 77.2148125,
+    "n_previews": 47,
+    "audio_encoded_s": 1805.2963124999999,
+    "compute_s": 32.48402741400059,
+    "first_correct_start_s": 3.3796434999996565,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 47
+   },
+   "backoff": {
+    "duration_s": 77.2148125,
+    "n_previews": 15,
+    "audio_encoded_s": 356.52887499999997,
+    "compute_s": 8.704205125004592,
+    "first_correct_start_s": 3.428984416999083,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 15
+   },
+   "follow": {
+    "duration_s": 77.2148125,
+    "n_previews": 48,
+    "audio_encoded_s": 453.60012500000005,
+    "compute_s": 9.845220543989853,
+    "first_correct_start_s": 3.4221858330012767,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 48
+   }
+  },
+  {
+   "id": "neana_long_00",
+   "category": "long",
+   "fixed": {
+    "duration_s": 38.060625,
+    "n_previews": 23,
+    "audio_encoded_s": 441.59975,
+    "compute_s": 6.619621415004076,
+    "first_correct_start_s": 3.359682375000557,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 23
+   },
+   "backoff": {
+    "duration_s": 38.060625,
+    "n_previews": 11,
+    "audio_encoded_s": 136.587875,
+    "compute_s": 2.5102482899983443,
+    "first_correct_start_s": 3.3655266660000054,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 11
+   },
+   "follow": {
+    "duration_s": 38.060625,
+    "n_previews": 23,
+    "audio_encoded_s": 203.6000625,
+    "compute_s": 3.848262956003964,
+    "first_correct_start_s": 3.363768042000811,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 23
+   }
+  },
+  {
+   "id": "basfar_long_cut_02",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 72.0761875,
+    "n_previews": 45,
+    "audio_encoded_s": 1655.99975,
+    "compute_s": 26.195730790994276,
+    "first_correct_start_s": 4.989187834001132,
+    "previews_with_wrong_verse": 3,
+    "previews_with_answer": 45
+   },
+   "backoff": {
+    "duration_s": 72.0761875,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.996999414999664,
+    "first_correct_start_s": 4.9900095419987345,
+    "previews_with_wrong_verse": 3,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 72.0761875,
+    "n_previews": 45,
+    "audio_encoded_s": 423.60006250000004,
+    "compute_s": 8.489220501003729,
+    "first_correct_start_s": 5.1168810000006495,
+    "previews_with_wrong_verse": 3,
+    "previews_with_answer": 45
+   }
+  },
+  {
+   "id": "basfar_long_cut_01",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 64.578375,
+    "n_previews": 40,
+    "audio_encoded_s": 1311.99975,
+    "compute_s": 17.61737974800417,
+    "first_correct_start_s": 4.984218083000815,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 40
+   },
+   "backoff": {
+    "duration_s": 64.578375,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 5.252668666993486,
+    "first_correct_start_s": 4.983693417000541,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 64.578375,
+    "n_previews": 40,
+    "audio_encoded_s": 373.60006250000004,
+    "compute_s": 7.4614385410022805,
+    "first_correct_start_s": 5.049855124999159,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 40
+   }
+  },
+  {
+   "id": "neana_long_01",
+   "category": "long",
+   "fixed": {
+    "duration_s": 46.41975,
+    "n_previews": 29,
+    "audio_encoded_s": 695.99975,
+    "compute_s": 10.365055665999535,
+    "first_correct_start_s": 3.380893209000715,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 29
+   },
+   "backoff": {
+    "duration_s": 46.41975,
+    "n_previews": 12,
+    "audio_encoded_s": 174.7348125,
+    "compute_s": 2.9859121669996966,
+    "first_correct_start_s": 3.3856197079996493,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 12
+   },
+   "follow": {
+    "duration_s": 46.41975,
+    "n_previews": 29,
+    "audio_encoded_s": 263.60006250000004,
+    "compute_s": 5.076561330000914,
+    "first_correct_start_s": 3.37703362499924,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 29
+   }
+  },
+  {
+   "id": "minshawy_long_01",
+   "category": "long",
+   "fixed": {
+    "duration_s": 52.99775,
+    "n_previews": 33,
+    "audio_encoded_s": 897.59975,
+    "compute_s": 15.069145497001955,
+    "first_correct_start_s": 3.3642182499999764,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 33
+   },
+   "backoff": {
+    "duration_s": 52.99775,
+    "n_previews": 13,
+    "audio_encoded_s": 222.4185,
+    "compute_s": 4.420843331001379,
+    "first_correct_start_s": 3.3742809170009425,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 13
+   },
+   "follow": {
+    "duration_s": 52.99775,
+    "n_previews": 33,
+    "audio_encoded_s": 303.60006250000004,
+    "compute_s": 6.111108088005494,
+    "first_correct_start_s": 3.4195990000000167,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 33
+   }
+  },
+  {
+   "id": "shuraym_long_cut_02",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 70.0055625,
+    "n_previews": 43,
+    "audio_encoded_s": 1513.5997499999999,
+    "compute_s": 24.379761454005347,
+    "first_correct_start_s": 1.7602043339989906,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 43
+   },
+   "backoff": {
+    "duration_s": 70.0055625,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.5634875430059765,
+    "first_correct_start_s": 1.7573250000001281,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 70.0055625,
+    "n_previews": 43,
+    "audio_encoded_s": 403.60006250000004,
+    "compute_s": 7.339530336994358,
+    "first_correct_start_s": 1.7648382500006847,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 43
+   }
+  },
+  {
+   "id": "alafasy_long_04",
+   "category": "long",
+   "fixed": {
+    "duration_s": 46.659875,
+    "n_previews": 29,
+    "audio_encoded_s": 695.99975,
+    "compute_s": 10.017541041002914,
+    "first_correct_start_s": 1.7706084170000396,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 29
+   },
+   "backoff": {
+    "duration_s": 46.659875,
+    "n_previews": 12,
+    "audio_encoded_s": 174.7348125,
+    "compute_s": 2.870553580998603,
+    "first_correct_start_s": 1.7696940000001633,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 12
+   },
+   "follow": {
+    "duration_s": 46.659875,
+    "n_previews": 29,
+    "audio_encoded_s": 347.2000625,
+    "compute_s": 5.737267541997426,
+    "first_correct_start_s": 1.767094582999198,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 26
+   }
+  },
+  {
+   "id": "matroud_long_04",
+   "category": "long",
+   "fixed": {
+    "duration_s": 63.765125,
+    "n_previews": 39,
+    "audio_encoded_s": 1247.99975,
+    "compute_s": 18.289419207998435,
+    "first_correct_start_s": 3.361295125000834,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 39
+   },
+   "backoff": {
+    "duration_s": 63.765125,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 5.474472124999011,
+    "first_correct_start_s": 3.406903374999456,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 63.765125,
+    "n_previews": 39,
+    "audio_encoded_s": 363.60006250000004,
+    "compute_s": 7.901663081996958,
+    "first_correct_start_s": 3.4023128749988247,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 39
+   }
+  },
+  {
+   "id": "hani_rifai_long_cut_01",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 73.1714375,
+    "n_previews": 45,
+    "audio_encoded_s": 1655.99975,
+    "compute_s": 26.823734289997446,
+    "first_correct_start_s": 1.7915300839991688,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 45
+   },
+   "backoff": {
+    "duration_s": 73.1714375,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 6.081894251996346,
+    "first_correct_start_s": 1.83612358399987,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 73.1714375,
+    "n_previews": 45,
+    "audio_encoded_s": 423.60006250000004,
+    "compute_s": 9.71460037000179,
+    "first_correct_start_s": 1.8010214160000033,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 45
+   }
+  },
+  {
+   "id": "ayyoub_long_cut_00",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 68.8854375,
+    "n_previews": 43,
+    "audio_encoded_s": 1513.5997499999999,
+    "compute_s": 25.680594043999008,
+    "first_correct_start_s": 1.8155306660006318,
+    "previews_with_wrong_verse": 3,
+    "previews_with_answer": 43
+   },
+   "backoff": {
+    "duration_s": 68.8854375,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 5.550132458000007,
+    "first_correct_start_s": 1.8110977499996808,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 68.8854375,
+    "n_previews": 43,
+    "audio_encoded_s": 403.60006250000004,
+    "compute_s": 8.370731206005075,
+    "first_correct_start_s": 1.8070000829990023,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 43
+   }
+  },
+  {
+   "id": "alafasy_long_03",
+   "category": "long",
+   "fixed": {
+    "duration_s": 49.0098125,
+    "n_previews": 30,
+    "audio_encoded_s": 743.99975,
+    "compute_s": 10.621456581002349,
+    "first_correct_start_s": 3.37840383300063,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 30
+   },
+   "backoff": {
+    "duration_s": 49.0098125,
+    "n_previews": 13,
+    "audio_encoded_s": 222.4185,
+    "compute_s": 3.6746570830000564,
+    "first_correct_start_s": 3.378452207999726,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 13
+   },
+   "follow": {
+    "duration_s": 49.0098125,
+    "n_previews": 30,
+    "audio_encoded_s": 273.60006250000004,
+    "compute_s": 5.169661957999779,
+    "first_correct_start_s": 3.377171041001202,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 30
+   }
+  },
+  {
+   "id": "ajamy_long_00",
+   "category": "long",
+   "fixed": {
+    "duration_s": 39.6386875,
+    "n_previews": 24,
+    "audio_encoded_s": 479.99974999999995,
+    "compute_s": 7.172476497000389,
+    "first_correct_start_s": 3.3670347920007773,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 24
+   },
+   "backoff": {
+    "duration_s": 39.6386875,
+    "n_previews": 12,
+    "audio_encoded_s": 174.7348125,
+    "compute_s": 3.0316680829946563,
+    "first_correct_start_s": 3.3615271659993597,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 12
+   },
+   "follow": {
+    "duration_s": 39.6386875,
+    "n_previews": 24,
+    "audio_encoded_s": 213.6000625,
+    "compute_s": 4.101198625003235,
+    "first_correct_start_s": 3.3609838330005006,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 24
+   }
+  },
+  {
+   "id": "maher_long_01",
+   "category": "long",
+   "fixed": {
+    "duration_s": 77.4534375,
+    "n_previews": 48,
+    "audio_encoded_s": 1881.5996249999998,
+    "compute_s": 27.13442283299264,
+    "first_correct_start_s": 3.3646537500000706,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 48
+   },
+   "backoff": {
+    "duration_s": 77.4534375,
+    "n_previews": 15,
+    "audio_encoded_s": 356.52887499999997,
+    "compute_s": 5.553358500996183,
+    "first_correct_start_s": 3.365583624999272,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 15
+   },
+   "follow": {
+    "duration_s": 77.4534375,
+    "n_previews": 48,
+    "audio_encoded_s": 453.60012500000005,
+    "compute_s": 8.317113751007128,
+    "first_correct_start_s": 3.3665144999988117,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 48
+   }
+  },
+  {
+   "id": "shuraym_long_cut_00",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 61.8091875,
+    "n_previews": 38,
+    "audio_encoded_s": 1185.5997499999999,
+    "compute_s": 17.577815837001253,
+    "first_correct_start_s": 3.364676000000327,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 38
+   },
+   "backoff": {
+    "duration_s": 61.8091875,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.596908376997817,
+    "first_correct_start_s": 3.3649258750003357,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 61.8091875,
+    "n_previews": 38,
+    "audio_encoded_s": 353.60006250000004,
+    "compute_s": 6.638711414001591,
+    "first_correct_start_s": 3.366155082999467,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 38
+   }
+  },
+  {
+   "id": "basfar_long_00",
+   "category": "long",
+   "fixed": {
+    "duration_s": 82.360875,
+    "n_previews": 51,
+    "audio_encoded_s": 2121.5994375,
+    "compute_s": 28.14020754399462,
+    "first_correct_start_s": 3.3659869169998275,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 51
+   },
+   "backoff": {
+    "duration_s": 82.360875,
+    "n_previews": 15,
+    "audio_encoded_s": 356.52887499999997,
+    "compute_s": 5.163796168000772,
+    "first_correct_start_s": 3.362511042000915,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 15
+   },
+   "follow": {
+    "duration_s": 82.360875,
+    "n_previews": 51,
+    "audio_encoded_s": 552.0000625,
+    "compute_s": 9.496361498006081,
+    "first_correct_start_s": 3.362335750001148,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 50
+   }
+  },
+  {
+   "id": "abdul_basit_long_03",
+   "category": "long",
+   "fixed": {
+    "duration_s": 47.8304375,
+    "n_previews": 29,
+    "audio_encoded_s": 695.99975,
+    "compute_s": 9.100385458001256,
+    "first_correct_start_s": 1.756476374999329,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 29
+   },
+   "backoff": {
+    "duration_s": 47.8304375,
+    "n_previews": 13,
+    "audio_encoded_s": 222.4185,
+    "compute_s": 3.4185948749982344,
+    "first_correct_start_s": 1.7566227919993254,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 13
+   },
+   "follow": {
+    "duration_s": 47.8304375,
+    "n_previews": 29,
+    "audio_encoded_s": 263.60006250000004,
+    "compute_s": 4.943122878003123,
+    "first_correct_start_s": 1.7617294580009912,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 29
+   }
+  },
+  {
+   "id": "ajamy_long_cut_00",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 47.32975,
+    "n_previews": 29,
+    "audio_encoded_s": 695.99975,
+    "compute_s": 10.300712872998702,
+    "first_correct_start_s": 4.981719790998614,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 29
+   },
+   "backoff": {
+    "duration_s": 47.32975,
+    "n_previews": 12,
+    "audio_encoded_s": 174.7348125,
+    "compute_s": 3.3580348340001365,
+    "first_correct_start_s": 4.9823495419994295,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 12
+   },
+   "follow": {
+    "duration_s": 47.32975,
+    "n_previews": 29,
+    "audio_encoded_s": 263.60006250000004,
+    "compute_s": 4.951180874000784,
+    "first_correct_start_s": 4.982460833000733,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 29
+   }
+  },
+  {
+   "id": "ajamy_long_05",
+   "category": "long",
+   "fixed": {
+    "duration_s": 51.7715625,
+    "n_previews": 32,
+    "audio_encoded_s": 844.79975,
+    "compute_s": 11.305806706006479,
+    "first_correct_start_s": 4.972329583001557,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 32
+   },
+   "backoff": {
+    "duration_s": 51.7715625,
+    "n_previews": 13,
+    "audio_encoded_s": 222.4185,
+    "compute_s": 3.5472590809949907,
+    "first_correct_start_s": 4.972726416998558,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 13
+   },
+   "follow": {
+    "duration_s": 51.7715625,
+    "n_previews": 32,
+    "audio_encoded_s": 293.60006250000004,
+    "compute_s": 5.435753456999009,
+    "first_correct_start_s": 4.984169915999519,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 32
+   }
+  },
+  {
+   "id": "abdul_basit_long_cut_03",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 74.0699375,
+    "n_previews": 46,
+    "audio_encoded_s": 1729.5997499999999,
+    "compute_s": 21.801942081006928,
+    "first_correct_start_s": 1.771105915998851,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 46
+   },
+   "backoff": {
+    "duration_s": 74.0699375,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.257388582000203,
+    "first_correct_start_s": 1.7692209159991763,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 74.0699375,
+    "n_previews": 46,
+    "audio_encoded_s": 474.80012500000004,
+    "compute_s": 8.109364874995663,
+    "first_correct_start_s": 1.7696524580002007,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 45
+   }
+  },
+  {
+   "id": "neana_long_cut_03",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 72.6203125,
+    "n_previews": 45,
+    "audio_encoded_s": 1655.99975,
+    "compute_s": 20.3759348759977,
+    "first_correct_start_s": 3.3642083340011597,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 44
+   },
+   "backoff": {
+    "duration_s": 72.6203125,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.13735283600181,
+    "first_correct_start_s": 3.3640054999988935,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 13
+   },
+   "follow": {
+    "duration_s": 72.6203125,
+    "n_previews": 45,
+    "audio_encoded_s": 423.60006250000004,
+    "compute_s": 7.53802883300159,
+    "first_correct_start_s": 3.3643455000012183,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 44
+   }
+  },
+  {
+   "id": "matroud_long_02",
+   "category": "long",
+   "fixed": {
+    "duration_s": 42.893375,
+    "n_previews": 26,
+    "audio_encoded_s": 561.59975,
+    "compute_s": 8.207941168000616,
+    "first_correct_start_s": 3.363144916001329,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 26
+   },
+   "backoff": {
+    "duration_s": 42.893375,
+    "n_previews": 12,
+    "audio_encoded_s": 174.7348125,
+    "compute_s": 2.9949934989963367,
+    "first_correct_start_s": 3.3619939579995846,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 12
+   },
+   "follow": {
+    "duration_s": 42.893375,
+    "n_previews": 26,
+    "audio_encoded_s": 233.6000625,
+    "compute_s": 4.372809082000458,
+    "first_correct_start_s": 3.3641440839994177,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 26
+   }
+  },
+  {
+   "id": "ayyoub_long_00",
+   "category": "long",
+   "fixed": {
+    "duration_s": 63.28875,
+    "n_previews": 39,
+    "audio_encoded_s": 1247.99975,
+    "compute_s": 15.465212461005649,
+    "first_correct_start_s": 6.596369874998709,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 38
+   },
+   "backoff": {
+    "duration_s": 63.28875,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.005611834994852,
+    "first_correct_start_s": 6.5959237499995655,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 13
+   },
+   "follow": {
+    "duration_s": 63.28875,
+    "n_previews": 39,
+    "audio_encoded_s": 388.8000625,
+    "compute_s": 6.786073083005249,
+    "first_correct_start_s": 6.5965819170000035,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 37
+   }
+  },
+  {
+   "id": "hani_rifai_long_cut_00",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 43.816875,
+    "n_previews": 27,
+    "audio_encoded_s": 604.79975,
+    "compute_s": 8.86861325299651,
+    "first_correct_start_s": 1.7709025829986786,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 27
+   },
+   "backoff": {
+    "duration_s": 43.816875,
+    "n_previews": 12,
+    "audio_encoded_s": 174.7348125,
+    "compute_s": 3.0634659999977885,
+    "first_correct_start_s": 1.7693302080002469,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 12
+   },
+   "follow": {
+    "duration_s": 43.816875,
+    "n_previews": 27,
+    "audio_encoded_s": 243.6000625,
+    "compute_s": 4.522030040998288,
+    "first_correct_start_s": 1.7691145839995444,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 27
+   }
+  },
+  {
+   "id": "shuraym_long_05",
+   "category": "long",
+   "fixed": {
+    "duration_s": 62.374625,
+    "n_previews": 38,
+    "audio_encoded_s": 1185.5997499999999,
+    "compute_s": 17.881385373997546,
+    "first_correct_start_s": 3.3627672919985345,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 38
+   },
+   "backoff": {
+    "duration_s": 62.374625,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.676954874998046,
+    "first_correct_start_s": 3.3635688329988627,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 62.374625,
+    "n_previews": 38,
+    "audio_encoded_s": 353.60006250000004,
+    "compute_s": 6.393532125001002,
+    "first_correct_start_s": 3.3630594579983155,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 38
+   }
+  },
+  {
+   "id": "jibreel_long_cut_03",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 76.2223125,
+    "n_previews": 47,
+    "audio_encoded_s": 1804.7996875,
+    "compute_s": 25.39080529199964,
+    "first_correct_start_s": 1.7717597079987173,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 47
+   },
+   "backoff": {
+    "duration_s": 76.2223125,
+    "n_previews": 15,
+    "audio_encoded_s": 356.52887499999997,
+    "compute_s": 5.260321538995413,
+    "first_correct_start_s": 1.7711956660001307,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 15
+   },
+   "follow": {
+    "duration_s": 76.2223125,
+    "n_previews": 47,
+    "audio_encoded_s": 443.60012500000005,
+    "compute_s": 7.890113460995053,
+    "first_correct_start_s": 1.7705049159991177,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 47
+   }
+  },
+  {
+   "id": "budair_long_cut_03",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 61.3011875,
+    "n_previews": 38,
+    "audio_encoded_s": 1185.5997499999999,
+    "compute_s": 14.995486747007817,
+    "first_correct_start_s": 3.3851222080003938,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 38
+   },
+   "backoff": {
+    "duration_s": 61.3011875,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.459525042997484,
+    "first_correct_start_s": 3.38563712499963,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 61.3011875,
+    "n_previews": 38,
+    "audio_encoded_s": 353.60006250000004,
+    "compute_s": 6.431019539999397,
+    "first_correct_start_s": 3.3859612500011282,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 38
+   }
+  },
+  {
+   "id": "basfar_long_01",
+   "category": "long",
+   "fixed": {
+    "duration_s": 53.33875,
+    "n_previews": 33,
+    "audio_encoded_s": 897.59975,
+    "compute_s": 11.957592920000025,
+    "first_correct_start_s": 1.7518706669994573,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 33
+   },
+   "backoff": {
+    "duration_s": 53.33875,
+    "n_previews": 13,
+    "audio_encoded_s": 222.4185,
+    "compute_s": 3.485858455997004,
+    "first_correct_start_s": 1.752639249999993,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 13
+   },
+   "follow": {
+    "duration_s": 53.33875,
+    "n_previews": 33,
+    "audio_encoded_s": 303.60006250000004,
+    "compute_s": 5.520471125000768,
+    "first_correct_start_s": 1.7512731250004436,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 33
+   }
+  },
+  {
+   "id": "budair_long_cut_00",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 67.9576875,
+    "n_previews": 42,
+    "audio_encoded_s": 1444.79975,
+    "compute_s": 18.445952538988422,
+    "first_correct_start_s": 3.3799364159996914,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 42
+   },
+   "backoff": {
+    "duration_s": 67.9576875,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.255110498996146,
+    "first_correct_start_s": 3.380308457998763,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 67.9576875,
+    "n_previews": 42,
+    "audio_encoded_s": 393.60006250000004,
+    "compute_s": 7.19346024799961,
+    "first_correct_start_s": 3.3816556659996424,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 41
+   }
+  },
+  {
+   "id": "hani_rifai_long_05",
+   "category": "long",
+   "fixed": {
+    "duration_s": 27.9219375,
+    "n_previews": 17,
+    "audio_encoded_s": 244.79975,
+    "compute_s": 4.204838164001558,
+    "first_correct_start_s": 1.7513991669999087,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 17
+   },
+   "backoff": {
+    "duration_s": 27.9219375,
+    "n_previews": 10,
+    "audio_encoded_s": 106.0703125,
+    "compute_s": 2.1952187929964566,
+    "first_correct_start_s": 1.748992708998776,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 10
+   },
+   "follow": {
+    "duration_s": 27.9219375,
+    "n_previews": 17,
+    "audio_encoded_s": 143.6000625,
+    "compute_s": 2.8148137099960877,
+    "first_correct_start_s": 1.7483779579994008,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 17
+   }
+  },
+  {
+   "id": "maher_long_cut_01",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 67.0409375,
+    "n_previews": 41,
+    "audio_encoded_s": 1377.5997499999999,
+    "compute_s": 21.03517454199573,
+    "first_correct_start_s": 3.373579374999463,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 41
+   },
+   "backoff": {
+    "duration_s": 67.0409375,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.652823875994727,
+    "first_correct_start_s": 3.3733347079989473,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 67.0409375,
+    "n_previews": 41,
+    "audio_encoded_s": 383.60006250000004,
+    "compute_s": 6.999875873010751,
+    "first_correct_start_s": 3.3747129169998518,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 41
+   }
+  },
+  {
+   "id": "alafasy_long_05",
+   "category": "long",
+   "fixed": {
+    "duration_s": 42.3761875,
+    "n_previews": 26,
+    "audio_encoded_s": 561.59975,
+    "compute_s": 7.762414667995472,
+    "first_correct_start_s": 3.379015249999793,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 26
+   },
+   "backoff": {
+    "duration_s": 42.3761875,
+    "n_previews": 12,
+    "audio_encoded_s": 174.7348125,
+    "compute_s": 2.812648872999489,
+    "first_correct_start_s": 3.374513832998855,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 12
+   },
+   "follow": {
+    "duration_s": 42.3761875,
+    "n_previews": 26,
+    "audio_encoded_s": 233.6000625,
+    "compute_s": 4.378510458005621,
+    "first_correct_start_s": 3.376722500000324,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 26
+   }
+  },
+  {
+   "id": "dussary_long_cut_00",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 74.9985,
+    "n_previews": 46,
+    "audio_encoded_s": 1729.5997499999999,
+    "compute_s": 23.58962583399989,
+    "first_correct_start_s": 4.967923082999551,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 46
+   },
+   "backoff": {
+    "duration_s": 74.9985,
+    "n_previews": 15,
+    "audio_encoded_s": 356.52887499999997,
+    "compute_s": 5.292605167000147,
+    "first_correct_start_s": 4.964703958000246,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 15
+   },
+   "follow": {
+    "duration_s": 74.9985,
+    "n_previews": 46,
+    "audio_encoded_s": 433.60012500000005,
+    "compute_s": 7.525496584001303,
+    "first_correct_start_s": 4.965162291999878,
+    "previews_with_wrong_verse": 2,
+    "previews_with_answer": 46
+   }
+  },
+  {
+   "id": "alafasy_long_cut_03",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 62.972,
+    "n_previews": 39,
+    "audio_encoded_s": 1247.99975,
+    "compute_s": 14.677591955000025,
+    "first_correct_start_s": 3.3733847909999897,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 39
+   },
+   "backoff": {
+    "duration_s": 62.972,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.088284668001506,
+    "first_correct_start_s": 3.3745995420005785,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 62.972,
+    "n_previews": 39,
+    "audio_encoded_s": 363.60006250000004,
+    "compute_s": 6.39268899900344,
+    "first_correct_start_s": 3.372887542001263,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 39
+   }
+  },
+  {
+   "id": "hudhaify_long_01",
+   "category": "long",
+   "fixed": {
+    "duration_s": 51.0385,
+    "n_previews": 31,
+    "audio_encoded_s": 793.59975,
+    "compute_s": 10.1820837900068,
+    "first_correct_start_s": 3.35233895900019,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 30
+   },
+   "backoff": {
+    "duration_s": 51.0385,
+    "n_previews": 13,
+    "audio_encoded_s": 222.4185,
+    "compute_s": 3.53697916800229,
+    "first_correct_start_s": 3.352501417000167,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 12
+   },
+   "follow": {
+    "duration_s": 51.0385,
+    "n_previews": 31,
+    "audio_encoded_s": 283.60006250000004,
+    "compute_s": 4.999591789997794,
+    "first_correct_start_s": 3.3519060410009844,
+    "previews_with_wrong_verse": 0,
+    "previews_with_answer": 30
+   }
+  },
+  {
+   "id": "ayyoub_long_cut_01",
+   "category": "long_cut",
+   "fixed": {
+    "duration_s": 71.667625,
+    "n_previews": 44,
+    "audio_encoded_s": 1583.99975,
+    "compute_s": 21.300779499999408,
+    "first_correct_start_s": 3.376863874999981,
+    "previews_with_wrong_verse": 4,
+    "previews_with_answer": 44
+   },
+   "backoff": {
+    "duration_s": 71.667625,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.381734751001204,
+    "first_correct_start_s": 3.3758816660003506,
+    "previews_with_wrong_verse": 4,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 71.667625,
+    "n_previews": 44,
+    "audio_encoded_s": 445.2000625,
+    "compute_s": 7.648997457998121,
+    "first_correct_start_s": 3.3746194579991426,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 43
+   }
+  },
+  {
+   "id": "dussary_long_03",
+   "category": "long",
+   "fixed": {
+    "duration_s": 70.71375,
+    "n_previews": 44,
+    "audio_encoded_s": 1583.99975,
+    "compute_s": 21.22685083299075,
+    "first_correct_start_s": 3.376439249999021,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 44
+   },
+   "backoff": {
+    "duration_s": 70.71375,
+    "n_previews": 14,
+    "audio_encoded_s": 282.023125,
+    "compute_s": 4.245994959001109,
+    "first_correct_start_s": 3.3771158339997784,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 14
+   },
+   "follow": {
+    "duration_s": 70.71375,
+    "n_previews": 44,
+    "audio_encoded_s": 426.0000625,
+    "compute_s": 7.317036914002529,
+    "first_correct_start_s": 3.3761132080009704,
+    "previews_with_wrong_verse": 1,
+    "previews_with_answer": 43
+   }
+  }
+ ],
+ "summary": {
+  "fixed": {
+   "audio_encoded_per_audio_s": 19.31135484907485,
+   "compute_per_audio_s": 0.2780160809922986,
+   "median_first_correct_start_s": 3.364664875000199,
+   "sessions_with_correct_start": 40,
+   "previews": 1447,
+   "wrong_verse_preview_rate": 0.029085872576177285
+  },
+  "backoff": {
+   "audio_encoded_per_audio_s": 4.199156270786805,
+   "compute_per_audio_s": 0.07189804821180987,
+   "median_first_correct_start_s": 3.3655551454996386,
+   "sessions_with_correct_start": 40,
+   "previews": 531,
+   "wrong_verse_preview_rate": 0.07765151515151515
+  },
+  "follow": {
+   "audio_encoded_per_audio_s": 5.826722865257514,
+   "compute_per_audio_s": 0.10912527562937246,
+   "median_first_correct_start_s": 3.3663347914991393,
+   "sessions_with_correct_start": 40,
+   "previews": 1448,
+   "wrong_verse_preview_rate": 0.025069637883008356
+  }
+ },
+ "n_sessions": 40,
+ "mean_duration_s": 58.7225578125
+}

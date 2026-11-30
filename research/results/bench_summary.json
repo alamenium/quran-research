@@ -1,0 +1,267 @@
+{
+ "lite_fp32": {
+  "process_to_ready_s": 1.9799117080001452,
+  "process_to_first_answer_s": 2.1970665830012877,
+  "warm_median_s": 0.1494168749995879,
+  "warm_p95_s": 2.453086462799728,
+  "warm_mean_s": 0.5494805252099835,
+  "rtf_median": 0.021476552833031966,
+  "encoder_median_s": 0.096719082999698,
+  "decode_median_s": 0.04448016700007429,
+  "decode_p95_s": 0.9068871167015445,
+  "fallback_n": 30,
+  "fallback_decode_median_s": 0.37393114549922757,
+  "load_median_s": 0.0032577499987382907,
+  "peak_rss_mib": 3427.96875,
+  "model_mib": 436.93635082244873,
+  "site_packages_mib": 120.73306560516357,
+  "site_packages_top": [
+   [
+    "onnxruntime",
+    69.6
+   ],
+   [
+    "numpy",
+    32.6
+   ],
+   [
+    "librosa",
+    6.6
+   ],
+   [
+    "rapidfuzz",
+    4.3
+   ],
+   [
+    "sentencepiece",
+    3.4
+   ],
+   [
+    "_soundfile_data",
+    2.9
+   ],
+   [
+    "Levenshtein",
+    0.5
+   ],
+   [
+    "soxr",
+    0.4
+   ]
+  ],
+  "seq_acc": 0.9833333333333333,
+  "n": 120
+ },
+ "lite_int8m": {
+  "process_to_ready_s": 1.3306351250012085,
+  "process_to_first_answer_s": 1.4667761250002513,
+  "warm_median_s": 0.11699679199955426,
+  "warm_p95_s": 2.100086654199549,
+  "warm_mean_s": 0.4429974173529468,
+  "rtf_median": 0.015769861155545548,
+  "encoder_median_s": 0.059646290999808116,
+  "decode_median_s": 0.04631404199972167,
+  "decode_p95_s": 0.9139428038999525,
+  "fallback_n": 31,
+  "fallback_decode_median_s": 0.35068670900000143,
+  "load_median_s": 0.002854708000086248,
+  "peak_rss_mib": 2866.625,
+  "model_mib": 166.4580898284912,
+  "site_packages_mib": 120.73306560516357,
+  "site_packages_top": [
+   [
+    "onnxruntime",
+    69.6
+   ],
+   [
+    "numpy",
+    32.6
+   ],
+   [
+    "librosa",
+    6.6
+   ],
+   [
+    "rapidfuzz",
+    4.3
+   ],
+   [
+    "sentencepiece",
+    3.4
+   ],
+   [
+    "_soundfile_data",
+    2.9
+   ],
+   [
+    "Levenshtein",
+    0.5
+   ],
+   [
+    "soxr",
+    0.4
+   ]
+  ],
+  "seq_acc": 0.9833333333333333,
+  "n": 120
+ },
+ "lite_int8c": {
+  "process_to_ready_s": 1.3864249580001342,
+  "process_to_first_answer_s": 1.5772615830010182,
+  "warm_median_s": 0.1482662500002334,
+  "warm_p95_s": 2.3721326915996537,
+  "warm_mean_s": 0.5178651767899191,
+  "rtf_median": 0.019945481968586268,
+  "encoder_median_s": 0.08478554199973587,
+  "decode_median_s": 0.04394074999981967,
+  "decode_p95_s": 0.9011668708002604,
+  "fallback_n": 31,
+  "fallback_decode_median_s": 0.36006595800063224,
+  "load_median_s": 0.0026497079998080153,
+  "peak_rss_mib": 3068.296875,
+  "model_mib": 126.56657123565674,
+  "site_packages_mib": 120.73306560516357,
+  "site_packages_top": [
+   [
+    "onnxruntime",
+    69.6
+   ],
+   [
+    "numpy",
+    32.6
+   ],
+   [
+    "librosa",
+    6.6
+   ],
+   [
+    "rapidfuzz",
+    4.3
+   ],
+   [
+    "sentencepiece",
+    3.4
+   ],
+   [
+    "_soundfile_data",
+    2.9
+   ],
+   [
+    "Levenshtein",
+    0.5
+   ],
+   [
+    "soxr",
+    0.4
+   ]
+  ],
+  "seq_acc": 0.9833333333333333,
+  "n": 120
+ },
+ "nemo_original": {
+  "process_to_ready_s": 9.22719291699832,
+  "process_to_first_answer_s": 10.049407124999561,
+  "warm_median_s": 0.24646329199822503,
+  "warm_p95_s": 1.6990708413997693,
+  "warm_mean_s": 0.46595426258814965,
+  "rtf_median": 0.031000819201091198,
+  "encoder_median_s": 0.17573329200058652,
+  "decode_median_s": 0.05489079200015112,
+  "decode_p95_s": 0.3076258503002456,
+  "fallback_n": 13,
+  "fallback_decode_median_s": 0.12669337499937683,
+  "load_median_s": 0.003184667000823538,
+  "peak_rss_mib": 4575.109375,
+  "model_mib": 437.958984375,
+  "site_packages_mib": 1467.318169593811,
+  "site_packages_top": [
+   [
+    "torch",
+    406.0
+   ],
+   [
+    "pyarrow",
+    122.4
+   ],
+   [
+    "llvmlite",
+    112.4
+   ],
+   [
+    "transformers",
+    105.7
+   ],
+   [
+    "scipy",
+    96.5
+   ],
+   [
+    "sympy",
+    71.7
+   ],
+   [
+    "onnxruntime",
+    69.6
+   ],
+   [
+    "pandas",
+    67.1
+   ]
+  ],
+  "seq_acc": 0.8083333333333333,
+  "n": 120
+ },
+ "nemo_final": {
+  "process_to_ready_s": 8.711128499999177,
+  "process_to_first_answer_s": 9.472936250000203,
+  "warm_median_s": 0.2799370409993571,
+  "warm_p95_s": 1.789586454100572,
+  "warm_mean_s": 0.5365387968488162,
+  "rtf_median": 0.030704577431510435,
+  "encoder_median_s": 0.2237105000003794,
+  "decode_median_s": 0.046966750000137836,
+  "decode_p95_s": 0.4935283666996832,
+  "fallback_n": 30,
+  "fallback_decode_median_s": 0.21197374950043013,
+  "load_median_s": 0.004385666999951354,
+  "peak_rss_mib": 4845.75,
+  "model_mib": 437.958984375,
+  "site_packages_mib": 1467.318169593811,
+  "site_packages_top": [
+   [
+    "torch",
+    406.0
+   ],
+   [
+    "pyarrow",
+    122.4
+   ],
+   [
+    "llvmlite",
+    112.4
+   ],
+   [
+    "transformers",
+    105.7
+   ],
+   [
+    "scipy",
+    96.5
+   ],
+   [
+    "sympy",
+    71.7
+   ],
+   [
+    "onnxruntime",
+    69.6
+   ],
+   [
+    "pandas",
+    67.1
+   ]
+  ],
+  "seq_acc": 0.9833333333333333,
+  "n": 120
+ }
+}

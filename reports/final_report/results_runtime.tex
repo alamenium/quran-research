@@ -1,0 +1,30 @@
+\subsection{Size, memory and speed}
+Decoding alone, on the same cached frame scores in one thread (\DecN{} clips), took a median of \DecFinalMed~ms with the final decoder against \DecOrigMed~ms for the baseline, a mean of \DecFinalMean{} against \DecOrigMean~ms, and at most \DecFinalMax{} against \DecOrigMax~ms. Answers accepted at the text gate took \DecFinalText{} against \DecOrigText~ms. The agreement gate sent \DecFinalFb{} clips to acoustic rescoring against \DecOrigFb, so the 95th percentile rose from \DecOrigPnf{} to \DecFinalPnf~ms, while the slowest rescoring cases became faster (95th percentile among rescored clips \DecFinalFbPnf{} against \DecOrigFbPnf~ms).
+
+Table~\ref{tab:runtime} compares whole runtimes, from process start to answer. Whole-runtime latencies carry run-to-run noise: the same NeMo encoder had a median of \EncNemoOrig~ms in one run and \EncNemoFinal~ms in the other, which is why the decoder comparison above used a single process. The int8c export reduced the model file from \SizeNemoMiB{} to \SizeIntMiB~MiB, the imported libraries from \LibNemoMiB{} to \LibLiteMiB~MiB, and peak memory from \RssNemo{} to \RssLite~MiB; the first answer arrived after \FirstLite~s instead of \FirstNemo~s. Its warm median was \WarmLite~ms per clip against \WarmFinal~ms for the final decoder on NeMo, with an encoder median of \EncIntc~ms. Its 95th percentile was higher, \PninetyfiveLite{} against \PninetyfiveFinal~ms, because NumPy CTC is slower than PyTorch's on long passages with many candidates. The int8m export was the fastest (encoder \EncIntm~ms, warm median \WarmIntm~ms) at \SizeIntmMiB~MiB; quantised convolutions made int8c smaller but slower on this processor. Peak memory stayed near 3~GB for every ONNX runtime whatever the size of the weights, which points to the 90~s clips: the encoder's full-attention activations grow with the square of clip length. The NumPy CTC used by the ONNX runtimes gave the same answer as PyTorch's on all \ParityN{} clips checked. Over the full test corpora the int8c model's exact sequence accuracy was \IntcStress\% on stress-test and \IntcReg\% on the real recordings, against \NemoStress\% and \NemoReg\% with the NeMo checkpoint; int8m scored \IntmStress\% and \IntmReg\%.
+
+\input{tab_runtime.tex}
+
+\subsection{Answer verifier}
+The training data held \VerNTrain{} clips from development reciters, \VerNTrainErr{} of them wrong. Gradient boosting had the highest cross-validated average precision and was selected (Table~\ref{tab:verifier}); its tuned setting was learning rate \VerGBlr, depth \VerGBdepth, \VerGBiter{} iterations and L2 penalty \VerGBltwo. On the \VerNTest{} test clips (\VerNTestErr{} errors) it reached a ROC-AUC of \VerAUC{} and an average precision of \VerAP{}. Ranking by the decoder's CTC loss per token gave \BaseAUC{} and \BaseAP{}, and by the text-match score \TextBaseAUC. The random forest scored slightly higher on test ROC-AUC; logistic regression ranked well (ROC-AUC \VerLRAUC) but its average precision fell from \VerLRcvAP{} in cross-validation to \VerLRAP{} on test.
+
+\input{tab_verifier.tex}
+
+At the threshold fixed on cross-validation, the verifier let the app answer \VerCoverage\% of test clips. Among the shown answers the error rate was \VerErrShown\%, against \VerErrAll\% if every answer were shown; \VerCaught{} of \VerNTestErr{} errors were withheld, along with \VerWithheld{} correct answers. Fig.~\ref{fig:verifier}B shows the full trade-off \cite{geifman2017}: answering the 95\% of clips it trusts most, the verifier's error rate was \RiskNinetyFive\% against \RiskNinetyFiveBase\% when ranking by CTC loss. Most test errors came from the hard clips (\VerHardErr{} of \VerNTestErr), where ROC-AUC was \VerHardAUC{} and \VerCaughtHard{} errors were withheld. On the stress-test clips ROC-AUC was \VerStressAUC{} and \VerCaughtStress{} of \VerStressErr{} errors were withheld; on the real recordings it was \VerRealAUC, with \VerCaughtReal{} of only \VerRealErr{} errors withheld. Permutation importance (Fig.~\ref{fig:verifier}C) put the CTC margin to the best different answer first, then the CTC loss per token and the similarity between transcript and answer.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_verifier.pdf}
+\caption{Answer verifier on \VerNTest{} held-out clips (\VerNTestErr{} errors). (A) Average precision for the error class and ROC-AUC for the three tuned models and two single signals used alone. (B) Error rate among shown answers when the app answers only the clips each method trusts most. (C) Drop in test average precision (AP) when one feature is permuted (30 repeats; bars show one standard deviation), for the selected gradient-boosting model.}
+\label{fig:verifier}
+\end{figure*}
+
+\subsection{Live preview}
+Over \LiveN{} held-out long passages (mean \LiveDur~s), the current fixed policy encoded \LiveFixedEnc~s of audio per second recited, the backoff policy \LiveBackoffEnc~s and the follow policy \LiveFollowEnc~s (Fig.~\ref{fig:live}); compute per second recited was \LiveFixedCpu, \LiveBackoffCpu{} and \LiveFollowCpu~s. Fixed and follow each updated the preview \LiveFollowPerMin{} times per minute, backoff \LiveBackoffPerMin{} times. In every session and under every policy, a preview showed the correct first verse; the median time to that preview was \LiveFixedFirst~s for all three. Previews showing at least one verse outside the true passage were \LiveFixedWrong\% of answered previews under fixed, \LiveBackoffWrong\% under backoff and \LiveFollowWrong\% under follow.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_live.pdf}
+\caption{Live-preview policies on \LiveN{} held-out long passages: fixed (whole recording every 1.6~s, the current app), backoff (growing interval) and follow (find the passage, then send only recent audio). (A) Seconds of audio sent to the encoder per second of recitation. (B) Preview updates per minute of recitation. The median time to the first correct preview was \LiveFixedFirst~s under all three, and the final full pass is the same for all policies.}
+\label{fig:live}
+\end{figure}

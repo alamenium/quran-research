@@ -1,0 +1,175 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[journal,letterpaper]{IEEEtran}
+\usepackage{microtype,graphicx,booktabs,tabularx,amsmath,cite,balance,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={True Verse: Offline Quran Verse Identification with CTC Rescoring},
+            pdfauthor={Youssef Elkhayat}}
+\pagestyle{plain}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\cdirect}{\texttt{c2c-direct}}
+\newcommand{\pp}{percentage points}
+\input{metrics.tex}
+
+\begin{document}
+\title{True Verse: Offline Quran Verse Identification\\ with CTC Rescoring}
+\author{Youssef~Elkhayat%
+  \thanks{Youssef Elkhayat (student ID 226127953), Computer Engineering Department,
+  College of Engineering and Petroleum, Kuwait University. Final paper for
+  ENG-500 Data Science for Engineers, Fall 2026--2027. Instructor: Dr.\ Ameer Mohammed.}}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+A recording of Quran recitation can be difficult to locate from a speech transcript alone. Short verses can share words, and a single recording can contain several consecutive verses. This project builds a local system, \cdirect{}, that returns the chapter and verse number or verse range from a recording. It uses a pretrained Arabic FastConformer to generate frame-level scores. When the match from the greedy transcript is weak, it uses connectionist temporal classification (CTC) to score plausible Quran verses against the audio. On 53 clips from the upstream v1 corpus, the system achieved 99.2\% verse recall, 100\% precision, and 98.1\% exact ordered sequence accuracy (52/53). The upstream baseline achieved 95.6\%, 98.1\%, and 92.5\% (49/53), respectively. A separate experiment used \ClipCount{} recordings of 36 verses to compare three trained classifiers on reciters held out from model development. The validation-selected \SelectedModel{} achieved \SelectedFOne{}\% macro-F1 and \SelectedAccuracy{}\% accuracy on the 72 test clips. The full-Quran system runs on a laptop through a local browser interface. The evaluation covers verse identification and exact sequence recovery. It leaves phone deployment and pronunciation assessment for future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Quran recitation, automatic speech recognition, CTC, acoustic features, offline inference.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{ useful} recitation aid needs to answer a specific question: which verse is the reader reciting? The answer is an ordered reference such as \texttt{112:2--3}. A listener can then open the matching passage without typing Arabic or sending the recording to a remote speech service. A transcript error can still lead to the right reference if the remaining words distinguish the verse. The reverse also occurs: a plausible transcription of a short phrase may correspond to more than one place in the Quran.
+
+The project started with a broader proposal for streaming recognition and tajweed-aware feedback on phones. The work reported here focuses on a smaller engineering question that can be tested with the available recordings and local hardware. Can a recogniser use the acoustic evidence that remains after greedy decoding to improve the exact verse or verse range it returns? A separate supervised experiment asks how far compact audio features can go when the same set of verses is read by unfamiliar reciters. The two experiments have different output spaces and scoring protocols.
+
+The upstream Offline Tarteel project, now called Tilawa, supplies the reference implementation and its evaluation corpora \cite{tilawa}. This project uses the upstream text processing, Quran lookup and benchmark conventions, and an existing NVIDIA Arabic model \cite{nvidia_ar}. Its contribution is the CTC candidate scoring policy, its evaluation against the upstream baseline, and its integration into a local app. The pretrained speech model was reused without updating its weights.
+
+\section{Data Acquisition}
+\subsection{Canonical references and audio sources}
+The reference table contains 6,236 ayahs in 114 surahs. Each entry has a numeric surah and ayah, a display form in Uthmani Arabic, and a cleaned string for matching. The local table is byte-identical to the copy under the upstream checkout. The upstream acquisition script points to the Al Quran Cloud Uthmani edition \cite{alquran,tilawa}. Audio comes from professional verse files on EveryAyah \cite{everyayah} and from the upstream evaluation manifests. Those manifests also use RetaSy, a crowdsourced dataset with recitation quality annotations \cite{retasy}, and TLOG in v3 \cite{tlog}.
+
+\begin{table}[!t]
+\caption{Corpora and their roles. Counts are clips, so a multi-verse clip still counts once.}
+\label{tab:corpora}
+\centering
+\begin{tabularx}{\linewidth}{@{}lrX@{}}
+\toprule
+Corpus & Clips & Role and provenance \\
+\midrule
+Upstream v1 & 53 & Paired comparison. 23 EveryAyah, 28 RetaSy, 2 local recordings. \\
+Upstream v2 & 43 & Archived c2c-direct run. 17 EveryAyah and 26 RetaSy. \\
+Upstream v3 & 256 & Archived c2c-direct run. 174 EveryAyah, 80 TLOG, 2 local recordings. \\
+Mixed & 100 & Saved paired comparison. 50 selected RetaSy and 50 professional clips. \\
+Personal & 193 & Saved paired comparison on selected RetaSy recordings. \\
+Neana & 231 & Single-reciter reference collection and source of candidate verse IDs for the supervised study. \\
+Supervised subset & \ClipCount & 36 verse IDs, each recorded by six professional reciters. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each evaluation manifest links a local file to an ordered list of verse IDs. Some v1 examples contain a range of verses. One row also supplies an accepted alternative because the recited text can correspond to two locations. For the supervised study, the notebook takes 12 verse IDs from each of the short, medium and long categories in the Neana manifest, using seed 42. The categories are the manifest's labels. Every verse is represented once per reciter. This balances the labels and makes the reciter split interpretable, while limiting the study to 36 of the 6,236 available classes.
+
+NVIDIA identifies the acoustic checkpoint as CC BY 4.0 on its model card \cite{nvidia_ar}. The audio hosts and Quran text provider are credited separately. I could not verify a single redistribution licence covering these recordings and the inherited text table. The report package therefore contains the analysis, references and source identifiers. The notebook reads local recordings or fetches missing public EveryAyah files from their source. The two private clips stay in the local evaluation directory.
+
+\section{Preprocessing and Feature Extraction}
+\subsection{Text and metadata}
+The notebook checks required fields for missing values and verifies uniqueness of the surah--ayah key. A repeated Arabic string is retained under each of its locations. There are \RepeatedRows{} rows whose stored cleaned text occurs more than once. The retrieval code strips vowel marks and elongation marks, normalises forms of alif and selected other letters, and collapses whitespace. It also strips the leading byte-order mark found in the first cleaned entry. The app displays the original Uthmani text. Normalised lookup strings are unsuitable for judging articulation.
+
+The supplementary personal sample builder retains RetaSy clips marked correct. It allows Hafs and unlabelled readings and skips other named readings, missing text, missing audio and decode failures. It first resolves a reference by exact normalised text. Its fallback is a Levenshtein-ratio match of at least 0.80 \cite{retasy}. The 0.80 threshold here concerns dataset labelling and is separate from the inference threshold. Repeated text can leave the assigned location ambiguous. The training experiment uses professional filenames and the manifest to obtain labels without that fuzzy labelling step.
+
+\subsection{Audio and numeric features}
+All inputs are decoded to mono, 16\,kHz and \texttt{float32}. The notebook checks finite, non-silent samples and rejects invalid audio rather than imputing a waveform. It checks clip identifiers within each reciter and SHA-256 hashes across the study. This detects byte-identical files. Re-encoded copies would require an acoustic duplicate test. The final supervised matrix contains one row per clip and 161 numeric features.
+
+The feature extractor estimates 20 mel-frequency cepstral coefficients (MFCCs) using a 512-sample FFT, 160-sample hops and 40 mel filters \cite{mfcc}. It computes the mean and standard deviation of each coefficient over the whole signal and over each of three equal blocks of frames. This yields 160 values. A final feature is \(\log(1+d)\), where \(d\) is the clip duration in seconds. The early, middle and late summaries retain coarse order while fixing the input dimension. Root mean square (RMS) amplitude and reference word count are used for descriptive analysis only. Classifiers see neither the path nor the reciter label. The SVM and kNN pipelines fit a standard scaler on each training fold. The tree ensemble uses the original feature scales.
+
+\section{Exploratory Data Analysis}
+Clip duration ranges from \DurationMin{} to \DurationMax{} seconds, with a median of \DurationMedian{}. Figure~\ref{fig:eda} shows the distribution and the relation between reference word count and recording duration. The rank correlation is \DurationRho{} when each verse contributes one point, using its median duration across renditions. This describes the selected verses without treating the six recordings of the same reference as six independent text lengths. Amplitude varies across recordings, so the notebook inspects it for data quality and omits it as a separate feature.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{eda.pdf}
+\caption{Exploratory analysis of the supervised subset. Category labels are inherited from the Neana manifest and kept constant across renditions. Each point in panel C represents one recording.}
+\label{fig:eda}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Duration in seconds by manifest category.}
+\label{tab:duration}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Category & Clips & Min. & Median & Max. \\
+\midrule
+\DurationRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+Duration was included as a coarse cue to utterance length. The spread across renditions at the same word count illustrates its limits. Recitation tempo and pauses can change duration without changing the verse ID. The figure describes all 216 clips. Model selection uses only the development scores described below.
+
+\section{Modelling and Evaluation}
+\subsection{Supervised comparison and tuning}
+The training split contains Alafasy, Husary and Sudais (108 clips). Minshawy is the validation reciter (36 clips). The test set contains Abdul Basit and Neana (72 clips). Each split contains all 36 target verses, and the reciter identities are disjoint. The split therefore checks transfer to these two voices within the chosen verse vocabulary. It does not test transfer to entirely new verse classes.
+
+Each of three algorithms is fitted on the training clips and tuned by exhaustive grid search on the validation reciter \cite{grid}. The k-nearest neighbours model makes a local vote in standardised feature space. The RBF support vector machine can represent nonlinear separation through a distance-based kernel. The random forest averages trees that can learn interactions between duration and MFCC summaries. The grid in Table~\ref{tab:grid} is evaluated with macro-F1, giving every verse class the same weight. The best setting for each family is refitted on the four development reciters before it is scored on the test clips. The validation ranking also determines which family receives the feature sensitivity analysis.
+
+\begin{table}[!t]
+\caption{Hyperparameter grid for the supervised study. The forest uses 200 trees.}
+\label{tab:grid}
+\centering
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+Algorithm & Settings evaluated & Fits \\
+\midrule
+kNN & \(k\in\{1,3,5,7\}\), uniform or distance-weighted vote & 8 \\
+RBF SVM & \(C\in\{0.1,1,10,100\}\), \(\gamma\in\{\mathrm{scale},0.01,0.1\}\) & 12 \\
+Random forest & Depth \(5,12\) or unlimited, feature candidates \(\sqrt p\) or \(0.5p\) & 6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Full-Quran verse and span retrieval}
+The local recognition method uses NVIDIA's pretrained Arabic FastConformer hybrid model \cite{rekesh2023,nvidia_ar}. The upstream baseline uses the CTC decoder to produce a transcript and matches it to the canonical table with text similarity and span handling \cite{tilawa}. The comparison runner calls the prediction interface for each implementation on the same clip paths. It launches each implementation in a separate process to avoid collisions between their shared modules.
+
+\begin{center}
+\footnotesize Audio \(\rightarrow\) CTC frames \(\rightarrow\) Greedy transcript\\[2pt]
+\(\rightarrow\) Verse candidates \(\rightarrow\) Text match or CTC rescoring\\[2pt]
+\(\rightarrow\) Verse IDs
+\end{center}
+
+For \cdirect{}, a greedy CTC decode collapses repeated tokens and removes the blank token. Normalised text retrieves single verses and contiguous candidate spans of up to six verses. A best text score of at least 0.80 is accepted. Below that threshold, candidates are converted to the model's token IDs and scored against the original frame distribution. The CTC objective sums over possible frame alignments that collapse to the target string \cite{graves2006}. With input \(x\), target tokens \(z\), span length \(m\), and a set of feasible paths \(\mathcal{A}(z)\), the reranker uses
+\begin{equation}
+  S(z,m) =
+  \frac{\log\!\left(\sum_{\pi\in\mathcal{A}(z)}
+       \prod_t p(\pi_t \mid x)\right)}{|z|}
+  -0.05(m-1).
+\end{equation}
+The token count normalises the CTC log probability. The span penalty slightly favours shorter candidates when their per-token scores are otherwise comparable. The implementation screens targets by the conservative condition \(2|z|+1\leq T\), where \(T\) is the number of frames, and falls back to the text match when no reranked candidate is available. This is a candidate search. A reference missed by the shortlist cannot be recovered by rescoring.
+
+An earlier embedding prototype averaged framewise CTC outputs into a clip vector and used nearest-neighbour search against reference recordings. Pooling lets the prototype compare clips without a decoded transcript, but discards the order needed to distinguish many multi-verse spans. The iteration used different prototype configurations across runs. For that reason, its archived scores are kept separate from the paired comparison in this report.
+
+\subsection{Scoring}
+In the supervised study, accuracy counts correct single-class predictions. Macro-precision, macro-recall and macro-F1 average the corresponding per-class quantities over the 36 verses. No test result is used to choose hyperparameters. The feature sensitivity analysis shuffles a block of feature columns jointly across test rows 40 times and recomputes macro-F1. The change is a measure of predictive dependence under that perturbation \cite{permutation}.
+
+The full-Quran scorer expands a predicted span into verse IDs and greedily matches expected IDs in relative order. Each clip contributes a recall fraction (ordered hits divided by expected IDs), a precision fraction (ordered hits divided by emitted IDs), an exact-set indicator and an exact-sequence indicator. A missing prediction for a labelled clip scores zero. An explicit alternative sequence takes precedence when emitted exactly. Reported values are averages over clips. For a clip labelled \texttt{112:2--3}, emitting only \texttt{112:2} yields 50\% recall and 100\% precision, with zero exact sequence accuracy. These quantities measure verse retrieval.
+
+\section{Results and Discussion}
+\input{results.tex}
+
+\section{Conclusion}
+CTC rescoring improved exact ordered sequence recovery on the paired v1, mixed and personal comparisons. On v1, it recovered three clips that the baseline missed, and both systems missed one. The supervised study showed how much performance remained when a compact frame summary was trained and tuned on other reciters. Its held-out scores apply to 36 known verses, so the trained classifiers are useful as controlled baselines for audio features. The local application uses the full-Quran retrieval system to provide verse IDs and their Arabic text.
+
+Two gaps define the next evaluation. In continuous recitation, a test should measure the time to a stable identification, revisions of provisional spans, and failures at verse boundaries. Pronunciation assessment needs recordings labelled at the level of the relevant tajweed rules, along with reference timing and a scoring protocol. A separate measurement on the target phone would be needed to establish runtime latency and package size.
+
+\section*{AI use disclosure}
+OpenAI Codex assisted with organising and drafting this report, checking claims against sources and repository artifacts, writing and executing the supplementary notebook, typesetting the LaTeX, and editing the prose. The project code, data and earlier benchmark records are attributed where used. Public references were checked separately for identity, metadata and support for the associated claims.
+
+\balance
+\appendix[Reproduction]
+The implementation is available in the \href{https://github.com/alamenium/quran-research}{\texttt{quran-research}} repository. The accompanying notebook, \nolinkurl{c2c_direct_analysis.ipynb}, follows the five course phases and includes executed outputs. Run it in a Python~3.11 kernel with NumPy, pandas, librosa~0.11, Matplotlib~3.10, and scikit-learn~1.8. The notebook regenerates the EDA and comparison figures, a CSV of the selected references and audio hashes, and the machine-readable results. It reads the Neana evaluation set in the repository and uses a local cache for the remaining public audio. An initial download may be needed when the cache is empty.
+
+To rerun the matched benchmark, place the upstream checkout and corpora in \nolinkurl{yazin/} and use the pretrained checkpoint configured in the repository. The two following commands start from the repository root.
+{\footnotesize
+\begin{verbatim}
+./.venv/bin/python compare/run_comparison.py \
+    --tests v1
+HOST=127.0.0.1 PORT=8080 ./.venv/bin/python \
+    deploy/app/server.py
+\end{verbatim}
+}
+The second command starts the local web app at \url{http://localhost:8080} using the checkpoint \nolinkurl{deploy/app/model/model.nemo}. The paired results for v1, mixed100 and personal193 are in \nolinkurl{compare/}, each in a \nolinkurl{results_*_seed0.json} file. The archived v2 and v3 figures come from the repository's May 2026 implementation report.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

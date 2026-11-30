@@ -1,0 +1,48 @@
+# c2c-direct local setup
+
+The local project name is **c2c-direct**. It is not `ayahquest` and does not require Cloud Run.
+
+## Already working locally
+
+- Web app: `http://localhost:8080`
+- Model: `deploy/app/model/model.nemo`
+- Voice-to-ayah: runs entirely on this Mac after startup
+- Benchmarks: `.venv` plus the local `yazin/` baseline checkout
+- No internet is required for normal recording-to-ayah inference.
+
+## Downloading now
+
+The optional 20-reciter EveryAyah corpus is being downloaded to `data/reciters/`.
+It is about 25 GB, is git-ignored, and is only needed for professional-reciter comparisons and embedding-retrieval experiments. The recorder web app does not require it.
+
+The downloader resumes safely after interruption:
+
+```bash
+./.venv/bin/python tools/download_reciters.py
+```
+
+## Start the local web app
+
+```bash
+cd deploy/app
+PORT=8080 ../../.venv/bin/python server.py
+```
+
+Then open `http://localhost:8080`.
+
+## Run the v1 comparison
+
+```bash
+./.venv/bin/python compare/run_comparison.py --tests v1
+```
+
+## Run a professional-reciter comparison after the download completes
+
+```bash
+./.venv/bin/python compare/build_mixed_corpus.py --professional 100
+./.venv/bin/python compare/run_comparison.py --tests pro100
+```
+
+## No cloud steps
+
+There are no required Google Cloud, Docker, Cloud Run, or Artifact Registry steps for the local workflow.

@@ -1,0 +1,602 @@
+[
+ {
+  "id": "ea_alafasy_006075",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_alafasy_006075.mp3"
+ },
+ {
+  "id": "ea_alafasy_056058",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_alafasy_056058.mp3"
+ },
+ {
+  "id": "ea_husary_025042",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_husary_025042.mp3"
+ },
+ {
+  "id": "retasy_v2_024",
+  "corpus": "v2",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v2/retasy_v2_024.wav"
+ },
+ {
+  "id": "ea_017023",
+  "corpus": "v2",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v2/ea_017023.mp3"
+ },
+ {
+  "id": "tlog_m057_010_052",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_m057_010_052.wav"
+ },
+ {
+  "id": "ea_husary_005003",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_husary_005003.mp3"
+ },
+ {
+  "id": "ea_alafasy_007005",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_alafasy_007005.mp3"
+ },
+ {
+  "id": "ea_039053",
+  "corpus": "v2",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v2/ea_039053.mp3"
+ },
+ {
+  "id": "tlog_m042_010_042",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_m042_010_042.wav"
+ },
+ {
+  "id": "ea_alafasy_021070",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_alafasy_021070.mp3"
+ },
+ {
+  "id": "retasy_v2_019",
+  "corpus": "v2",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v2/retasy_v2_019.wav"
+ },
+ {
+  "id": "ea_husary_002177",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_husary_002177.mp3"
+ },
+ {
+  "id": "tlog_m005_106_001",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_m005_106_001.wav"
+ },
+ {
+  "id": "ea_husary_002061",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_husary_002061.mp3"
+ },
+ {
+  "id": "ea_005006",
+  "corpus": "v2",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v2/ea_005006.mp3"
+ },
+ {
+  "id": "ea_alafasy_037153",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_alafasy_037153.mp3"
+ },
+ {
+  "id": "ea_husary_003008",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_husary_003008.mp3"
+ },
+ {
+  "id": "tlog_l005_010_107",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_l005_010_107.wav"
+ },
+ {
+  "id": "tlog_m000_100_001",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_m000_100_001.wav"
+ },
+ {
+  "id": "ea_021087",
+  "corpus": "v2",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v2/ea_021087.mp3"
+ },
+ {
+  "id": "tlog_l012_010_013",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_l012_010_013.wav"
+ },
+ {
+  "id": "ea_alafasy_multi_053_001_005",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_alafasy_multi_053_001_005.wav"
+ },
+ {
+  "id": "ea_husary_101002",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_husary_101002.mp3"
+ },
+ {
+  "id": "ea_003026",
+  "corpus": "v2",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v2/ea_003026.mp3"
+ },
+ {
+  "id": "tlog_l018_010_018",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_l018_010_018.wav"
+ },
+ {
+  "id": "ea_alafasy_005077",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_alafasy_005077.mp3"
+ },
+ {
+  "id": "retasy_v2_025",
+  "corpus": "v2",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v2/retasy_v2_025.wav"
+ },
+ {
+  "id": "ea_alafasy_080029",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_alafasy_080029.mp3"
+ },
+ {
+  "id": "retasy_v2_023",
+  "corpus": "v2",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v2/retasy_v2_023.wav"
+ },
+ {
+  "id": "tlog_l008_010_011",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_l008_010_011.wav"
+ },
+ {
+  "id": "ea_husary_multi_077_001_007",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_husary_multi_077_001_007.wav"
+ },
+ {
+  "id": "ea_husary_015002",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_husary_015002.mp3"
+ },
+ {
+  "id": "ea_alafasy_multi_095_001_005",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_alafasy_multi_095_001_005.wav"
+ },
+ {
+  "id": "tlog_m059_010_053",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_m059_010_053.wav"
+ },
+ {
+  "id": "ea_husary_multi_029_045_049",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_husary_multi_029_045_049.wav"
+ },
+ {
+  "id": "tlog_l015_010_015",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_l015_010_015.wav"
+ },
+ {
+  "id": "ea_alafasy_018069",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_alafasy_018069.mp3"
+ },
+ {
+  "id": "tlog_l009_010_011",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/tlog_l009_010_011.wav"
+ },
+ {
+  "id": "ea_husary_088014",
+  "corpus": "v3",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/yazin/benchmark/test_corpus_v3/ea_husary_088014.mp3"
+ },
+ {
+  "id": "personal_026_001004",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_026_001004.wav"
+ },
+ {
+  "id": "personal_148_001002",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_148_001002.wav"
+ },
+ {
+  "id": "personal_146_001001",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_146_001001.wav"
+ },
+ {
+  "id": "personal_163_001001",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_163_001001.wav"
+ },
+ {
+  "id": "personal_048_114006",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_048_114006.wav"
+ },
+ {
+  "id": "personal_095_001001",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_095_001001.wav"
+ },
+ {
+  "id": "personal_024_001001",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_024_001001.wav"
+ },
+ {
+  "id": "personal_140_001002",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_140_001002.wav"
+ },
+ {
+  "id": "personal_182_112003",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_182_112003.wav"
+ },
+ {
+  "id": "personal_016_109006",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_016_109006.wav"
+ },
+ {
+  "id": "personal_144_001001",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_144_001001.wav"
+ },
+ {
+  "id": "personal_015_001004",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_015_001004.wav"
+ },
+ {
+  "id": "personal_158_001004",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_158_001004.wav"
+ },
+ {
+  "id": "personal_052_103003",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_052_103003.wav"
+ },
+ {
+  "id": "personal_127_001006",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_127_001006.wav"
+ },
+ {
+  "id": "personal_174_001006",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_174_001006.wav"
+ },
+ {
+  "id": "personal_136_103002",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_136_103002.wav"
+ },
+ {
+  "id": "personal_109_001003",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_109_001003.wav"
+ },
+ {
+  "id": "personal_080_001003",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_080_001003.wav"
+ },
+ {
+  "id": "personal_119_001004",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_119_001004.wav"
+ },
+ {
+  "id": "personal_149_001002",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_149_001002.wav"
+ },
+ {
+  "id": "personal_116_108003",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_116_108003.wav"
+ },
+ {
+  "id": "personal_092_110003",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_092_110003.wav"
+ },
+ {
+  "id": "personal_076_109005",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_076_109005.wav"
+ },
+ {
+  "id": "personal_063_001006",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_063_001006.wav"
+ },
+ {
+  "id": "personal_046_112002",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_046_112002.wav"
+ },
+ {
+  "id": "personal_062_103002",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_062_103002.wav"
+ },
+ {
+  "id": "personal_020_112004",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_020_112004.wav"
+ },
+ {
+  "id": "personal_147_001005",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_147_001005.wav"
+ },
+ {
+  "id": "personal_169_114005",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_169_114005.wav"
+ },
+ {
+  "id": "personal_134_001005",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_134_001005.wav"
+ },
+ {
+  "id": "personal_126_001002",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_126_001002.wav"
+ },
+ {
+  "id": "personal_087_114002",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_087_114002.wav"
+ },
+ {
+  "id": "personal_114_001004",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_114_001004.wav"
+ },
+ {
+  "id": "personal_073_001001",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_073_001001.wav"
+ },
+ {
+  "id": "personal_155_001006",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_155_001006.wav"
+ },
+ {
+  "id": "personal_018_001005",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_018_001005.wav"
+ },
+ {
+  "id": "personal_030_001004",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_030_001004.wav"
+ },
+ {
+  "id": "personal_131_001004",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_131_001004.wav"
+ },
+ {
+  "id": "personal_107_001002",
+  "corpus": "personal193",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/compare/corpus_personal_193/personal_107_001002.wav"
+ },
+ {
+  "id": "basfar_single_02",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/basfar_single_02.wav"
+ },
+ {
+  "id": "hudhaify_single_07",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/hudhaify_single_07.wav"
+ },
+ {
+  "id": "ayyoub_single_08",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/ayyoub_single_08.wav"
+ },
+ {
+  "id": "minshawy_single_05",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/minshawy_single_05.wav"
+ },
+ {
+  "id": "maher_single_07",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/maher_single_07.wav"
+ },
+ {
+  "id": "ajamy_single_00",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/ajamy_single_00.wav"
+ },
+ {
+  "id": "ajamy_single_09",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/ajamy_single_09.wav"
+ },
+ {
+  "id": "shuraym_single_02",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/shuraym_single_02.wav"
+ },
+ {
+  "id": "minshawy_degraded_01",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/minshawy_degraded_01.wav"
+ },
+ {
+  "id": "dussary_degraded_04",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/dussary_degraded_04.wav"
+ },
+ {
+  "id": "hani_rifai_degraded_01",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/hani_rifai_degraded_01.wav"
+ },
+ {
+  "id": "shuraym_degraded_04",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/shuraym_degraded_04.wav"
+ },
+ {
+  "id": "hani_rifai_degraded_02",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/hani_rifai_degraded_02.wav"
+ },
+ {
+  "id": "minshawy_degraded_04",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/minshawy_degraded_04.wav"
+ },
+ {
+  "id": "maher_degraded_03",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/maher_degraded_03.wav"
+ },
+ {
+  "id": "minshawy_degraded_02",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/minshawy_degraded_02.wav"
+ },
+ {
+  "id": "jibreel_boundary_08",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/jibreel_boundary_08.wav"
+ },
+ {
+  "id": "ajamy_boundary_05",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/ajamy_boundary_05.wav"
+ },
+ {
+  "id": "ajamy_boundary_11",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/ajamy_boundary_11.wav"
+ },
+ {
+  "id": "budair_boundary_09",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/budair_boundary_09.wav"
+ },
+ {
+  "id": "maher_boundary_01",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/maher_boundary_01.wav"
+ },
+ {
+  "id": "shuraym_boundary_10",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/shuraym_boundary_10.wav"
+ },
+ {
+  "id": "shuraym_boundary_02",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/shuraym_boundary_02.wav"
+ },
+ {
+  "id": "ajamy_boundary_04",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/ajamy_boundary_04.wav"
+ },
+ {
+  "id": "ajamy_long_01",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/ajamy_long_01.wav"
+ },
+ {
+  "id": "shuraym_long_05",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/shuraym_long_05.wav"
+ },
+ {
+  "id": "dussary_long_03",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/dussary_long_03.wav"
+ },
+ {
+  "id": "neana_long_04",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/neana_long_04.wav"
+ },
+ {
+  "id": "minshawy_long_01",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/minshawy_long_01.wav"
+ },
+ {
+  "id": "shuraym_long_03",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/shuraym_long_03.wav"
+ },
+ {
+  "id": "jibreel_long_03",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/jibreel_long_03.wav"
+ },
+ {
+  "id": "dussary_long_00",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/dussary_long_00.wav"
+ },
+ {
+  "id": "matroud_long_cut_01",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/matroud_long_cut_01.wav"
+ },
+ {
+  "id": "dussary_long_cut_00",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/dussary_long_cut_00.wav"
+ },
+ {
+  "id": "shuraym_long_cut_00",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/shuraym_long_cut_00.wav"
+ },
+ {
+  "id": "maher_long_cut_02",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/maher_long_cut_02.wav"
+ },
+ {
+  "id": "budair_long_cut_02",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/budair_long_cut_02.wav"
+ },
+ {
+  "id": "abdul_basit_long_cut_01",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/abdul_basit_long_cut_01.wav"
+ },
+ {
+  "id": "hani_rifai_long_cut_01",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/hani_rifai_long_cut_01.wav"
+ },
+ {
+  "id": "neana_long_cut_03",
+  "corpus": "stress_test",
+  "path": "/Volumes/MacDrive/OffloadedFromMainDrive/alamenium/2026-06-18/Downloads/quran-research/research/corpora/stress_test/neana_long_cut_03.wav"
+ }
+]

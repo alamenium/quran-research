@@ -1,0 +1,20 @@
+{
+ "tokenizer_mismatches": 0,
+ "corpora": {
+  "neana": {
+   "identical": 231,
+   "different": 0,
+   "diffs": []
+  },
+  "personal193": {
+   "identical": 193,
+   "different": 0,
+   "diffs": []
+  },
+  "mixed100": {
+   "identical": 100,
+   "different": 0,
+   "diffs": []
+  }
+ }
+}

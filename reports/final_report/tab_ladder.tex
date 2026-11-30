@@ -1,0 +1,26 @@
+\begin{table}[!t]
+\caption{Exact sequence accuracy (\%) as the changes are added in order. Tuning data were used to choose between alternatives; test data were decoded once, after the final configuration was fixed. Real: v2, v3, Neana and Personal pooled. The last row also counts an answer whose words are identical to the label's.}
+\label{tab:ladder}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Tuning} & \multicolumn{2}{c}{Test} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & Stress & v1 & Stress & Real \\
+Configuration & (188) & (53) & (570) & (723) \\
+\midrule
+Baseline (\cdirect{}) & 65.4 & 98.1 & 61.2 & 95.4 \\
++ gate before candidates & 65.4 & 98.1 & 61.2 & 95.4 \\
++ exact CTC length rule & 65.4 & 98.1 & 61.4 & 95.4 \\
++ unspoken marks removed & 66.5 & 98.1 & 61.8 & 95.6 \\
++ model-spelling CTC & 58.5 & 98.1 & 57.0 & 95.7 \\
++ word-position passages & 81.4 & 98.1 & 80.5 & 95.7 \\
++ aligner must agree & 97.9 & 98.1 & 98.1 & 95.9 \\
++ lean candidates (final) & 97.9 & 98.1 & 98.1 & 95.9 \\
+\addlinespace
+Final, identical text allowed & 97.9 & 98.1 & 98.1 & 98.6 \\
+\bottomrule
+\end{tabular*}
+\end{table}

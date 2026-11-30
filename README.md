@@ -2,7 +2,7 @@
 
 you recite a verse, it tells you which one (surah:ayah, like 2:255). runs on cpu, under a second.
 
-live demo: https://c2c-direct-950188810770.me-central1.run.app (tap mic, recite, done)
+local app: http://localhost:8080 (tap mic, recite, done)
 
 c2c-direct is built on top of Yazin's work.
 heads up: the `yazin/` folder is NOT ours. its the upstream offline-tarteel repo (https://github.com/yazinsai/offline-tarteel), we just keep it around to reproduce its baseline and compare. our code never imports it. its git-ignored.
@@ -31,13 +31,13 @@ baseline we had to beat (nvidia-fastconformer): ~95% recall, 0.7s, 115mb. we bea
 ├── benchmark/               scorer + runner + the Neana test set (231 verses)
 ├── compare/                 us vs the baseline, head to head
 ├── tools/                   download_reciters.py (the 20 reciter dataset)
-├── deploy/                  the web app on cloud run (see deploy/README.md)
+├── deploy/                  the local web app (see deploy/README.md)
 ├── data/                    quran.json, vocab.json, reciters/ (git-ignored, 25gb)
 ├── reports/                 the pdf
 └── yazin/                   upstream repo (git-ignored, not ours)
 ```
 
-two readmes only: this one, and `deploy/README.md` for the web service.
+two readmes only: this one, and `deploy/README.md` for the local web service.
 
 ## setup
 
@@ -119,13 +119,11 @@ run it locally:
 
 ```bash
 cd deploy/app
-# server needs the model baked in, copy it from the hf cache once:
-cp ~/.cache/huggingface/hub/models--nvidia--stt_ar_fastconformer_*/snapshots/*/*.nemo model/model.nemo
-PORT=8099 ../../.venv/bin/python server.py
-# go to http://localhost:8099
+PORT=8080 ../../.venv/bin/python server.py
+# go to http://localhost:8080
 ```
 
-endpoints: `GET /` (the ui), `POST /identify` (audio in, verse json out), `GET /health`. for rebuilding + redeploying to cloud run see `deploy/README.md`.
+endpoints: `GET /` (the ui), `POST /identify` (audio in, verse json out), `GET /health`. `deploy/app/model/model.nemo` is already present locally, so no network connection is required for normal identification.
 
 ## how c2c-direct actually works
 

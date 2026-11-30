@@ -1,0 +1,232 @@
+[reciters] start, free=237.7GB, 20 reciters
+[alafasy] reused 0 existing files (hardlink)
+[alafasy] complete (6236); skip
+[husary] reused 0 existing files (hardlink)
+[husary] Husary_128kbps: 1438/6236 present, downloading rest...
+  [husary] 1000/6236 ok=0 skip=1000 fail=0 free=237.7GB
+  [husary] 2000/6236 ok=549 skip=1451 fail=0 free=237.5GB
+  [husary] 3000/6236 ok=1549 skip=1451 fail=0 free=236.2GB
+  [husary] 4000/6236 ok=2549 skip=1451 fail=0 free=235.8GB
+  [husary] 5000/6236 ok=3549 skip=1451 fail=0 free=235.3GB
+  [husary] 6000/6236 ok=4549 skip=1451 fail=0 free=235.0GB
+[husary] DONE ok=4785 skip=1451 fail=0 in 25.5min free=235.0GB
+[abdul_basit] Abdul_Basit_Murattal_64kbps: 0/6236 present, downloading rest...
+  [abdul_basit] 1000/6236 ok=1000 skip=0 fail=0 free=234.7GB
+  [abdul_basit] 2000/6236 ok=2000 skip=0 fail=0 free=234.6GB
+  [abdul_basit] 3000/6236 ok=3000 skip=0 fail=0 free=234.4GB
+  [abdul_basit] 4000/6236 ok=4000 skip=0 fail=0 free=234.3GB
+  [abdul_basit] 5000/6236 ok=5000 skip=0 fail=0 free=234.1GB
+  [abdul_basit] 6000/6236 ok=6000 skip=0 fail=0 free=234.1GB
+[abdul_basit] DONE ok=6236 skip=0 fail=0 in 16.3min free=234.0GB
+[sudais] Abdurrahmaan_As-Sudais_64kbps: 0/6236 present, downloading rest...
+  [sudais] 1000/6236 ok=1000 skip=0 fail=0 free=233.9GB
+  [sudais] 2000/6236 ok=2000 skip=0 fail=0 free=233.8GB
+  [sudais] 3000/6236 ok=3000 skip=0 fail=0 free=233.7GB
+  [sudais] 4000/6236 ok=4000 skip=0 fail=0 free=233.6GB
+  [sudais] 5000/6236 ok=5000 skip=0 fail=0 free=233.5GB
+  [sudais] 6000/6236 ok=6000 skip=0 fail=0 free=233.4GB
+[sudais] DONE ok=6236 skip=0 fail=0 in 11.6min free=233.4GB
+[shuraym] Saood_ash-Shuraym_128kbps: 0/6236 present, downloading rest...
+  [shuraym] 1000/6236 ok=1000 skip=0 fail=0 free=233.1GB
+  [shuraym] 2000/6236 ok=2000 skip=0 fail=0 free=232.9GB
+  [shuraym] 3000/6236 ok=3000 skip=0 fail=0 free=232.8GB
+  [shuraym] 4000/6236 ok=4000 skip=0 fail=0 free=232.6GB
+  [shuraym] 5000/6236 ok=5000 skip=0 fail=0 free=232.5GB
+  [shuraym] 6000/6236 ok=6000 skip=0 fail=0 free=232.4GB
+[shuraym] DONE ok=6236 skip=0 fail=0 in 18.2min free=232.3GB
+[minshawy] Minshawy_Murattal_128kbps: 0/6236 present, downloading rest...
+  [minshawy] 1000/6236 ok=1000 skip=0 fail=0 free=231.9GB
+  [minshawy] 2000/6236 ok=2000 skip=0 fail=0 free=231.5GB
+  [minshawy] 3000/6236 ok=3000 skip=0 fail=0 free=231.3GB
+  [minshawy] 4000/6236 ok=4000 skip=0 fail=0 free=231.1GB
+  [minshawy] 5000/6236 ok=5000 skip=0 fail=0 free=230.9GB
+  [minshawy] 6000/6236 ok=6000 skip=0 fail=0 free=230.7GB
+[minshawy] DONE ok=6236 skip=0 fail=0 in 26.4min free=230.7GB
+[maher] Maher_AlMuaiqly_64kbps: 0/6236 present, downloading rest...
+  [maher] 1000/6236 ok=1000 skip=0 fail=0 free=230.5GB
+  [maher] 2000/6236 ok=2000 skip=0 fail=0 free=230.4GB
+  [maher] 3000/6236 ok=3000 skip=0 fail=0 free=230.3GB
+  [maher] 4000/6236 ok=4000 skip=0 fail=0 free=230.2GB
+  [maher] 5000/6236 ok=5000 skip=0 fail=0 free=230.1GB
+  [maher] 6000/6236 ok=6000 skip=0 fail=0 free=230.0GB
+[maher] DONE ok=6236 skip=0 fail=0 in 11.3min free=230.0GB
+[hudhaify] Hudhaify_128kbps: 0/6236 present, downloading rest...
+  [hudhaify] 1000/6236 ok=1000 skip=0 fail=0 free=229.6GB
+  [hudhaify] 2000/6236 ok=2000 skip=0 fail=0 free=229.3GB
+  [hudhaify] 3000/6236 ok=3000 skip=0 fail=0 free=229.0GB
+  [hudhaify] 4000/6236 ok=4000 skip=0 fail=0 free=228.7GB
+  [hudhaify] 5000/6236 ok=5000 skip=0 fail=0 free=228.5GB
+  [hudhaify] 6000/6236 ok=6000 skip=0 fail=0 free=228.3GB
+[hudhaify] DONE ok=6236 skip=0 fail=0 in 23.8min free=228.3GB
+[shaatree] Abu_Bakr_Ash-Shaatree_128kbps: 0/6236 present, downloading rest...
+  [shaatree] 1000/6236 ok=1000 skip=0 fail=0 free=227.9GB
+  [shaatree] 2000/6236 ok=2000 skip=0 fail=0 free=227.6GB
+  [shaatree] 3000/6236 ok=3000 skip=0 fail=0 free=227.4GB
+  [shaatree] 4000/6236 ok=4000 skip=0 fail=0 free=227.2GB
+  [shaatree] 5000/6236 ok=5000 skip=0 fail=0 free=227.0GB
+  [shaatree] 6000/6236 ok=6000 skip=0 fail=0 free=226.9GB
+[shaatree] DONE ok=6236 skip=0 fail=0 in 27.1min free=226.8GB
+[ajamy] ahmed_ibn_ali_al_ajamy_128kbps: 0/6236 present, downloading rest...
+  [ajamy] 1000/6236 ok=1000 skip=0 fail=0 free=226.5GB
+  [ajamy] 2000/6236 ok=2000 skip=0 fail=0 free=226.2GB
+  [ajamy] 3000/6236 ok=3000 skip=0 fail=0 free=225.9GB
+  [ajamy] 4000/6236 ok=4000 skip=0 fail=0 free=225.7GB
+  [ajamy] 5000/6236 ok=5000 skip=0 fail=0 free=225.5GB
+  [ajamy] 6000/6236 ok=6000 skip=0 fail=0 free=225.3GB
+[ajamy] DONE ok=6236 skip=0 fail=0 in 22.7min free=225.3GB
+[basfar] Abdullah_Basfar_64kbps: 0/6236 present, downloading rest...
+  [basfar] 1000/6236 ok=1000 skip=0 fail=0 free=225.1GB
+  [basfar] 2000/6236 ok=2000 skip=0 fail=0 free=224.9GB
+  [basfar] 3000/6236 ok=3000 skip=0 fail=0 free=224.8GB
+  [basfar] 4000/6236 ok=4000 skip=0 fail=0 free=224.6GB
+  [basfar] 5000/6236 ok=5000 skip=0 fail=0 free=224.5GB
+  [basfar] 6000/6236 ok=6000 skip=0 fail=0 free=224.4GB
+[basfar] DONE ok=6236 skip=0 fail=0 in 16.6min free=224.4GB
+[hani_rifai] Hani_Rifai_64kbps: 0/6236 present, downloading rest...
+  [hani_rifai] 1000/6236 ok=1000 skip=0 fail=0 free=224.2GB
+  [hani_rifai] 2000/6236 ok=2000 skip=0 fail=0 free=224.1GB
+  [hani_rifai] 3000/6236 ok=3000 skip=0 fail=0 free=224.0GB
+  [hani_rifai] 4000/6236 ok=4000 skip=0 fail=0 free=223.8GB
+  [hani_rifai] 5000/6236 ok=5000 skip=0 fail=0 free=223.7GB
+  [hani_rifai] 6000/6236 ok=6000 skip=0 fail=0 free=223.7GB
+[hani_rifai] DONE ok=6236 skip=0 fail=0 in 16.3min free=223.7GB
+[ayyoub] Muhammad_Ayyoub_128kbps: 0/6236 present, downloading rest...
+  [ayyoub] 1000/6236 ok=1000 skip=0 fail=0 free=223.2GB
+  [ayyoub] 2000/6236 ok=2000 skip=0 fail=0 free=222.8GB
+  [ayyoub] 3000/6236 ok=3000 skip=0 fail=0 free=222.5GB
+  [ayyoub] 4000/6236 ok=4000 skip=0 fail=0 free=222.3GB
+  [ayyoub] 5000/6236 ok=5000 skip=0 fail=0 free=222.0GB
+  [ayyoub] 6000/6236 ok=6000 skip=0 fail=0 free=221.8GB
+[ayyoub] DONE ok=6236 skip=0 fail=0 in 25.0min free=221.8GB
+[jibreel] Muhammad_Jibreel_128kbps: 0/6236 present, downloading rest...
+  [jibreel] 1000/6236 ok=1000 skip=0 fail=0 free=221.4GB
+  [jibreel] 2000/6236 ok=2000 skip=0 fail=0 free=221.1GB
+  [jibreel] 3000/6236 ok=3000 skip=0 fail=0 free=220.9GB
+  [jibreel] 4000/6236 ok=4000 skip=0 fail=0 free=220.7GB
+  [jibreel] 5000/6236 ok=5000 skip=0 fail=0 free=220.5GB
+  [jibreel] 6000/6236 ok=6000 skip=0 fail=0 free=220.3GB
+[jibreel] DONE ok=6236 skip=0 fail=0 in 21.1min free=220.3GB
+[qatami] Nasser_Alqatami_128kbps: 0/6236 present, downloading rest...
+  [qatami] 1000/6236 ok=1000 skip=0 fail=0 free=220.0GB
+  [qatami] 2000/6236 ok=2000 skip=0 fail=0 free=219.8GB
+  [qatami] 3000/6236 ok=3000 skip=0 fail=0 free=219.6GB
+  [qatami] 4000/6236 ok=4000 skip=0 fail=0 free=219.4GB
+  [qatami] 5000/6236 ok=5000 skip=0 fail=0 free=219.2GB
+  [qatami] 6000/6236 ok=6000 skip=0 fail=0 free=219.1GB
+[qatami] DONE ok=6236 skip=0 fail=0 in 15.2min free=219.1GB
+[dussary] Yasser_Ad-Dussary_128kbps: 0/6236 present, downloading rest...
+  [dussary] 1000/6236 ok=1000 skip=0 fail=0 free=218.7GB
+  [dussary] 2000/6236 ok=2000 skip=0 fail=0 free=218.4GB
+  [dussary] 3000/6236 ok=3000 skip=0 fail=0 free=218.2GB
+  [dussary] 4000/6236 ok=4000 skip=0 fail=0 free=218.0GB
+  [dussary] 5000/6236 ok=5000 skip=0 fail=0 free=217.8GB
+  [dussary] 6000/6236 ok=6000 skip=0 fail=0 free=217.6GB
+[dussary] DONE ok=6236 skip=0 fail=0 in 19.5min free=217.6GB
+[ali_jaber] Ali_Jaber_64kbps: 0/6236 present, downloading rest...
+  [ali_jaber] 1000/6236 ok=1000 skip=0 fail=0 free=217.4GB
+  [ali_jaber] 2000/6236 ok=2000 skip=0 fail=0 free=217.2GB
+  [ali_jaber] 3000/6236 ok=3000 skip=0 fail=0 free=217.1GB
+  [ali_jaber] 4000/6236 ok=4000 skip=0 fail=0 free=217.0GB
+  [ali_jaber] 5000/6236 ok=5000 skip=0 fail=0 free=216.9GB
+  [ali_jaber] 6000/6236 ok=6000 skip=0 fail=0 free=216.8GB
+[ali_jaber] DONE ok=6236 skip=0 fail=0 in 10.7min free=216.8GB
+[budair] Salah_Al_Budair_128kbps: 0/6236 present, downloading rest...
+  [budair] 1000/6236 ok=1000 skip=0 fail=0 free=216.4GB
+  [budair] 2000/6236 ok=2000 skip=0 fail=0 free=216.2GB
+  [budair] 3000/6236 ok=3000 skip=0 fail=0 free=216.0GB
+  [budair] 4000/6236 ok=4000 skip=0 fail=0 free=215.8GB
+  [budair] 5000/6236 ok=5000 skip=0 fail=0 free=215.7GB
+  [budair] 6000/6236 ok=6000 skip=0 fail=0 free=215.5GB
+[budair] DONE ok=6236 skip=0 fail=0 in 16.3min free=215.5GB
+[matroud] Abdullah_Matroud_128kbps: 0/6236 present, downloading rest...
+  [matroud] 1000/6236 ok=1000 skip=0 fail=0 free=215.1GB
+  [matroud] 2000/6236 ok=2000 skip=0 fail=0 free=214.8GB
+  [matroud] 3000/6236 ok=3000 skip=0 fail=0 free=214.5GB
+  [matroud] 4000/6236 ok=4000 skip=0 fail=0 free=214.3GB
+  [matroud] 5000/6236 ok=5000 skip=0 fail=0 free=214.1GB
+  [matroud] 6000/6236 ok=6000 skip=0 fail=0 free=213.9GB
+[matroud] DONE ok=6236 skip=0 fail=0 in 14.4min free=213.9GB
+[neana] Ahmed_Neana_128kbps: 0/6236 present, downloading rest...
+  [neana] 1000/6236 ok=1000 skip=0 fail=0 free=213.5GB
+  [neana] 2000/6236 ok=2000 skip=0 fail=0 free=213.1GB
+  [neana] 3000/6236 ok=3000 skip=0 fail=0 free=212.8GB
+  [neana] 4000/6236 ok=4000 skip=0 fail=0 free=212.6GB
+  [neana] 5000/6236 ok=5000 skip=0 fail=0 free=212.3GB
+  [neana] 6000/6236 ok=6000 skip=0 fail=0 free=212.2GB
+[neana] DONE ok=6236 skip=0 fail=0 in 16.3min free=212.1GB
+
+[reciters] SUMMARY:
+  alafasy        6236/6236
+  husary         5907/6236
+  abdul_basit    6236/6236
+  sudais         6236/6236
+  shuraym        6236/6236
+  minshawy       6236/6236
+  maher          6236/6236
+  hudhaify       6236/6236
+  shaatree       6236/6236
+  ajamy          6236/6236
+  basfar         6236/6236
+  hani_rifai     6236/6236
+  ayyoub         6236/6236
+  jibreel        6236/6236
+  qatami         6236/6236
+  dussary        6236/6236
+  ali_jaber      6236/6236
+  budair         6236/6236
+  matroud        6236/6236
+  neana          6236/6236
+ALL_RECITERS_DONE
+[reciters] start, free=212.1GB, 20 reciters
+[alafasy] reused 0 existing files (hardlink)
+[alafasy] complete (6236); skip
+[husary] reused 0 existing files (hardlink)
+[husary] Husary_128kbps: 5907/6236 present, downloading rest...
+  [husary] 1000/6236 ok=0 skip=1000 fail=0 free=212.1GB
+  [husary] 2000/6236 ok=320 skip=1680 fail=0 free=212.0GB
+  [husary] 3000/6236 ok=320 skip=2680 fail=0 free=212.0GB
+  [husary] 4000/6236 ok=320 skip=3680 fail=0 free=212.0GB
+  [husary] 5000/6236 ok=320 skip=4680 fail=0 free=212.0GB
+  [husary] 6000/6236 ok=320 skip=5680 fail=0 free=212.0GB
+[husary] DONE ok=329 skip=5907 fail=0 in 1.2min free=212.0GB
+[abdul_basit] complete (6236); skip
+[sudais] complete (6236); skip
+[shuraym] complete (6236); skip
+[minshawy] complete (6236); skip
+[maher] complete (6236); skip
+[hudhaify] complete (6236); skip
+[shaatree] complete (6236); skip
+[ajamy] complete (6236); skip
+[basfar] complete (6236); skip
+[hani_rifai] complete (6236); skip
+[ayyoub] complete (6236); skip
+[jibreel] complete (6236); skip
+[qatami] complete (6236); skip
+[dussary] complete (6236); skip
+[ali_jaber] complete (6236); skip
+[budair] complete (6236); skip
+[matroud] complete (6236); skip
+[neana] complete (6236); skip
+
+[reciters] SUMMARY:
+  alafasy        6236/6236
+  husary         6236/6236
+  abdul_basit    6236/6236
+  sudais         6236/6236
+  shuraym        6236/6236
+  minshawy       6236/6236
+  maher          6236/6236
+  hudhaify       6236/6236
+  shaatree       6236/6236
+  ajamy          6236/6236
+  basfar         6236/6236
+  hani_rifai     6236/6236
+  ayyoub         6236/6236
+  jibreel        6236/6236
+  qatami         6236/6236
+  dussary        6236/6236
+  ali_jaber      6236/6236
+  budair         6236/6236
+  matroud        6236/6236
+  neana          6236/6236
+ALL_RECITERS_DONE

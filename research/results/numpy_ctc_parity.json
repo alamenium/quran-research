@@ -1,0 +1,7 @@
+{
+ "clips": 263,
+ "identical": 263,
+ "different": [],
+ "torch_decode_s": 42.450974572011546,
+ "numpy_decode_s": 52.58260867499848
+}

@@ -1,0 +1,21 @@
+# Notebook and research/ scripts (Python 3.11). The last two are needed only to
+# rerun the acoustic model (RUN_HEAVY=True, cache_logprobs.py, export_onnx.py).
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.17.1
+scikit-learn==1.8.0
+matplotlib==3.10.9
+librosa==0.11.0
+soundfile==0.13.1
+soxr==1.1.0
+onnxruntime==1.26.0
+onnx==1.21.0
+sentencepiece==0.2.1
+Levenshtein==0.27.3
+rapidfuzz==3.14.5
+joblib==1.5.3
+nbformat==5.11.1
+jupyter_client==8.10.0
+ipykernel==7.4.0
+torch==2.12.0
+nemo_toolkit==2.7.3
